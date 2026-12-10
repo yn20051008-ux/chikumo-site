@@ -120,8 +120,7 @@
   /* 右の6つの点(今どこに居るか。入口は点の手前なので出さない) */
   .dots { position: fixed; right: 14px; top: 26svh; z-index: 4; margin: 0; padding: 6px; list-style: none; display: grid; gap: 14px; justify-items: center;
           opacity: 0; transition: opacity .4s ease; pointer-events: none; }
-  html[data-place-index]:not([data-place-index="0"]) .dots { opacity: 1; }
-  html.paper-bottom .dots { opacity: 0; }
+  html:not(.paper-bottom)[data-place-index]:not([data-place-index="0"]) .dots { opacity: 1; }   /* 紙が上がったら消す */
   .dots li { width: 9px; height: 9px; border-radius: 50%; background: rgb(58 45 92 / .32); box-shadow: 0 0 0 2px rgb(255 255 255 / .7); transition: transform .3s ease, background-color .3s ease; }
   html[data-place-index="1"] .dots li:nth-child(1), html[data-place-index="2"] .dots li:nth-child(2), html[data-place-index="3"] .dots li:nth-child(3),
   html[data-place-index="4"] .dots li:nth-child(4), html[data-place-index="5"] .dots li:nth-child(5), html[data-place-index="6"] .dots li:nth-child(6)
