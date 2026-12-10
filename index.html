@@ -74,7 +74,7 @@
       "mainEntity": [
         { "@type": "Question", "name": "タトてとは？", "acceptedAnswer": { "@type": "Answer", "text": "友達の名前を押すと「外へ行こう」の合図が、通知と振動で届くアプリです。iPhone と Apple Watch で使えて、友達は6人まで。" } },
         { "@type": "Question", "name": "タトバースとは？", "acceptedAnswer": { "@type": "Answer", "text": "タトての中の3D空間です。こっこちゃんになって歩き、近くの人に声で話しかけられます。" } },
-        { "@type": "Question", "name": "名前や顔は出る？", "acceptedAnswer": { "@type": "Answer", "text": "タトバースでは出ません。全員が同じこっこちゃんで、声は文字の吹き出しになって届きます。" } },
+        { "@type": "Question", "name": "名前や顔は出る？", "acceptedAnswer": { "@type": "Answer", "text": "タトバースでは出ません。みんな こっこちゃんの姿で、声は文字の吹き出しになって届きます。" } },
         { "@type": "Question", "name": "お金はかかる？", "acceptedAnswer": { "@type": "Answer", "text": "App Store では無料です。中で使うタトコインなどの決まりは「決まりごと」にあります。" } }
       ]
     }
@@ -86,7 +86,9 @@
     --ink: #3a2d5c; --ink-soft: #5c4f80; --pink: #c9346f; --pink-deep: #ac275d; --paper: #fffaf3; --sky: #efe6fb;
     --n: 7;                                                     /* 場所の数(入口を入れて7) */
     --seg: calc((var(--n) * 220svh - 100svh) / var(--n));      /* 1つの場所を送る量(3Dの式と同じ割り方) */
-    --cta: calc(env(safe-area-inset-bottom) + 88px);           /* 下のボタンの帯の高さ */
+    --cta-gap: calc(env(safe-area-inset-bottom) + 10px);       /* 下のボタンの帯と画面の下の端のすき間 */
+    --cta-h: 78px;                                              /* 下のボタンの帯の高さ */
+    --cta: calc(var(--cta-h) + var(--cta-gap));                 /* 画面の下の端から、ボタンの帯の上まで */
     font-family: ui-rounded, "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
     color: var(--ink); -webkit-text-size-adjust: 100%;
   }
@@ -97,7 +99,9 @@
   [data-chikumo3d] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   /* 送る道(3Dの式が data-track で読む)。高さ ＝ 場所の数 × 220svh */
-  #track { position: relative; z-index: 4; height: calc(var(--n) * 220svh); }
+  /* 頁の字の層は画面の上下の端に触れさせない ── 触れると Safari の上下の帯がその色(透明なら頁の地の色)になり、3Dの端の色を写せなくなる。
+     #track に z-index を付けない(付けると画面の端から端までが3Dの式の帯より手前になる)。字の物にだけ z-index を付ける */
+  #track { position: relative; height: calc(var(--n) * 220svh); }
   /* 場所の境目を、3Dが次の場所へ替わる所(進み k/7 の少し後 ── カメラは送りに少し遅れて着く)に合わせる。字が替わり終わる所で扉をくぐる */
   .hero { height: calc(var(--seg) + 30svh); }
   .gap { height: 52svh; }
@@ -105,12 +109,12 @@
   .place:last-of-type { height: calc(var(--seg) + 18svh); }
 
   /* ① 入口 */
-  .hero-text { position: sticky; top: calc(env(safe-area-inset-top) + 9svh); text-align: center; padding: 0 24px; }
+  .hero-text { position: sticky; z-index: 4; top: calc(env(safe-area-inset-top) + 9svh); text-align: center; padding: 0 24px; }
   h1 { margin: 0; font-size: 44px; line-height: 1.15; letter-spacing: .04em; font-weight: 800; text-shadow: 0 0 18px #fff, 0 0 4px #fff; }
   .hero-line { margin: 10px 0 0; font-size: 21px; line-height: 1.4; font-weight: 700; text-shadow: 0 0 14px #fff, 0 0 3px #fff; }
 
   /* ② 場所ごとの見出しと短い文 */
-  .cap { position: sticky; bottom: calc(var(--cta) + 18px); margin: 0 16px; padding: 14px 18px 15px;
+  .cap { position: sticky; z-index: 4; bottom: calc(var(--cta) + 18px); margin: 0 16px; padding: 14px 18px 15px;
          background: rgb(255 255 255 / .76); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
          border-radius: 24px; box-shadow: 0 8px 26px rgb(58 45 92 / .14); max-width: 420px; transition: opacity .35s ease; }
   html.paper-bottom .place:last-of-type .cap { opacity: 0; }
@@ -139,8 +143,8 @@
   .sheet a:focus-visible, .cta a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
   /* 下のボタン(どの場所でも下に付いたまま。いちばん下では紙の中に収まる) */
-  .cta { position: sticky; bottom: 0; z-index: 5; margin-top: calc(-1 * var(--cta)); height: var(--cta); box-sizing: border-box;
-         padding: 0 24px env(safe-area-inset-bottom); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; pointer-events: none; }
+  .cta { position: sticky; bottom: var(--cta-gap); z-index: 5; margin-top: calc(-1 * var(--cta)); margin-bottom: var(--cta-gap); height: var(--cta-h); box-sizing: border-box;
+         padding: 0 24px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; pointer-events: none; }
   .cta a { pointer-events: auto; display: flex; align-items: center; justify-content: center; width: min(320px, 100%); height: 54px; border-radius: 27px;
            background: var(--pink); color: #fff; text-decoration: none; font-size: 17px; font-weight: 800; letter-spacing: .02em;
            box-shadow: 0 8px 22px rgb(184 45 104 / .32); }
@@ -185,7 +189,7 @@
     <h3>タトバースとは？</h3>
     <p>タトての中の3D空間です。こっこちゃんになって歩き、近くの人に声で話しかけられます。</p>
     <h3>名前や顔は出る？</h3>
-    <p>タトバースでは出ません。全員が同じこっこちゃんで、声は文字の吹き出しになって届きます。</p>
+    <p>タトバースでは出ません。みんな こっこちゃんの姿で、声は文字の吹き出しになって届きます。</p>
     <h3>お金はかかる？</h3>
     <p>App Store では無料です。中で使うタトコインなどの決まりは「決まりごと」にあります。</p>
   </div>
