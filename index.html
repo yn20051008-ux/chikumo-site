@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#efe6fb">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data: https://api-tatoe.chikumo.jp; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self';">
 <link rel="canonical" href="https://chikumo.jp/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -157,6 +157,10 @@
   .edge.top { top: 0; } .edge.bottom { bottom: 0; }
   html.paper-bottom .edge.bottom, html.paper-top .edge.top { display: block; }
   html.paper-bottom .cta a { box-shadow: none; }
+  /* 比べ(ab/ab.js): 入れ替える所は、A か B かが決まるまで出さない(届かなくても 1.2秒で出す) */
+  [data-ab] { opacity: 0; animation: ab-show 0s 1.2s forwards; }
+  html.ab-ready [data-ab] { opacity: 1; animation: none; transition: opacity .2s ease; }
+  @keyframes ab-show { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .dots, .dots li, .hint { transition: none; } }
 </style>
 </head>

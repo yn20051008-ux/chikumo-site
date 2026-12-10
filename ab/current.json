@@ -1,0 +1,8 @@
+{
+  "_": "今の比べ(0か1つ)。正本は tatoru-ios の Docs/サイトの比べ/台帳.json で、Scripts/site_ab.py write-site が書く。手で書かない",
+  "countUrl": "https://api-tatoe.chikumo.jp/v1/site/count",
+  "countOrigins": [
+    "https://chikumo.jp"
+  ],
+  "test": null
+}

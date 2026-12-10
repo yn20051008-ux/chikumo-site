@@ -14,8 +14,8 @@
 - 場所は扉で一列につながる: 部屋 → 島 → タトベガス(ゲームの台) → タトモール(タトコインでお買いもの) → タトカフェ(相席でおしゃべり) → タト空港(次の島へ)
 
 ## 公式の入口
-- サイト: https://chikumo.jp/
-- App Store: https://apps.apple.com/jp/app/id6797687954
-- Instagram: https://www.instagram.com/tatote_official/
-- 使い方: https://chikumo.jp/Library/tatote/tsukaikata/
-- 決まりごと: https://chikumo.jp/Library/tatote/kimarigoto/
+- [サイト](https://chikumo.jp/): タトてとタトバースを紹介する1頁の3D空間
+- [App Store](https://apps.apple.com/jp/app/id6797687954): タトてを手に入れる(無料)
+- [Instagram](https://www.instagram.com/tatote_official/): タトての公式アカウント
+- [使い方](https://chikumo.jp/Library/tatote/tsukaikata/): タトての使い方
+- [決まりごと](https://chikumo.jp/Library/tatote/kimarigoto/): タトての決まりごと

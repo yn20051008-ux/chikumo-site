@@ -31,6 +31,13 @@
 - 線画に無い部分・ほかの言語・音・お知らせの登録・解析の道具を足さない
 - ABテストで入れ替える所の印: 入口の1行 `data-ab="hero-line"`・App Store のボタン `data-count="appstore"`。印を消さない
 
+## 比べ(ABテスト)
+
+**進め方の正本は `tatoru-ios` の `Docs/サイトの比べ/進め方.md`。ここには写さない。**
+
+- `ab/current.json` は今の比べ(0か1つ)。**手で書かない** ── `tatoru-ios` の `python3 Scripts/site_ab.py write-site <この場所>` が台帳から書く
+- `ab/ab.js` は割り当てと数え(開いた・App Store を押した)。数えるのは https://chikumo.jp からだけ。`?ab=a` / `?ab=b` で指定して見たときは数えない
+
 ## 🚨 公開の流れ
 
 **公開サイト(chikumo.jp)は `main` ブランチから自動で出る(GitHub Pages)。**

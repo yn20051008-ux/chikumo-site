@@ -6,7 +6,10 @@ const start3d = () => { if (!started) { started = true; import('/3d/chikumo3d.js
 requestAnimationFrame(() => setTimeout(start3d, 0));
 setTimeout(start3d, 400);
 
-// 2) 紙(よくある質問)が画面の上の端・下の端に触れている間だけ、端の帯(.edge)を紙の色で出す。
+// 2) 比べ(ABテストの継): 今の比べを読み、A / B を決めて、見た・押したを数える(ab/ab.js)
+import('/ab/ab.js').catch(() => document.documentElement.classList.add('ab-ready'));
+
+// 3) 紙(よくある質問)が画面の上の端・下の端に触れている間だけ、端の帯(.edge)を紙の色で出す。
 //    Safari(iOS 26)は、端に触れる一番手前の fixed の物の背景色を上下の帯に使う ── 3Dの式の帯(z-index 3)より手前(z-index 6)に置く。
 const sheet = document.querySelector('.sheet');
 const root = document.documentElement;
