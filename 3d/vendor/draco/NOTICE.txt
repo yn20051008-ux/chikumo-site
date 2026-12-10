@@ -1,0 +1,3 @@
+Draco 3D Data Compression decoder (glTF build) — Copyright Google LLC.
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Source: https://github.com/google/draco (files taken unchanged from three@0.187.0 examples/jsm/libs/draco/gltf/)

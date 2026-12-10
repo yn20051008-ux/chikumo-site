@@ -1,1084 +1,216 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>畜物語 ─ Chikumonogatari</title>
-  <meta name="description" content="畜物語 — コッコちゃんがブラックホールに吸い込まれ続ける、深淵の複合メディア作品。">
-  <meta name="author" content="畜物語">
-  <meta name="robots" content="index, follow">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#05060a">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="format-detection" content="telephone=no">
-
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self';">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), gyroscope=(), accelerometer=(), magnetometer=(), payment=(), usb=(), interest-cohort=()">
-
-  <link rel="canonical" href="https://chikumo.jp/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://chikumo.jp/">
-  <meta property="og:title" content="畜物語 ─ Chikumonogatari">
-  <meta property="og:description" content="コッコちゃんがブラックホールに吸い込まれ続ける、深淵の複合メディア作品。">
-  <meta property="og:image" content="https://chikumo.jp/chikumo.svg">
-  <meta property="og:image:alt" content="コッコちゃん">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:site_name" content="畜物語">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:domain" content="chikumo.jp">
-  <meta name="twitter:url" content="https://chikumo.jp/">
-  <meta name="twitter:title" content="畜物語 ─ Chikumonogatari">
-  <meta name="twitter:description" content="コッコちゃんがブラックホールに吸い込まれ続ける、深淵の複合メディア作品。">
-  <meta name="twitter:image" content="https://chikumo.jp/chikumo.svg">
-
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.json">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://chikumo.jp/#website",
-        "url": "https://chikumo.jp/",
-        "name": "畜物語",
-        "alternateName": "Chikumonogatari",
-        "inLanguage": "ja",
-        "description": "コッコちゃんがブラックホールに吸い込まれ続ける、深淵の複合メディア作品。"
-      },
-      {
-        "@type": "CreativeWork",
-        "@id": "https://chikumo.jp/#work",
-        "url": "https://chikumo.jp/",
-        "name": "畜物語",
-        "alternateName": "Chikumonogatari",
-        "description": "コッコちゃんがブラックホールに吸い込まれ続ける、深淵の複合メディア作品。",
-        "inLanguage": "ja",
-        "genre": "Interactive Media",
-        "image": "https://chikumo.jp/chikumo.svg",
-        "author": { "@type": "Organization", "name": "畜物語" },
-        "isPartOf": { "@id": "https://chikumo.jp/#website" }
-      }
-    ]
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>タトて｜外に出よう。EQ空間 ─ タトバース</title>
+<meta name="description" content="タトては、友達の名前を押すと「外へ行こう」の合図が通知と振動で届く、iPhone と Apple Watch のアプリ。タトバースは、こっこちゃんになって歩き、近くの人と声で話せる3D空間。部屋・島・タトベガス・タトモール・タトカフェ・タト空港を、下へ送って巡れます。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#efe6fb">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data: https://api-tatoe.chikumo.jp; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self';">
+<link rel="canonical" href="https://chikumo.jp/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="AI向けの説明">
+<meta name="apple-itunes-app" content="app-id=6797687954">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chikumo.jp/">
+<meta property="og:site_name" content="タトて">
+<meta property="og:title" content="タトて｜外に出よう。EQ空間">
+<meta property="og:description" content="友達の名前を押すと「外へ行こう」の合図が届くアプリ、タトて。タトバースは、こっこちゃんになって歩き、近くの人と声で話せる3D空間。">
+<meta property="og:image" content="https://chikumo.jp/3d/key-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="タトバースの入口。こっこちゃんたちが扉へ向かって歩いている">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="タトて｜外に出よう。EQ空間">
+<meta name="twitter:description" content="友達の名前を押すと「外へ行こう」の合図が届くアプリ、タトて。タトバースは、こっこちゃんになって歩き、近くの人と声で話せる3D空間。">
+<meta name="twitter:image" content="https://chikumo.jp/3d/key-1200x630.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://chikumo.jp/#site",
+      "url": "https://chikumo.jp/",
+      "name": "タトて",
+      "alternateName": ["タトバース", "chikumo.jp"],
+      "inLanguage": "ja",
+      "publisher": { "@id": "https://chikumo.jp/#maker" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://chikumo.jp/#maker",
+      "name": "KAWAGOE",
+      "url": "https://chikumo.jp/",
+      "logo": "https://chikumo.jp/icon-512.png"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://chikumo.jp/#app",
+      "name": "タトて",
+      "description": "友達の名前を押すと「外へ行こう」の合図が通知と振動で届くアプリ。友達は6人まで。アプリの中の3D空間「タトバース」では、こっこちゃんになって歩き、近くの人と声で話せる。",
+      "operatingSystem": "iOS 26.0 以降, watchOS",
+      "applicationCategory": "SocialNetworkingApplication",
+      "inLanguage": "ja",
+      "image": "https://chikumo.jp/icon-512.png",
+      "url": "https://chikumo.jp/",
+      "installUrl": "https://apps.apple.com/jp/app/id6797687954",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "author": { "@id": "https://chikumo.jp/#maker" },
+      "publisher": { "@id": "https://chikumo.jp/#maker" },
+      "sameAs": ["https://apps.apple.com/jp/app/id6797687954", "https://www.instagram.com/tatote_official/"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://chikumo.jp/#faq",
+      "inLanguage": "ja",
+      "mainEntity": [
+        { "@type": "Question", "name": "タトてとは？", "acceptedAnswer": { "@type": "Answer", "text": "友達の名前を押すと「外へ行こう」の合図が、通知と振動で届くアプリです。iPhone と Apple Watch で使えて、友達は6人まで。" } },
+        { "@type": "Question", "name": "タトバースとは？", "acceptedAnswer": { "@type": "Answer", "text": "タトての中の3D空間です。こっこちゃんになって歩き、近くの人に声で話しかけられます。" } },
+        { "@type": "Question", "name": "名前や顔は出る？", "acceptedAnswer": { "@type": "Answer", "text": "タトバースでは出ません。みんな こっこちゃんの姿で、声は文字の吹き出しになって届きます。" } },
+        { "@type": "Question", "name": "お金はかかる？", "acceptedAnswer": { "@type": "Answer", "text": "App Store では無料です。中で使うタトコインなどの決まりは「決まりごと」にあります。" } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #3a2d5c; --ink-soft: #5c4f80; --pink: #c9346f; --pink-deep: #ac275d; --paper: #fffaf3; --sky: #efe6fb;
+    --n: 7;                                                     /* 場所の数(入口を入れて7) */
+    --seg: calc((var(--n) * 220svh - 100svh) / var(--n));      /* 1つの場所を送る量(3Dの式と同じ割り方) */
+    --cta-gap: calc(env(safe-area-inset-bottom) + 10px);       /* 下のボタンの帯と画面の下の端のすき間 */
+    --cta-h: 78px;                                              /* 下のボタンの帯の高さ */
+    --cta: calc(var(--cta-h) + var(--cta-gap));                 /* 画面の下の端から、ボタンの帯の上まで */
+    font-family: ui-rounded, "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
+    color: var(--ink); -webkit-text-size-adjust: 100%;
   }
-  </script>
+  html, body { margin: 0; background: var(--sky); }
+  body { overflow-x: clip; }
+  /* 3Dの層(一番奥)。式が届く前から画面全部を覆う */
+  [data-chikumo3d] { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: 0; overflow: hidden; background: var(--sky); pointer-events: none; }
+  [data-chikumo3d] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-  <style>
-    /* ===== Reset & base ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(120,200,255,0.25) transparent; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(120,200,255,0.22); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(120,200,255,0.45); }
+  /* 送る道(3Dの式が data-track で読む)。高さ ＝ 場所の数 × 220svh */
+  /* 頁の字の層は画面の上下の端に触れさせない ── 触れると Safari の上下の帯がその色(透明なら頁の地の色)になり、3Dの端の色を写せなくなる。
+     #track に z-index を付けない(付けると画面の端から端までが3Dの式の帯より手前になる)。字の物にだけ z-index を付ける */
+  #track { position: relative; height: calc(var(--n) * 220svh); }
+  /* 場所の境目を、3Dが次の場所へ替わる所(進み k/7 の少し後 ── カメラは送りに少し遅れて着く)に合わせる。字が替わり終わる所で扉をくぐる */
+  .hero { height: calc(var(--seg) + 30svh); }
+  .gap { height: 52svh; }
+  .place { height: var(--seg); display: flex; flex-direction: column; justify-content: flex-end; }
+  .place:last-of-type { height: calc(var(--seg) + 18svh); }
 
-    :root {
-      --bg: #05060a;
-      --ink: #e4eeff;
-      --ink-soft: rgba(220, 232, 255, 0.85);
-      --accent: #7cc4ff;
-      --accent-violet: #a988ff;
-      --ring: rgba(120, 200, 255, 0.9);
-      --font-ja: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', '游明朝', 'Sawarabi Mincho', serif;
-      --font-en: 'Futura', 'Avenir Next', 'Century Gothic', 'ITC Avant Garde Gothic Std', 'Nunito Sans', 'Helvetica Neue', sans-serif;
-    }
+  /* ① 入口 */
+  .hero-text { position: sticky; z-index: 4; top: calc(env(safe-area-inset-top) + 9svh); text-align: center; padding: 0 24px; }
+  h1 { margin: 0; font-size: 44px; line-height: 1.15; letter-spacing: .04em; font-weight: 800; text-shadow: 0 0 18px #fff, 0 0 4px #fff; }
+  .hero-line { margin: 10px 0 0; font-size: 21px; line-height: 1.4; font-weight: 700; text-shadow: 0 0 14px #fff, 0 0 3px #fff; }
 
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-ja);
-      overflow: hidden;
-      height: 100vh;
-      overscroll-behavior: none;
-      background-image:
-        radial-gradient(ellipse at 22% 18%, rgba(80, 40, 150, 0.20), transparent 55%),
-        radial-gradient(ellipse at 78% 82%, rgba(20, 80, 180, 0.17), transparent 55%),
-        radial-gradient(circle at 50% 50%, #06081a 0%, #02030a 70%);
-      background-attachment: fixed;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100svh;
-    }
+  /* ② 場所ごとの見出しと短い文 */
+  .cap { position: sticky; z-index: 4; bottom: calc(var(--cta) + 18px); margin: 0 16px; padding: 14px 18px 15px;
+         background: rgb(255 255 255 / .76); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+         border-radius: 24px; box-shadow: 0 8px 26px rgb(58 45 92 / .14); max-width: 420px; transition: opacity .35s ease; }
+  html.paper-bottom .place:last-of-type .cap { opacity: 0; }
+  .cap h2 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; }
+  .cap p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
 
-    /* ===== Accessibility utilities ===== */
-    .visually-hidden {
-      position: absolute !important;
-      width: 1px; height: 1px;
-      padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0);
-      white-space: nowrap; border: 0;
-    }
-    .skip-link {
-      position: absolute; left: -9999px; top: 0;
-      background: var(--bg);
-      color: var(--ink);
-      border: 1px solid var(--ring);
-      padding: 0.5rem 0.9rem;
-      text-decoration: none;
-      font-family: var(--font-en);
-      font-size: 0.8rem;
-      letter-spacing: 0.25em;
-      z-index: 100;
-    }
-    .skip-link:focus {
-      left: 0.6rem; top: 0.6rem;
-    }
-    :focus-visible {
-      outline: 2px solid var(--ring);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
+  /* 右の6つの点(今どこに居るか。入口は点の手前なので出さない) */
+  .dots { position: fixed; right: 14px; top: 26svh; z-index: 4; margin: 0; padding: 6px; list-style: none; display: grid; gap: 14px; justify-items: center;
+          opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  html:not(.paper-bottom)[data-place-index]:not([data-place-index="0"]) .dots { opacity: 1; }   /* 紙が上がったら消す */
+  .dots li { width: 9px; height: 9px; border-radius: 50%; background: rgb(58 45 92 / .32); box-shadow: 0 0 0 2px rgb(255 255 255 / .7); transition: transform .3s ease, background-color .3s ease; }
+  html[data-place-index="1"] .dots li:nth-child(1), html[data-place-index="2"] .dots li:nth-child(2), html[data-place-index="3"] .dots li:nth-child(3),
+  html[data-place-index="4"] .dots li:nth-child(4), html[data-place-index="5"] .dots li:nth-child(5), html[data-place-index="6"] .dots li:nth-child(6)
+    { background: var(--pink); transform: scale(1.8); }
 
-    /* ===== Star field (SVG) ===== */
-    .star-field {
-      position: fixed; inset: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      display: block;
-    }
-    .star-field circle {
-      animation: star-tw var(--dur, 3s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-      opacity: var(--a, 0.5);
-    }
-    @keyframes star-tw {
-      0%, 100% { opacity: var(--a, 0.5); }
-      50%      { opacity: calc(var(--a, 0.5) * 0.45); }
-    }
+  /* ③ いちばん下の紙(上に3Dが見えたまま、下から上がる) */
+  .sheet { position: relative; z-index: 4; background: var(--paper); border-radius: 30px 30px 0 0; box-shadow: 0 -10px 30px rgb(58 45 92 / .16);
+           padding: 18px 20px calc(var(--cta) + 4px); }
+  .sheet h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+  .faq { margin: 0; }
+  .faq h3 { margin: 10px 0 0; font-size: 15px; line-height: 1.4; font-weight: 800; }
+  .faq p { margin: 2px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .links a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 22px; background: #f1e9fb;
+             color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
+  .sheet a:focus-visible, .cta a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-    /* ===== Zoom stage (coordinate container — zoom is applied per-child) ===== */
-    .zoom-stage {
-      position: fixed; inset: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
+  /* 下のボタン(どの場所でも下に付いたまま。いちばん下では紙の中に収まる) */
+  .cta { position: sticky; bottom: var(--cta-gap); z-index: 5; margin-top: calc(-1 * var(--cta)); margin-bottom: var(--cta-gap); height: var(--cta-h); box-sizing: border-box;
+         padding: 0 24px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; pointer-events: none; }
+  .cta a { pointer-events: auto; display: flex; align-items: center; justify-content: center; width: min(320px, 100%); height: 54px; border-radius: 27px;
+           background: var(--pink); color: #fff; text-decoration: none; font-size: 17px; font-weight: 800; letter-spacing: .02em;
+           box-shadow: 0 8px 22px rgb(184 45 104 / .32); }
+  .cta a:active { background: var(--pink-deep); transform: scale(.98); }
+  .hint { margin: 8px 0 0; font-size: 13px; line-height: 1.3; font-weight: 700; text-shadow: 0 0 10px #fff, 0 0 3px #fff; transition: opacity .3s ease; }
+  html[data-place-index]:not([data-place-index="0"]) .hint { opacity: 0; }
 
-    /* ===== Header ===== */
-    .header {
-      position: fixed; top: 0; left: 0; right: 0;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.4rem 2rem;
-      z-index: 50;
-      pointer-events: none;
-    }
-    .brand {
-      font-family: var(--font-ja);
-      font-size: 1.15rem;
-      font-weight: 400;
-      letter-spacing: 0.45em;
-      color: #d6e6ff;
-      text-shadow: 0 0 18px rgba(120, 180, 255, 0.5);
-      line-height: 1;
-    }
-    .meta {
-      font-family: var(--font-en);
-      font-size: 0.7rem;
-      letter-spacing: 0.4em;
-      color: rgba(210, 225, 255, 0.80);
-      font-weight: 300;
-    }
-
-    /* ===== Black hole (SVG) ===== */
-    .blackhole {
-      position: absolute;
-      left: 50%; top: 45%;
-      width: clamp(220px, 32vmin, 440px);
-      height: clamp(220px, 32vmin, 440px);
-      transform: translate(-50%, -50%);
-      overflow: visible;
-    }
-    .bh-outer, .bh-inner {
-      transform-origin: 50% 50%;
-      transform-box: fill-box;
-    }
-    .bh-outer { animation: bh-spin     9s linear infinite; }
-    .bh-inner { animation: bh-spin-rev 6s linear infinite; }
-    @keyframes bh-spin     { to { transform: rotate(360deg);  } }
-    @keyframes bh-spin-rev { to { transform: rotate(-360deg); } }
-
-    /* ===== Chicks (via SVG <use>) ===== */
-    .chick-layer {
-      position: absolute; inset: 0;
-      pointer-events: none;
-    }
-    .chick {
-      position: absolute;
-      left: 50%; top: 45%;
-      width: 90px; height: 118px;
-      margin-left: -45px; margin-top: -59px;
-      opacity: 0;
-      will-change: transform, opacity;
-      filter: drop-shadow(0 0 10px rgba(120, 200, 255, 0.30));
-    }
-    .chick svg {
-      width: 100%; height: 100%;
-      display: block;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* ===== Menu (revealed by zoom, lives inside zoom-stage) ===== */
-    .menu {
-      position: absolute;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%) scale(0.6);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-      will-change: transform, opacity;
-    }
-    .menu.visible { pointer-events: auto; }
-    .menu ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem 0.9rem; justify-items: center; }
-    .menu a {
-      display: grid;
-      grid-template-columns: 5.8rem auto;   /* EN column (fixed) | JA column */
-      align-items: baseline;
-      justify-content: center;
-      column-gap: 0.7em;
-      width: min(26vw, 13rem);
-      box-sizing: border-box;
-      padding: 0.85rem 1.1rem;
-      color: #eaf2ff;
-      text-decoration: none;
-      font-size: 1.3rem;
-      font-family: var(--font-ja);
-      white-space: nowrap;
-      border: 1px solid rgba(140, 200, 255, 0.55);
-      background: rgba(10, 14, 30, 0.55);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      transition: color .3s, border-color .3s, box-shadow .3s, background .3s;
-      min-height: 48px;
-    }
-    .menu a:hover,
-    .menu a:focus-visible {
-      color: #fff;
-      border-color: rgba(200, 235, 255, 0.95);
-      background: rgba(20, 30, 60, 0.65);
-      box-shadow: 0 0 26px rgba(120, 200, 255, 0.45),
-                  inset 0 0 22px rgba(120, 200, 255, 0.18);
-    }
-    .menu .en {
-      font-family: var(--font-en);
-      font-size: 0.68rem;
-      letter-spacing: 0.35em;
-      opacity: 0.85;
-      text-transform: uppercase;
-      font-weight: 400;
-      justify-self: end;            /* EN right-aligned: all words end on one line */
-      text-align: right;
-      white-space: nowrap;
-    }
-    .menu .ja {
-      font-family: var(--font-ja);
-      letter-spacing: 0.55em;
-      justify-self: start;          /* JA left-aligned: all start on one line */
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    /* ===== Zoom controls ===== */
-    .zoom-ui {
-      position: fixed; right: 1.4rem; top: 50%;
-      transform: translateY(-50%);
-      display: flex; flex-direction: column; gap: 0.5rem;
-      z-index: 45;
-    }
-    .zoom-btn {
-      width: 48px; height: 48px;
-      background: rgba(10, 14, 30, 0.6);
-      color: #e4eeff;
-      border: 1px solid rgba(160, 215, 255, 0.45);
-      cursor: pointer;
-      font-size: 1.15rem;
-      line-height: 1;
-      transition: color .2s, border-color .2s, box-shadow .2s, background .2s;
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      font-family: var(--font-en);
-      font-weight: 300;
-    }
-    .zoom-btn:hover,
-    .zoom-btn:focus-visible {
-      border-color: rgba(200, 235, 255, 0.9);
-      color: #fff;
-      background: rgba(20, 30, 60, 0.7);
-      box-shadow: 0 0 14px rgba(120, 200, 255, 0.5);
-    }
-    .zoom-btn:active { transform: scale(0.95); }
-    .zoom-level {
-      font-family: var(--font-en);
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      color: rgba(210, 225, 255, 0.75);
-      text-align: center;
-      margin-top: 0.2rem;
-      font-weight: 300;
-    }
-
-    /* ===== Reload (こっこちゃん 更新ボタン) ===== */
-    .reload-btn {
-      position: fixed;
-      right: calc(1.2rem + env(safe-area-inset-right));
-      bottom: calc(1.2rem + env(safe-area-inset-bottom));
-      width: 60px; height: 60px;
-      z-index: 48;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 38%, rgba(40,30,70,0.8), rgba(10,12,28,0.78));
-      border: 1px solid rgba(160, 215, 255, 0.5);
-      box-shadow: 0 4px 18px rgba(0,0,0,0.5), 0 0 16px rgba(120,200,255,0.28);
-      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-      cursor: pointer; padding: 0;
-      animation: reload-bob 3s ease-in-out infinite;
-      transition: box-shadow .2s, transform .15s;
-    }
-    .reload-btn img {
-      width: 40px; height: 40px;
-      filter: drop-shadow(0 1px 4px rgba(255,200,120,0.55));
-      pointer-events: none;
-    }
-    .reload-btn::after {
-      content: '↻';
-      position: absolute; right: -2px; bottom: -2px;
-      width: 22px; height: 22px; border-radius: 50%;
-      background: linear-gradient(180deg,#ffe08a,#ff9e5b);
-      color: #2a1605; font-size: 14px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 1px 5px rgba(0,0,0,0.45);
-    }
-    .reload-btn:hover, .reload-btn:focus-visible {
-      box-shadow: 0 6px 22px rgba(0,0,0,0.55), 0 0 22px rgba(140,210,255,0.55);
-      border-color: rgba(210,235,255,0.9);
-    }
-    .reload-btn:active { transform: scale(0.92); }
-    .reload-btn.spinning { animation: reload-spin .7s linear infinite; }
-    .reload-btn.spinning img { opacity: .85; }
-    @keyframes reload-bob { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-5px); } }
-    @keyframes reload-spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .reload-btn { animation: none; } }
-
-    /* ===== Footer ===== */
-    .footer {
-      position: fixed;
-      left: 2rem; bottom: 1rem;
-      font-family: var(--font-en);
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
-      color: rgba(180, 200, 235, 0.55);
-      z-index: 20;
-      pointer-events: none;
-      font-weight: 300;
-    }
-
-    /* ===== Noscript ===== */
-    .noscript-msg {
-      position: fixed;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%);
-      padding: 1.2rem 2rem;
-      border: 1px solid rgba(160, 215, 255, 0.6);
-      background: rgba(10, 14, 30, 0.85);
-      color: #e4eeff;
-      font-family: var(--font-ja);
-      font-size: 0.9rem;
-      letter-spacing: 0.15em;
-      text-align: center;
-      line-height: 1.8;
-      z-index: 60;
-      max-width: min(92vw, 520px);
-    }
-
-    /* ===== Mobile ===== */
-    @media (max-width: 600px) {
-      .header { padding: 1rem 1.2rem; }
-      .brand { font-size: 0.95rem; letter-spacing: 0.35em; }
-      .meta { display: none; }
-      .menu ul { grid-template-columns: 1fr 1fr 1fr; gap: 0.55rem 0.45rem; }
-      .menu a {
-        grid-template-columns: 1fr;          /* EN を上、JA を下に積む */
-        justify-items: center;
-        row-gap: 0.15rem;
-        font-size: 0.9rem;
-        padding: 0.55rem 0.3rem;
-        width: min(29vw, 9rem);
-      }
-      .menu .en { justify-self: center; text-align: center; font-size: 0.52rem; letter-spacing: 0.22em; }
-      .menu .ja { justify-self: center; text-align: center; letter-spacing: 0.3em; text-indent: 0.3em; }
-      .chick { width: 64px; height: 84px; margin-left: -32px; margin-top: -42px; }
-      .zoom-ui { display: none; }
-      .footer { left: 1rem; font-size: 0.55rem; letter-spacing: 0.2em; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bh-outer { animation-duration: 30s; }
-      .bh-inner { animation-duration: 24s; }
-      .star-field circle { animation: none; }
-    }
-
-    @media (prefers-contrast: more) {
-      .meta { color: #ffffff; }
-      .menu a { border-color: rgba(255,255,255,0.9); }
-    }
-    /* ===== ホームに追加（スマホのみ） ===== */
-    .a2hs{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));
-      z-index:60;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;cursor:pointer;
-      font:600 13px/1 'Helvetica Neue',Arial,sans-serif;color:#dff1ff;background:rgba(18,26,46,.82);
-      border:1px solid rgba(160,215,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-      box-shadow:0 6px 20px rgba(0,0,0,.45);}
-    .a2hs.show{display:inline-flex;} .a2hs:active{transform:scale(.96);}
-    .a2hs-hint{position:fixed;left:12px;right:12px;bottom:max(64px,calc(env(safe-area-inset-bottom) + 60px));
-      z-index:61;max-width:360px;margin:0 auto;padding:14px 16px;border-radius:14px;color:#eaf2ff;
-      background:rgba(14,20,38,.97);border:1px solid rgba(160,215,255,.4);box-shadow:0 12px 32px rgba(0,0,0,.55);
-      font:400 13px/1.75 'Helvetica Neue',Arial,sans-serif;}
-    .a2hs-hint.hidden{display:none;} .a2hs-hint b{color:#9fe8ff;}
-    .a2hs-hint .x{float:right;margin-left:10px;opacity:.6;cursor:pointer;font-weight:700;}
-    @media (min-width:861px){ .a2hs,.a2hs-hint{display:none !important;} }
-    /* ===== オフライン保存（低帯域でも遊べるよう全ゲームを先に保存） ===== */
-    .dlsave{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,calc(env(safe-area-inset-bottom) + 4px));
-      z-index:49;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;cursor:pointer;
-      font:600 12.5px/1 'Helvetica Neue',Arial,sans-serif;color:#dff1ff;background:rgba(18,26,46,.82);
-      border:1px solid rgba(160,215,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-      box-shadow:0 6px 20px rgba(0,0,0,.45);max-width:min(86vw,360px);white-space:nowrap;}
-    .dlsave:active{transform:translateX(-50%) scale(.96);}
-    .dlsave[disabled]{cursor:default;opacity:.92;}
-    .dlsave .ico{font-size:14px;}
-    .dlsave .bar{position:relative;width:74px;height:5px;border-radius:3px;overflow:hidden;
-      background:rgba(160,215,255,.22);display:none;}
-    .dlsave.busy .bar{display:inline-block;}
-    .dlsave .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;
-      background:linear-gradient(90deg,#9fe8ff,#ffe08a);transition:width .2s;}
-    @media (prefers-reduced-motion: reduce){ .dlsave .fill{transition:none;} }
-
-    /* ===== Enter affordance（メニューを開く明示的な入口・全デバイス共通） ===== */
-    .enter-hint {
-      position: fixed; left: 50%; top: 72%;
-      transform: translate(-50%, -50%);
-      z-index: 46;
-      display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
-      padding: 0.6rem 1.5rem;
-      cursor: pointer;
-      color: #eaf2ff;
-      background: rgba(10, 14, 30, 0.45);
-      border: 1px solid rgba(140, 200, 255, 0.5);
-      border-radius: 999px;
-      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-      font-family: var(--font-ja);
-      box-shadow: 0 0 18px rgba(120, 200, 255, 0.25);
-      animation: enter-pulse 2.6s ease-in-out infinite;
-      transition: opacity 0.5s ease, color 0.3s, border-color 0.3s, background 0.3s, box-shadow 0.3s;
-    }
-    .enter-hint .lead {
-      font-size: 1.05rem; letter-spacing: 0.45em; text-indent: 0.45em; line-height: 1;
-    }
-    .enter-hint .sub {
-      font-family: var(--font-en); font-size: 0.56rem; letter-spacing: 0.3em;
-      opacity: 0.82; text-transform: uppercase; font-weight: 300;
-    }
-    .enter-hint:hover, .enter-hint:focus-visible {
-      color: #fff; border-color: rgba(200, 235, 255, 0.95);
-      background: rgba(20, 30, 60, 0.6);
-      box-shadow: 0 0 28px rgba(120, 200, 255, 0.5), inset 0 0 18px rgba(120, 200, 255, 0.15);
-    }
-    .enter-hint:active { transform: translate(-50%, -50%) scale(0.96); }
-    .enter-hint.gone { opacity: 0; pointer-events: none; }
-    @keyframes enter-pulse {
-      0%, 100% { box-shadow: 0 0 16px rgba(120, 200, 255, 0.22); }
-      50%      { box-shadow: 0 0 30px rgba(120, 200, 255, 0.5); }
-    }
-    @media (prefers-reduced-motion: reduce) { .enter-hint { animation: none; } }
-    @media (max-width: 600px) { .enter-hint { top: 70%; padding: 0.55rem 1.25rem; } }
-  </style>
+  /* 紙が画面の端に触れている間、Safari の上下の帯を紙の色にする(site.js が付け外し) */
+  .edge { position: fixed; left: 0; right: 0; height: 14px; z-index: 6; background: var(--paper); display: none; pointer-events: none; }
+  .edge.top { top: 0; } .edge.bottom { bottom: 0; }
+  html.paper-bottom .edge.bottom, html.paper-top .edge.top { display: block; }
+  html.paper-bottom .cta a { box-shadow: none; }
+  /* 比べ(ab/ab.js): 入れ替える所は、A か B かが決まるまで出さない(届かなくても 1.2秒で出す) */
+  [data-ab] { opacity: 0; animation: ab-show 0s 1.2s forwards; }
+  html.ab-ready [data-ab] { opacity: 1; animation: none; transition: opacity .2s ease; }
+  @keyframes ab-show { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .dots, .dots li, .hint { transition: none; } }
+</style>
 </head>
 <body>
-  <a href="#main" class="skip-link">メインへスキップ</a>
+<div data-chikumo3d data-glb="/3d/tatoverse.glb" data-draco="/3d/vendor/draco/" data-posters="/3d/poster-0.webp,/3d/poster-1.webp,/3d/poster-2.webp,/3d/poster-3.webp,/3d/poster-4.webp,/3d/poster-5.webp,/3d/poster-6.webp" data-places="入口,部屋,島,タトベガス,タトモール,タトカフェ,タト空港" data-track="#track"><img src="/3d/poster-0.webp" alt="タトバースの入口。こっこちゃんたちが扉へ向かって歩いている" width="1080" height="2340" fetchpriority="high"></div>
 
-  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <style>
-        .st0{fill:#1a2729}.st1{fill:#14282b}.st2{fill:#df953b}.st3{fill:#eca678}
-        .st4{fill:#eeaa7d}.st5{fill:#ec9f3e}.st6{fill:#152526}.st7{fill:#182628}
-        .st8{fill:#f5e8c6}.st9{fill:#fff}.st10{fill:#14272b}.st11{fill:#f3a43d}
-        .st12{fill:#eda03f}.st13{fill:#e26a3a}
-      </style>
-    </defs>
-    <symbol id="chikumo" viewBox="0 0 297.78 389.41">
-      <g><g><g>
-        <path class="st2" d="M123.18,347.89c-3.14,7.02-23.01,4.87-21.86-1.17.45-2.34,5.72-2.58,8.58-4.59,1.67-1.18-.2-5.62,1.6-6.25,4.42-1.55,13.72,7.47,11.69,12.01Z"/>
-        <path d="M112.56,355.27c-2.68,0-5.31-.39-7.46-1.07-7.23-2.27-6.97-6.73-6.72-8.04.59-3.11,3.78-4.17,6.33-5.02,1.06-.35,2.14-.72,2.95-1.15.01-.33,0-.76,0-1.05-.04-1.57-.12-4.84,2.85-5.88,4.09-1.43,9.01,1.83,11.98,5.06,3.52,3.83,4.8,7.94,3.43,11h0c-1.98,4.44-7.77,6.16-13.36,6.16ZM104.71,347.5c1.2.84,4.41,1.9,8.59,1.76,3.57-.12,6.51-1.19,7.14-2.6.13-.29-.11-1.87-2.01-4.09-1.72-2.01-3.57-3.16-4.77-3.63.04,1.71.04,4.17-2.03,5.63-1.53,1.08-3.38,1.7-5.02,2.25-.57.19-1.33.45-1.9.68Z"/>
-      </g><g>
-        <path class="st12" d="M197.75,346.74c3.24,4.12-17.94,9.67-21.71.84-1.73-4.06,7.01-11.27,11.22-11.8,3.21,11.1,7.36,6.99,10.49,10.97Z"/>
-        <path d="M185.93,355.28c-.25,0-.51,0-.76-.01-5.95-.19-10.17-2.5-11.89-6.52-.58-1.35-.91-3.57.79-6.53,2.48-4.33,8.71-8.91,12.81-9.43l2.55-.32.71,2.47c1.64,5.67,3.09,6.14,4.94,6.74,1.42.46,3.36,1.09,5.03,3.21h0c1.1,1.4,1.29,3.18.49,4.77-1.8,3.56-8.84,5.64-14.67,5.64ZM185.39,339.59c-3.09,1.71-6.75,5.47-6.58,6.86.75,1.75,3.06,2.43,4.85,2.68,4.05.57,8.25-.49,10.36-1.48-.23-.09-.49-.17-.8-.27-2.87-.93-5.64-2.28-7.84-7.79ZM195.39,348.59h0s0,0,0,0h0Z"/>
-      </g></g><g><g>
-        <path class="st8" d="M192.04,70.53c36.92,8.23,67.71,33.89,81.1,69.05,5.26,13.81,6.34,29.44,5.3,44.41-2.08,29.94-19.41,55.78-46.11,68.7-14.3,6.92,12.63,13.52,13.71,38.4.23,5.33-1.73,10.99-6.88,11.62-3.86.47-10.23-1.49-10.68-6.14l-1.12-11.72c-.23-2.43-2.74-3.69-4.66-3.17-1.53.42-2.76,2.56-2.62,4.7,1.09,16.83-5.32,34.02-20.6,42.19-24.44,13.07-71.29,12.61-95.89,1.53-17.34-7.8-27.27-24.07-24.54-42.77.33-2.24-1.65-4.72-3.27-4.73-5.17-.03-4.6,7.18-5.14,12.18-.62,5.81-5.74,8.57-10.71,8.09-12.96-1.26-8.3-25.68,10.02-41.95,1.17-1.04,2.08-2.88,1.78-3.89s-.32-3.25-3.07-4.02c-7.45-2.1-19.39-12-25.53-16.71-27.88-32-29.77-81.74-6.7-117.8,13.69-21.4,35.12-37.4,59.67-44.49,4.91-1.42,10.88-4.49,15.32-4.69l4.07-2.2c23.7-2.48,47.26-2.41,70.67.22,2.42.1,4.36,1.3,5.89,3.18Z"/>
-        <path d="M150.78,341.35c-18.36,0-36.43-3.11-48.42-8.51-19.09-8.59-29.16-26.2-26.28-45.94.05-.37-.29-.98-.58-1.26-1.04.3-1.39,2.55-1.66,6.68-.06.96-.13,1.91-.22,2.79-.84,7.79-7.83,11.35-13.98,10.76-4.55-.44-7.85-3.11-9.28-7.52-3.4-10.45,4.33-27.87,17.6-39.66.4-.35.69-.89.8-1.18-.03-.11-.05-.23-.08-.35-.22-1.05-.29-1.1-.83-1.26-7.03-1.98-17.13-9.88-23.82-15.1-.99-.78-1.91-1.49-2.72-2.11l-.24-.18-.2-.23c-28.27-32.45-31.2-83.5-6.96-121.38,14.19-22.18,35.98-38.43,61.36-45.75,1.62-.47,3.39-1.14,5.26-1.85,3.38-1.28,6.87-2.6,10.02-2.91l4.02-2.17.59-.06c23.78-2.49,47.74-2.42,71.22.21,2.74.15,5.23,1.33,7.26,3.46,38.05,8.81,68.77,35.17,82.29,70.69,4.86,12.77,6.71,28.14,5.48,45.69-2.17,31.15-20.04,57.76-47.79,71.19-2.23,1.08-2.48,1.75-2.48,1.76-.1.91,2.57,3.87,4.34,5.82,5.16,5.71,12.96,14.34,13.55,27.99.35,8.07-3.47,13.99-9.51,14.73-3.05.38-7.54-.38-10.7-2.92-1.96-1.57-3.11-3.62-3.33-5.91l-1.12-11.72c0-.08-.02-.24-.25-.4-.18-.13-.41-.17-.54-.17-.23.23-.56.9-.51,1.63,1.28,19.78-7.22,37.03-22.18,45.03-13.14,7.03-31.77,10.13-50.12,10.13ZM75.74,279.6h.05c1.55,0,3.15.83,4.37,2.25,1.45,1.69,2.15,3.9,1.85,5.91-2.48,16.98,6.26,32.16,22.81,39.61,22.74,10.23,68.42,11.83,93.25-1.44,15.37-8.22,19.9-25.72,19.02-39.35-.23-3.57,1.89-6.99,4.83-7.79,1.87-.51,3.97-.13,5.62,1.01,1.63,1.12,2.62,2.82,2.81,4.77l1.12,11.72c.02.24.09.98,1.11,1.8,1.63,1.31,4.44,1.86,6.21,1.65,3.62-.45,4.37-5.56,4.25-8.52-.5-11.49-7.15-18.85-12-24.22-3.64-4.03-6.51-7.21-5.77-11,.62-3.19,3.58-4.96,5.76-6.01,25.8-12.48,42.4-37.23,44.42-66.21,1.16-16.67-.56-31.18-5.11-43.13-12.91-33.92-42.43-59.04-78.95-67.19l-1.02-.23-.66-.81c-1.1-1.35-2.27-2.01-3.69-2.07l-.21-.02c-22.89-2.58-46.25-2.67-69.43-.28-1.61.76-3.22,1.51-4.83,2.27-2.38.11-5.69,1.36-8.89,2.58-1.9.72-3.87,1.47-5.73,2-23.98,6.92-44.57,22.27-57.97,43.22-22.78,35.6-20.14,83.49,6.24,113.99.76.59,1.61,1.25,2.52,1.96,5.93,4.63,15.87,12.39,21.76,14.05,4.09,1.15,4.81,4.52,5.07,5.79.02.11.04.21.07.29.69,2.4-.82,5.32-2.67,6.97-12.4,11.02-18.22,26.12-15.88,33.31.69,2.12,2.01,3.2,4.16,3.41,3.26.32,6.98-1.24,7.43-5.43.09-.8.14-1.66.2-2.54.3-4.61.81-12.33,7.89-12.33Z"/>
-      </g>
-      <path d="M192.53,73.71l-2.95-.65c-8.65-3.05-20.95-6.32-35.96-6.95-19.61-.81-35.43,3.24-45.31,6.63l-.58-1.83c-4.07-12.82-3.58-24.46,1.41-33.68,4.46-8.24,11.85-14.06,20.27-15.95,7.29-1.64,14.68-.07,20.81,4.41,5.23,3.83,6.97,11.06,8.36,16.88.63,2.62,1.68,6.99,2.62,7.39,0,0,0,0,.01,0,.67,0,1.82-1.46,2.84-2.74,2.75-3.46,6.9-8.68,16-7.79,6.77.66,12.03,5.36,14.07,12.58,1.84,6.5,1.48,13.5-1.04,20.24-.18.49-.37.98-.55,1.47ZM156.31,65.57c11.04,0,22.04.71,32.76,2.88,1.51-5.1,1.6-10.27.24-15.09-1.48-5.24-5.03-8.5-9.75-8.96-6.4-.62-9.05,2.71-11.6,5.93-1.84,2.31-3.76,4.68-6.87,4.63-4.72-.11-6.01-5.51-7.38-11.22-1.27-5.28-2.7-11.26-6.45-14.01-5.02-3.67-10.81-4.91-16.76-3.57-6.91,1.56-13.25,6.59-16.97,13.46-5.06,9.36-3.82,20.06-1.59,27.96,4.35-.21,8.81-.48,13.13-.74,10.32-.62,20.8-1.26,31.24-1.26Z"/>
-      <path class="st13" d="M189.58,73.06c-11.58-1.52-24.7-2.61-39.13-2.74-14.4-.13-27.53.71-39.12,2.01-3.21-10.36-3.96-21.77,1.18-31.51,7.31-13.85,23.58-20.13,36.22-10.64,8.3,6.23,6.34,24.44,12.03,24.58,4.81.11,5.95-11.68,18.06-10.47,1.58.16,3.05.58,4.38,1.26,4.55,2.29,6.35,7.2,7.15,9.44,2.87,7.98.26,15.49-.79,18.09Z"/>
-      </g></g>
-      <g>
-        <path class="st3" d="M235.64,219.64c-8.4.96-15.77-3.27-19.26-9.52-4.01-7.19-2.71-15.57,2.4-21.83,5.87-7.19,14.99-9.47,23.22-5.63s12.99,11.9,11.45,20.74c-1.48,8.46-8,15.12-17.81,16.24Z"/>
-        <path class="st4" d="M68.09,217.64c-5.86.55-11.16.03-14.99-2.72-4.76-3.41-7.12-8.21-7.47-14.2-.54-9.58,6.05-19.05,15.44-20.26,11.9-1.53,21.05,4.53,23.17,15.75,1.82,9.64-5.13,20.39-16.16,21.43Z"/>
-      </g>
-      <g>
-        <path class="st6" d="M171.85,211.77c-3.89,8.86-13.18,11.97-21.34,12.17-8.85.22-17.83-3.21-22.22-11.95-3.2-6.38-3.12-16.03-.24-22.74,3.74-8.71,13.22-12.06,21.74-12.5s18.06,3.9,22.26,12.91c2.85,6.13,2.71,15.48-.21,22.11Z"/>
-        <path class="st11" d="M164.86,190.8c9.12,10.57-29.45,8.95-30.73,4.8-.38-1.24-.03-3.24,1.19-4.81,7.17-9.22,21.98-8.75,29.54.01Z"/>
-        <path class="st5" d="M166.97,204.03c-1.49,9.95-10.05,13.46-18.85,12.61-7.5-.73-14.42-3.78-14.89-12.69,11.25,2.92,21.38,2.07,33.74.08Z"/>
-      </g>
-      <g><g>
-        <path class="st7" d="M211.97,134.49c-2.49,4.32-8.15-4.65-21.11-2.72-1.26.19-3.41-.64-3.46-1.66-.04-.9.25-2.68,1.71-3.68,9.84-6.76,25.93,2.73,22.86,8.06Z"/>
-        <path class="st0" d="M111.24,129.97c.27,4.86-7.26-1.62-18.99,5.14-1.43.82-3.76.72-4.28-.54-2.81-6.77,12-13,21.6-8.52,1.59.74,1.62,2.97,1.67,3.93Z"/>
-      </g><g>
-        <path class="st1" d="M119.59,179.54c-3.07,7.16-9.54,10.92-16.08,10.74-7.42-.21-13.64-4.89-15.61-11.28-2.3-7.44.13-14.77,6.37-19.35,5.88-4.32,14.38-4.49,20.12-.1s8.45,12.37,5.19,19.99Z"/>
-        <path class="st10" d="M188.71,188.35c-8.75-4.56-10.77-14.68-7.1-22.7s13.61-11.6,22.04-7.78,11.39,14.12,7.73,22.55-13.82,12.55-22.66,7.94Z"/>
-        <path class="st9" d="M107.27,166.14c2.37-1.09,4.19.73,4.64,2.25.54,1.81-.25,3.62-1.88,4.34-1.75.76-3.7.11-4.42-1.44s-.6-4.11,1.66-5.15Z"/>
-        <path class="st9" d="M199.1,166.31c2.13-1.13,4.05.24,4.75,1.56.95,1.78.28,3.91-1.4,4.72s-3.5.45-4.46-.79c-1.17-1.52-1.17-4.28,1.11-5.49Z"/>
-      </g></g></g>
-    </symbol>
-  </svg>
-
-  <svg class="star-field" id="starField" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
-
-  <header class="header" role="banner">
-    <h1 class="brand">畜物語</h1>
-    <p class="meta" aria-hidden="true">CHIKUMONOGATARI</p>
-  </header>
-
-  <main id="main" class="zoom-stage" role="main" aria-label="畜物語 メインステージ">
-    <h2 class="visually-hidden">コッコちゃん吸入演出</h2>
-    <svg class="blackhole" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bh-halo">
-          <stop offset="55%" stop-color="rgba(80,160,220,0)"/>
-          <stop offset="78%" stop-color="rgba(110,190,240,0.18)"/>
-          <stop offset="100%" stop-color="rgba(80,160,220,0)"/>
-        </radialGradient>
-        <radialGradient id="bh-petal-c" cx="0.25" cy="0.5" r="0.5">
-          <stop offset="0%" stop-color="rgba(60,230,255,0.78)"/>
-          <stop offset="100%" stop-color="rgba(60,230,255,0)"/>
-        </radialGradient>
-        <radialGradient id="bh-petal-v" cx="0.25" cy="0.5" r="0.5">
-          <stop offset="0%" stop-color="rgba(180,110,255,0.62)"/>
-          <stop offset="100%" stop-color="rgba(180,110,255,0)"/>
-        </radialGradient>
-        <radialGradient id="bh-inner-c" cx="0.22" cy="0.5" r="0.45">
-          <stop offset="0%" stop-color="rgba(80,210,255,0.92)"/>
-          <stop offset="100%" stop-color="rgba(80,210,255,0)"/>
-        </radialGradient>
-        <radialGradient id="bh-inner-v" cx="0.22" cy="0.5" r="0.45">
-          <stop offset="0%" stop-color="rgba(190,120,255,0.78)"/>
-          <stop offset="100%" stop-color="rgba(190,120,255,0)"/>
-        </radialGradient>
-        <radialGradient id="bh-ring-glow">
-          <stop offset="55%" stop-color="rgba(120,200,255,0)"/>
-          <stop offset="68%" stop-color="rgba(140,220,255,0.45)"/>
-          <stop offset="73%" stop-color="rgba(190,235,255,0.85)"/>
-          <stop offset="78%" stop-color="rgba(140,220,255,0.4)"/>
-          <stop offset="100%" stop-color="rgba(120,200,255,0)"/>
-        </radialGradient>
-        <radialGradient id="bh-core">
-          <stop offset="60%" stop-color="#000"/>
-          <stop offset="100%" stop-color="rgba(0,0,0,0.85)"/>
-        </radialGradient>
-      </defs>
-      <circle r="100" fill="url(#bh-halo)"/>
-      <g class="bh-outer">
-        <circle r="95" fill="url(#bh-petal-c)"/>
-        <g transform="rotate(90)"><circle r="95" fill="url(#bh-petal-v)"/></g>
-        <g transform="rotate(180)"><circle r="95" fill="url(#bh-petal-c)" opacity="0.85"/></g>
-        <g transform="rotate(270)"><circle r="95" fill="url(#bh-petal-v)" opacity="0.85"/></g>
-      </g>
-      <g class="bh-inner">
-        <circle r="78" fill="url(#bh-inner-c)"/>
-        <g transform="rotate(120)"><circle r="78" fill="url(#bh-inner-v)"/></g>
-        <g transform="rotate(240)"><circle r="78" fill="url(#bh-inner-c)"/></g>
-      </g>
-      <circle r="62" fill="url(#bh-ring-glow)"/>
-      <circle r="62" fill="none" stroke="rgba(190,235,255,0.85)" stroke-width="1.2"/>
-      <circle r="58" fill="url(#bh-core)"/>
-    </svg>
-    <div class="chick-layer" id="chickLayer" aria-hidden="true"></div>
-
-    <nav class="menu" id="menu" aria-label="メインメニュー" aria-hidden="true">
-      <ul>
-        <li><a href="/story/"><span class="en">Story</span><span class="ja">作品</span></a></li>
-        <li><a href="/tsuriai/"><span class="en">Tsuriai</span><span class="ja">つりあい</span></a></li>
-        <li><a href="/smash/"><span class="en">Smash</span><span class="ja">大乱闘</span></a></li>
-        <li><a href="/rescue/"><span class="en">Rescue</span><span class="ja">救出</span></a></li>
-        <li><a href="/rescue2/"><span class="en">Rescue2</span><span class="ja">救出2</span></a></li>
-        <li><a href="/link/"><span class="en">Link</span><span class="ja">つなぐ</span></a></li>
-        <li><a href="/rush/"><span class="en">Rush</span><span class="ja">通勤</span></a></li>
-        <li><a href="/gp/"><span class="en">GP</span><span class="ja">レース</span></a></li>
-        <li><a href="/gp2/"><span class="en">GP2</span><span class="ja">レース2</span></a></li>
-        <li><a href="/mebuki/"><span class="en">Mebuki</span><span class="ja">芽吹き</span></a></li>
-        <li><a href="/mori/"><span class="en">Mori</span><span class="ja">島ぐらし</span></a></li>
-        <li><a href="/meta/"><span class="en">Meta</span><span class="ja">メタ空間</span></a></li>
-        <li><a href="/shiosai2/"><span class="en">Shiosai2</span><span class="ja">しおさい2</span></a></li>
-        <li><a href="/derby/"><span class="en">Derby</span><span class="ja">ダービー</span></a></li>
-        <li><a href="/sorageri/"><span class="en">Sorageri</span><span class="ja">空蹴り</span></a></li>
-        <li><a href="/sorageri-en/"><span class="en">Sorageri EN</span><span class="ja">空蹴り英語</span></a></li>
-        <li><a href="/sorageri-ja/"><span class="en">Sorageri JP</span><span class="ja">空蹴り日本語</span></a></li>
-        <li><a href="/letter/"><span class="en">Letter</span><span class="ja">手紙</span></a></li>
-        <li><a href="https://apps.apple.com/jp/app/%E3%82%BF%E3%83%88%E3%81%A6/id6797687954" target="_blank" rel="noopener noreferrer"><span class="en">Tatote</span><span class="ja">タトて</span></a></li>
-        <li><a href="/Library/"><span class="en">Library</span><span class="ja">畜学</span></a></li>
-        <li><a href="/changelog/"><span class="en">Log</span><span class="ja">畜史</span></a></li>
-      </ul>
-    </nav>
-  </main>
-
-  <div class="zoom-ui" role="group" aria-label="ズーム操作">
-    <button class="zoom-btn" id="zoomIn"  type="button" aria-label="ズームイン">+</button>
-    <button class="zoom-btn" id="zoomOut" type="button" aria-label="ズームアウト">−</button>
-    <output class="zoom-level" id="zoomLevel" aria-live="polite" aria-atomic="true">1.0×</output>
-  </div>
-
-  <button type="button" id="reloadBtn" class="reload-btn" aria-label="さいしんに更新（強制リロード）" title="さいしんに更新">
-    <img src="/chikumo.svg" alt="" width="40" height="40">
-  </button>
-
-  <button type="button" id="enterHint" class="enter-hint"
-          aria-label="メニューをひらく（ズームして遊びを選ぶ）">
-    <span class="lead" aria-hidden="true">ひらく</span>
-    <span class="sub" id="enterHintSub" aria-hidden="true">ZOOM IN</span>
-  </button>
-
-  <footer class="footer" role="contentinfo">© 畜物語 / CHIKUMONOGATARI</footer>
-
-  <button type="button" id="a2hsBtn" class="a2hs" aria-label="ホーム画面に追加">📲&nbsp;ホームに追加</button>
-  <div id="a2hsHint" class="a2hs-hint hidden" role="dialog" aria-label="ホーム画面に追加する方法">
-    <span class="x" id="a2hsHintClose">✕</span>
-    <b>ホーム画面に追加するには</b><br>
-    画面下の <b>共有ボタン</b>（□から↑）をタップ → <b>「ホーム画面に追加」</b> を選んでください。
-  </div>
-
-  <button type="button" id="dlSaveBtn" class="dlsave" hidden
-          aria-label="全ゲームをオフライン保存（通信の悪い場所でも遊べる）"
-          title="Wi-Fiのうちに全部保存しておくと、通信の悪い場所でも遊べます">
-    <span class="ico" aria-hidden="true">📥</span>
-    <span class="label">オフライン保存</span>
-    <span class="bar" aria-hidden="true"><span class="fill"></span></span>
-  </button>
-
-  <noscript>
-    <div class="noscript-msg">
-      JavaScript を有効にすると、<br>
-      コッコちゃんの吸入演出と視点ズームが体験できます。
+<main id="track" style="--places: 7">
+  <header class="hero">
+    <div class="hero-text">
+      <h1>タトて</h1>
+      <p class="hero-line" data-ab="hero-line">外に出よう。EQ空間</p>
     </div>
-  </noscript>
+  </header>
+  <div class="gap" aria-hidden="true"></div>
+  <section class="place" data-name="部屋"><div class="cap"><h2>部屋</h2><p>自分の部屋。扉を開けると、外の島へ。</p></div></section>
+  <section class="place" data-name="島"><div class="cap"><h2>島</h2><p>みんなが居る島。近づいて、声で話しかける。</p></div></section>
+  <section class="place" data-name="タトベガス"><div class="cap"><h2>タトベガス</h2><p>ゲームの台が並ぶ部屋。毎日1回、無料で挑める。</p></div></section>
+  <section class="place" data-name="タトモール"><div class="cap"><h2>タトモール</h2><p>タトコインでお買いもの。服屋さんと美容院。</p></div></section>
+  <section class="place" data-name="タトカフェ"><div class="cap"><h2>タトカフェ</h2><p>相席でおしゃべり。マスターの一杯。</p></div></section>
+  <section class="place" data-name="タト空港"><div class="cap"><h2>タト空港</h2><p>スカイこっこの飛行機で、次の島へ。</p></div></section>
+</main>
 
-<script>
-(() => {
-  'use strict';
+<ol class="dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
 
-  // ───────── Star field (SVG, vector — crisp at any zoom) ─────────
-  const SVG_NS = 'http://www.w3.org/2000/svg';
-  const XLINK  = 'http://www.w3.org/1999/xlink';
-  const starField = document.getElementById('starField');
+<section class="sheet" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">よくある質問</h2>
+  <div class="faq">
+    <h3>タトてとは？</h3>
+    <p>友達の名前を押すと「外へ行こう」の合図が、通知と振動で届くアプリです。iPhone と Apple Watch で使えて、友達は6人まで。</p>
+    <h3>タトバースとは？</h3>
+    <p>タトての中の3D空間です。こっこちゃんになって歩き、近くの人に声で話しかけられます。</p>
+    <h3>名前や顔は出る？</h3>
+    <p>タトバースでは出ません。みんな こっこちゃんの姿で、声は文字の吹き出しになって届きます。</p>
+    <h3>お金はかかる？</h3>
+    <p>App Store では無料です。中で使うタトコインなどの決まりは「決まりごと」にあります。</p>
+  </div>
+  <ul class="links">
+    <li><a href="/Library/tatote/tsukaikata/">使い方</a></li>
+    <li><a href="/Library/tatote/kimarigoto/">決まりごと</a></li>
+    <li><a href="https://www.instagram.com/tatote_official/" rel="noopener">Instagram</a></li>
+  </ul>
+</section>
 
-  function buildStars() {
-    while (starField.firstChild) starField.removeChild(starField.firstChild);
-    const w = window.innerWidth, h = window.innerHeight;
-    starField.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const count = Math.floor((w * h) / 4500);
-    for (let i = 0; i < count; i++) {
-      const c    = document.createElementNS(SVG_NS, 'circle');
-      const cool = Math.random() < 0.18;
-      const r    = (Math.random() * 1.1 + 0.2).toFixed(2);
-      const a    = (Math.random() * 0.6 + 0.25).toFixed(3);
-      const dur  = (1.6 + Math.random() * 4.2).toFixed(2);
-      const dly  = (-Math.random() * 5).toFixed(2);
-      c.setAttribute('cx', (Math.random() * w).toFixed(1));
-      c.setAttribute('cy', (Math.random() * h).toFixed(1));
-      c.setAttribute('r',  r);
-      c.setAttribute('fill', cool ? '#aadcff' : '#e1e8ff');
-      c.style.setProperty('--a',     a);
-      c.style.setProperty('--dur',   dur + 's');
-      c.style.setProperty('--delay', dly + 's');
-      starField.appendChild(c);
-    }
-  }
-  buildStars();
-  let resizeRaf = 0;
-  window.addEventListener('resize', () => {
-    if (resizeRaf) return;
-    resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; buildStars(); });
-  });
+<div class="cta">
+  <a href="https://apps.apple.com/jp/app/id6797687954" data-count="appstore">App Store で手に入れる</a>
+  <p class="hint">↓ 下へ送ると、カメラが進む</p>
+</div>
 
-  // ───────── Chicks (via single SVG sprite, <use> reuse) ─────────
-  const chickLayer = document.getElementById('chickLayer');
-  const CHICK_COUNT    = 28;
-  const CHICK_DUR_MS   = 2600;      // one chick's full flight→core duration
-  const SPAWN_INTERVAL = 0.011;     // progress units between consecutive spawns
-
-  function newTraj() {
-    return {
-      angle:      Math.random() * Math.PI * 2,
-      dist:       0.60 + Math.random() * 0.45,
-      wobble:     (Math.random() - 0.5) * 0.6,
-      initRot:    Math.random() * 360,
-      turns:      3 + Math.random() * 5,
-      startScale: 0.65 + Math.random() * 0.55,
-    };
-  }
-
-  const chicks = [];
-  for (let i = 0; i < CHICK_COUNT; i++) {
-    const el = document.createElement('div');
-    el.className = 'chick';
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 297.78 389.41');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    const use = document.createElementNS(SVG_NS, 'use');
-    use.setAttribute('href', '#chikumo');
-    use.setAttributeNS(XLINK, 'xlink:href', '#chikumo');
-    svg.appendChild(use);
-    el.appendChild(svg);
-    chickLayer.appendChild(el);
-    chicks.push({ el, active: false, startMs: 0, ...newTraj() });
-  }
-
-  // ───────── Virtual scroll (infinite, spawn trigger only) ─────────
-  let scrollDist  = 0;              // monotonically accumulating px
-  let nextSpawnAt = 0;              // next progress threshold for spawn
-  const SCROLL_SCALE = 2500;        // px per progress unit
-
-  function getScrollProgress() { return scrollDist / SCROLL_SCALE; }
-
-  function trySpawn(nowMs) {
-    for (const c of chicks) {
-      if (!c.active) {
-        Object.assign(c, newTraj());
-        c.active  = true;
-        c.startMs = nowMs;
-        return;
-      }
-    }
-  }
-
-  // Wheel (downward only advances; Ctrl/⌘+wheel is owned by zoom handler)
-  window.addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.metaKey) return;
-    if (e.deltaY > 0) scrollDist += e.deltaY;
-  }, { passive: true });
-
-  // Single-finger touch (upward swipe = scroll-down gesture)
-  let touchLastY = null;
-  window.addEventListener('touchstart', (e) => {
-    touchLastY = (e.touches.length === 1) ? e.touches[0].clientY : null;
-  }, { passive: true });
-  window.addEventListener('touchmove', (e) => {
-    if (e.touches.length !== 1 || touchLastY === null) return;
-    const y  = e.touches[0].clientY;
-    const dy = touchLastY - y;
-    if (dy > 0) scrollDist += dy;
-    touchLastY = y;
-  }, { passive: true });
-  window.addEventListener('touchend', () => { touchLastY = null; }, { passive: true });
-
-  // Keyboard: ArrowDown / PageDown / Space advance scroll
-  window.addEventListener('keydown', (e) => {
-    const tag = e.target && e.target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
-      scrollDist += (e.key === 'PageDown') ? window.innerHeight * 0.7 : 80;
-      e.preventDefault();
-    }
-  });
-
-  // ───────── Animation loop ─────────
-  function tick(t) {
-    // 1. Scroll → spawn new chicks (only spawning — not progression)
-    const progress = getScrollProgress();
-    if (nextSpawnAt < progress - 1) nextSpawnAt = progress - 1; // cap catch-up
-    while (progress >= nextSpawnAt) {
-      trySpawn(t);
-      nextSpawnAt += SPAWN_INTERVAL;
-    }
-
-    // 2. Each active chick animates by real time (unaffected by scroll)
-    const minDim = Math.min(window.innerWidth, window.innerHeight);
-    for (let i = 0; i < chicks.length; i++) {
-      const c = chicks[i];
-      if (!c.active) {
-        if (c.el.style.opacity !== '0') c.el.style.opacity = '0';
-        continue;
-      }
-      const elapsed = t - c.startMs;
-      if (elapsed >= CHICK_DUR_MS) {
-        c.active = false;
-        c.el.style.opacity = '0';
-        continue;
-      }
-      const u    = elapsed / CHICK_DUR_MS;
-      const ease = u * u * (1.4 - 0.4 * u);
-
-      const zoomF  = (typeof zoom === 'number') ? zoom : 1;
-      const radius = c.dist * minDim * 0.5 * (1 - ease) * zoomF;
-      const a      = c.angle + ease * Math.PI * 1.6 + c.wobble * Math.sin(u * Math.PI * 2);
-      const x      = Math.cos(a) * radius;
-      const y      = Math.sin(a) * radius;
-
-      const scale = c.startScale * (1 - ease) * (1 - u * 0.15) * zoomF;
-      const rot   = c.initRot + c.turns * 360 * ease;
-
-      let op;
-      if      (u < 0.08) op = u / 0.08;
-      else if (u > 0.92) op = (1 - u) / 0.08;
-      else               op = 1;
-      if (op < 0) op = 0; else if (op > 1) op = 1;
-
-      c.el.style.opacity = op.toFixed(3);
-      c.el.style.transform =
-        `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ` +
-        `rotate(${rot.toFixed(1)}deg) scale(${Math.max(0, scale).toFixed(3)})`;
-    }
-
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-
-  // ───────── Zoom (independent of scroll) ─────────
-  const stage     = document.getElementById('main');
-  const menu      = document.getElementById('menu');
-  const zoomLevel = document.getElementById('zoomLevel');
-  const ZOOM_MIN = 1.0, ZOOM_MAX = 6.0, MENU_THRESHOLD = 2.5;
-  let zoom = 1.0;
-
-  function setMenuInert(hidden) {
-    if (hidden) {
-      menu.setAttribute('aria-hidden', 'true');
-      if ('inert' in menu) menu.inert = true; else menu.setAttribute('inert', '');
-    } else {
-      menu.setAttribute('aria-hidden', 'false');
-      if ('inert' in menu) menu.inert = false; else menu.removeAttribute('inert');
-    }
-  }
-
-  const blackhole = document.querySelector('.blackhole');
-  const enterHint = document.getElementById('enterHint');
-
-  function applyZoom() {
-    // Apply scale DIRECTLY to blackhole SVG — Chrome's SVG renderer
-    // repaints at the new scale, so vector stays crisp at any zoom level.
-    blackhole.style.transform = `translate(-50%, -50%) scale(${zoom})`;
-    zoomLevel.textContent = zoom.toFixed(1) + '×';
-
-    if (zoom >= MENU_THRESHOLD) {
-      menu.classList.add('visible');
-      setMenuInert(false);
-      const k = Math.min(1, (zoom - MENU_THRESHOLD) / (ZOOM_MAX - MENU_THRESHOLD));
-      const visualScale = 0.6 + 0.4 * k;
-      menu.style.opacity   = (0.2 + 0.8 * k).toFixed(2);
-      menu.style.transform = `translate(-50%, -50%) scale(${visualScale.toFixed(4)})`;
-    } else {
-      menu.classList.remove('visible');
-      setMenuInert(true);
-      menu.style.opacity   = '0';
-      menu.style.transform = `translate(-50%, -50%) scale(0.6)`;
-    }
-    // 入口ボタンは「メニューが閉じている間」だけ見せる（開いたら消す）
-    if (enterHint) enterHint.classList.toggle('gone', zoom >= MENU_THRESHOLD);
-  }
-  applyZoom();
-
-  function setZoom(z) {
-    zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
-    applyZoom();
-  }
-
-  window.addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-      const delta = -e.deltaY * 0.005;
-      setZoom(zoom * Math.exp(delta));
-    }
-  }, { passive: false });
-
-  let gestureStartZoom = 1;
-  window.addEventListener('gesturestart',  (e) => { e.preventDefault(); gestureStartZoom = zoom; });
-  window.addEventListener('gesturechange', (e) => { e.preventDefault(); setZoom(gestureStartZoom * e.scale); });
-  window.addEventListener('gestureend',    (e) => { e.preventDefault(); });
-
-  let pinchStartDist = 0, pinchStartZoom = 1;
-  window.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      pinchStartDist = Math.hypot(dx, dy);
-      pinchStartZoom = zoom;
-    }
-  }, { passive: true });
-  window.addEventListener('touchmove', (e) => {
-    if (e.touches.length === 2 && pinchStartDist > 0) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      const d  = Math.hypot(dx, dy);
-      e.preventDefault();
-      setZoom(pinchStartZoom * (d / pinchStartDist));
-    }
-  }, { passive: false });
-  window.addEventListener('touchend', () => { pinchStartDist = 0; });
-
-  document.getElementById('zoomIn' ).addEventListener('click', () => setZoom(zoom * 1.3));
-  document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom / 1.3));
-
-  // ───────── Enter affordance: どの端末でも確実にメニューを開ける入口 ─────────
-  if (enterHint) {
-    const sub = document.getElementById('enterHintSub');
-    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if (sub) sub.textContent = coarse ? 'Pinch to open' : 'Zoom in';
-    let openRaf = 0;
-    enterHint.addEventListener('click', () => {
-      cancelAnimationFrame(openRaf);
-      const from = zoom, target = 3.2, t0 = performance.now(), dur = 700;
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) {
-        setZoom(target);
-        const first = menu.querySelector('a'); if (first) first.focus({ preventScroll: true });
-        return;
-      }
-      (function step(now) {
-        const k = Math.min(1, (now - t0) / dur);
-        const e = 1 - Math.pow(1 - k, 3);   // easeOutCubic
-        setZoom(from + (target - from) * e);
-        if (k < 1) {
-          openRaf = requestAnimationFrame(step);
-        } else {
-          const first = menu.querySelector('a'); if (first) first.focus({ preventScroll: true });
-        }
-      })(t0);
-    });
-  }
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === '+' || e.key === '=') { setZoom(zoom * 1.2); e.preventDefault(); }
-    if (e.key === '-' || e.key === '_') { setZoom(zoom / 1.2); e.preventDefault(); }
-    if (e.key === '0' || e.key === 'Escape') { setZoom(1); }
-  });
-
-  // ───────── Service Worker (offline-capable PWA) ─────────
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => { /* silent */ });
-    });
-  }
-})();
-</script>
-
-<script>
-/* オフライン保存: 全ゲーム＋Firebaseを先にキャッシュ → 通信の悪い場所でも遊べる */
-(function(){
-  var btn = document.getElementById('dlSaveBtn');
-  if(!btn) return;
-  if(!('serviceWorker' in navigator) || location.protocol === 'file:') return; // 非対応なら出さない
-  btn.hidden = false;
-
-  var fill  = btn.querySelector('.fill');
-  var label = btn.querySelector('.label');
-
-  function collectUrls(){
-    var set = {}, links = document.querySelectorAll('a[href^="/"]');
-    for(var i=0;i<links.length;i++){
-      var href = links[i].getAttribute('href');
-      if(href && href.charAt(0)==='/' && href.indexOf('//')!==0) set[href]=1; // 内部リンクのみ
-    }
-    set['/']=1;
-    // 世界ランキング用 Firebase（外部・全ゲーム共通）
-    set['https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js']=1;
-    set['https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js']=1;
-    set['https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js']=1;
-    return Object.keys(set);
-  }
-
-  var busy=false;
-  btn.addEventListener('click', function(){
-    if(busy) return;
-    var urls = collectUrls();
-    busy=true; btn.disabled=true; btn.classList.add('busy');
-    fill.style.width='0%'; label.textContent='保存中… 0/'+urls.length;
-
-    function onMsg(e){
-      var d=e.data||{};
-      if(d.type==='PRECACHE_PROGRESS'){
-        fill.style.width = Math.round(d.done/d.total*100)+'%';
-        label.textContent = '保存中… '+d.done+'/'+d.total;
-      } else if(d.type==='PRECACHE_DONE'){
-        fill.style.width='100%'; label.textContent='保存完了 ✓ オフラインでも遊べます';
-        navigator.serviceWorker.removeEventListener('message', onMsg);
-        setTimeout(function(){
-          btn.classList.remove('busy'); btn.disabled=false; busy=false;
-          label.textContent='オフライン保存'; fill.style.width='0%';
-        }, 4000);
-      }
-    }
-    navigator.serviceWorker.addEventListener('message', onMsg);
-
-    navigator.serviceWorker.ready.then(function(reg){
-      var target = reg.active || navigator.serviceWorker.controller;
-      if(!target){ throw new Error('no active sw'); }
-      target.postMessage({ type:'PRECACHE_ALL', urls: urls });
-    }).catch(function(){
-      navigator.serviceWorker.removeEventListener('message', onMsg);
-      label.textContent='保存できませんでした（あとで再試行）';
-      setTimeout(function(){
-        btn.classList.remove('busy'); btn.disabled=false; busy=false; label.textContent='オフライン保存';
-      }, 4000);
-    });
-  });
-})();
-</script>
-
-<script>
-/* ホームに追加（スマホのみ）: Android はネイティブのインストール、iOS Safari は手順を案内 */
-(function(){
-  var btn=document.getElementById('a2hsBtn'), hint=document.getElementById('a2hsHint');
-  if(!btn) return;
-  function mql(q){ return window.matchMedia && window.matchMedia(q).matches; }
-  var standalone = mql('(display-mode: standalone)') || navigator.standalone===true;
-  var isMobile = mql('(max-width: 860px)') || mql('(pointer: coarse)');
-  if(standalone || !isMobile) return;                       // インストール済み or PC → 出さない
-  var ua=navigator.userAgent||'';
-  var isIOS=/iphone|ipad|ipod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  var iOSSafari=isIOS && /safari/i.test(ua) && !/crios|fxios|edgios|chrome|android/i.test(ua);
-  var deferred=null;
-  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; btn.classList.add('show'); });
-  window.addEventListener('appinstalled', function(){ btn.classList.remove('show'); if(hint) hint.classList.add('hidden'); deferred=null; });
-  if(iOSSafari) btn.classList.add('show');                  // iOSはイベントが無いので案内用に表示
-  btn.addEventListener('click', function(){
-    if(deferred){ deferred.prompt(); var c=deferred.userChoice; deferred=null;
-      if(c&&c.then) c.then(function(){ btn.classList.remove('show'); }); return; }
-    if(hint) hint.classList.toggle('hidden');               // iOS等: 手順を表示
-  });
-  var x=document.getElementById('a2hsHintClose'); if(x) x.addEventListener('click', function(){ if(hint) hint.classList.add('hidden'); });
-})();
-</script>
-
-<script>
-/* こっこちゃん 強制リロード: キャッシュ削除＋ServiceWorker解除→キャッシュバスター付きで最新を取得 */
-(function(){
-  var btn=document.getElementById('reloadBtn'); if(!btn) return;
-  var busy=false;
-  btn.addEventListener('click', function(){
-    if(busy) return; busy=true; btn.classList.add('spinning');
-    var done=false;
-    function go(){ if(done) return; done=true;
-      var u=location.pathname + '?r=' + Date.now() + (location.hash||'');
-      try{ location.replace(u); }catch(e){ location.href=u; } }
-    var tasks=[];
-    try{ if(window.caches && caches.keys) tasks.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })); }catch(e){}
-    try{ if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
-      tasks.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })); }catch(e){}
-    if(tasks.length){ Promise.all(tasks).then(go).catch(go); setTimeout(go, 1500); }   // 失敗/遅延しても必ずリロード
-    else go();
-  });
-})();
-</script>
+<div class="edge top" aria-hidden="true"></div>
+<div class="edge bottom" aria-hidden="true"></div>
+<script type="module" src="/site.js"></script>
 </body>
 </html>

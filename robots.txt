@@ -1,3 +1,4 @@
+# 検索とAIの巡回は止めない(タトて ─ chikumo.jp)
 User-agent: *
 Allow: /
 

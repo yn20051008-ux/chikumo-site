@@ -1,29 +1,23 @@
 {
-  "name": "畜物語",
-  "short_name": "畜物語",
-  "description": "コッコちゃんとブラックホールの複合メディア作品",
+  "name": "タトて",
+  "short_name": "タトて",
+  "description": "友達の名前を押すと「外へ行こう」の合図が届くアプリ、タトて。タトバースは、こっこちゃんになって歩き、近くの人と声で話せる3D空間。",
   "id": "/",
   "start_url": "/",
   "scope": "/",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#05060a",
-  "theme_color": "#05060a",
+  "display": "browser",
+  "orientation": "portrait",
+  "background_color": "#efe6fb",
+  "theme_color": "#efe6fb",
   "lang": "ja",
   "dir": "ltr",
-  "categories": ["entertainment", "art"],
+  "categories": ["social", "lifestyle"],
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "related_applications": [
+    { "platform": "itunes", "url": "https://apps.apple.com/jp/app/id6797687954", "id": "6797687954" }
+  ],
+  "prefer_related_applications": true
 }
