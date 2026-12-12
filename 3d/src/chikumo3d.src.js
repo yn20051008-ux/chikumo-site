@@ -218,6 +218,33 @@ async function start() {
   function adoptAnims(g) {
     const mixer = new AnimationMixer(g.scene); mixers.push(mixer);
     for (const clip of g.animations) {
+      // 親が扉で縮むと、書き出した子の足踏みに位置の飛びと縮みが混ざる。
+      // 子には元の足踏みの傾きだけを与え、位置と大きさは行進する親に任せる。
+      const step = /^loop-kokko-step-(\d+)$/.exec(clip.name);
+      if (step) {
+        const tilt = clip.tracks.find(t => t.name.endsWith('.quaternion'));
+        clip.tracks = [tilt];
+        tilt.times.forEach((time, i) => {
+          const phase = (time / clip.duration + Number(step[1]) * 0.27) * 4 * Math.PI;
+          const half = -0.04 * Math.sin(phase);
+          tilt.values.set([0, 0, Math.sin(half), Math.cos(half)], i * 4);
+        });
+      }
+      // 先頭が戸の手前に来るまでに開く。逆に送ると列が離れてから閉まる。
+      if (clip.name === 'scroll-door-1') {
+        for (const track of clip.tracks) track.times.forEach((t, i) => {
+          track.times[i] = (t - 20 / fps) * 24 / 36;
+        });
+        clip.resetDuration();
+      }
+      if (clip.name.startsWith('scroll-kokko-walk-')) {
+        // 大きさゼロのコマで向きが初期値に戻り、消える直前に半回転するのを防ぐ。
+        const turn = clip.tracks.find(t => t.name.endsWith('.quaternion'));
+        const size = clip.tracks.find(t => t.name.endsWith('.scale'));
+        const end = size.times.findIndex((t, i) => size.values[3 * i] === 0);
+        if (end > 0 && turn.times[end] === size.times[end])
+          turn.values.copyWithin(4 * end, 4 * (end - 1), 4 * end);
+      }
       const a = mixer.clipAction(clip);
       a.play();
       if (clip.name.startsWith('scroll-')) { a.paused = true; scrollActs.push(a); }
