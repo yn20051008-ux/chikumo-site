@@ -25,7 +25,7 @@
 //   画面全部に出し、場所が替わると絵を替える(カメラは動かさない)。3Dの端末でも、読み込みの間は1枚目の絵が先に出る。
 // ■ 作り直し: three(MIT)と束ねて 3d/chikumo3d.js にする ──
 //   npm i --no-save three@0.187.0 && npx esbuild@0.28 3d/src/chikumo3d.src.js --bundle --minify --format=esm --legal-comments=eof --outfile=3d/chikumo3d.js
-import { WebGLRenderer, Scene, HemisphereLight, Color, AnimationMixer, MeshBasicMaterial, SRGBColorSpace, NoToneMapping } from 'three';
+import { WebGLRenderTarget, Mesh, Shape, ShapeGeometry, Texture, WebGLRenderer, Scene, HemisphereLight, Color, AnimationMixer, MeshBasicMaterial, SRGBColorSpace, NoToneMapping } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 
@@ -214,6 +214,75 @@ async function start() {
   const fps = +ud.fps || 24;
   const parts = parse(ud.parts, []);   // [{index, file}] ── 島から先の場所
 
+  // 扉の光の幕の手前に、次の場所の入口を映す。描画先は全6枚で共有する。
+  const view = new WebGLRenderTarget(384, 622);
+  const eye = camera.clone();
+  eye.aspect = view.width / view.height;
+  eye.updateProjectionMatrix();
+  const path = gltf.animations.find(c => c.name === 'scroll-cam').tracks;
+  const sample = suffix => path.find(t => t.name.endsWith(suffix)).createInterpolant();
+  const position = sample('.position'), rotation = sample('.quaternion');
+  const portals = [];
+  // Blender の gate (幅2.1、高さ3.4、上は半円) に合わせる。
+  const arch = new Shape();
+  arch.moveTo(-1.05, 0);
+  arch.lineTo(1.05, 0);
+  arch.absarc(0, 2.35, 1.05, 0, Math.PI);
+  arch.closePath();
+  const opening = new ShapeGeometry(arch);
+  const uv = opening.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 2.1 + 0.5, uv.getY(i) / 3.4);
+  function addPortal(g, clip) {
+    const dest = Number(clip.name.slice('scroll-door-'.length));
+    const leaf = g.scene.getObjectByName(clip.tracks[0].name.split('.')[0]);
+    if (!leaf || !places[dest]) return;
+    const screen = new Mesh(opening, new MeshBasicMaterial({ map: view.texture }));
+    screen.position.z = -0.12;
+    screen.visible = false;
+    leaf.parent.add(screen);
+    portals[dest] = screen;
+  }
+  let activeScreen;
+  function drawPortal(k, now) {
+    const dest = k + 1, screen = portals[dest];
+    if (activeScreen !== screen) {
+      if (activeScreen) activeScreen.visible = false;
+      activeScreen = screen;
+    }
+    if (!screen) return;
+    needPoster(dest);
+    if (!zones[dest]) {
+      const im = imgs[dest];
+      if (!im?.naturalWidth) return;
+      if (!screen.userData.poster) {
+        const tex = new Texture(im);
+        tex.colorSpace = SRGBColorSpace;
+        tex.repeat.y = Math.min(1, im.naturalWidth / im.naturalHeight / eye.aspect);
+        tex.offset.y = (1 - tex.repeat.y) / 2;
+        tex.needsUpdate = true;
+        screen.userData.poster = tex;
+      }
+      screen.material.map = screen.userData.poster;
+    } else {
+      // 次の場面の最初のカメラ位置。扉の中の動きは毎秒15回まで描く。
+      if (screen.visible && screen.material.map === view.texture && now - screen.userData.drawn < 66) return;
+      const time = places[dest].frame / fps;
+      eye.position.fromArray(position.evaluate(time));
+      eye.quaternion.fromArray(rotation.evaluate(time));
+      const dirty = edgeDirty;
+      showZone(dest);
+      renderer.setRenderTarget(view);
+      renderer.render(scene, eye);
+      renderer.setRenderTarget(null);
+      showZone(k);
+      edgeDirty = dirty;
+      screen.userData.drawn = now;
+      screen.material.map = view.texture;
+      screen.userData.poster?.dispose();
+      delete screen.userData.poster;
+    }
+    screen.visible = true;
+  }
   const mixers = [], scrollActs = [];
   function adoptAnims(g) {
     const mixer = new AnimationMixer(g.scene); mixers.push(mixer);
@@ -245,6 +314,7 @@ async function start() {
         if (end > 0 && turn.times[end] === size.times[end])
           turn.values.copyWithin(4 * end, 4 * (end - 1), 4 * end);
       }
+      if (clip.name.startsWith('scroll-door-')) addPortal(g, clip);
       const a = mixer.clipAction(clip);
       a.play();
       if (clip.name.startsWith('scroll-')) { a.paused = true; scrollActs.push(a); }
@@ -343,6 +413,7 @@ async function start() {
     let fl = Math.max(0, 1 - (now - flashAt) / 550);
     for (const c of cuts) if (f > c - 4 && f <= c) fl = Math.max(fl, (f - (c - 4)) / 4);
     flash.style.opacity = fl.toFixed(3);
+    drawPortal(k, now);
     renderer.render(scene, camera);
     // 帯の色: 描いた直後の画の上の端・下の端を読む(1秒に5回)。絵を出している間は絵の端
     if (stats.first3d != null && (edgeDirty || now - edgeAt > 200 || fl > 0)) {
