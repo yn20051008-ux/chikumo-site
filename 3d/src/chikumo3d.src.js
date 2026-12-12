@@ -215,10 +215,9 @@ async function start() {
   const parts = parse(ud.parts, []);   // [{index, file}] ── 島から先の場所
 
   // 扉の光の幕の手前に、次の場所の入口を映す。描画先は全6枚で共有する。
-  const view = new WebGLRenderTarget(384, 622);
+  const view = new WebGLRenderTarget(1, 1);
   const eye = camera.clone();
-  eye.aspect = view.width / view.height;
-  eye.updateProjectionMatrix();
+  const gateAspect = 2.1 / 3.4;
   const path = gltf.animations.find(c => c.name === 'scroll-cam').tracks;
   const sample = suffix => path.find(t => t.name.endsWith(suffix)).createInterpolant();
   const position = sample('.position'), rotation = sample('.quaternion');
@@ -237,6 +236,28 @@ async function start() {
     const leaf = g.scene.getObjectByName(clip.tracks[0].name.split('.')[0]);
     if (!leaf || !places[dest]) return;
     const screen = new Mesh(opening, new MeshBasicMaterial({ map: view.texture }));
+    // 遠くでは扉に収め、近くでは次のカメラと同じ画面座標で見る。
+    // 透視除算は補間後に行い、斜めから見ても三角形の境目を出さない。
+    screen.material.onBeforeCompile = shader => {
+      const vary = 'varying vec4 portalClip; varying float reveal;\n';
+      shader.vertexShader = vary + shader.vertexShader.replace('#include <project_vertex>', `
+        #include <project_vertex>
+        portalClip = gl_Position;
+        // 扉と画面のうち広い方まで描き、狭い方では左右だけ切り取る。
+        float aspect = projectionMatrix[1][1] / projectionMatrix[0][0];
+        float gate = ${gateAspect};
+        portalClip.x *= min(1., aspect / gate);
+        vMapUv.x = 0.5 + (vMapUv.x - 0.5) * min(1., gate / aspect);
+        float depth = -(modelViewMatrix * vec4(0., 1.7, 0., 1.)).z;
+        float height = 1.7 * projectionMatrix[1][1] / max(depth, 0.01);
+        reveal = smoothstep(0.55, 1.0, height);
+      `);
+      shader.fragmentShader = vary + 'uniform mat3 mapTransform;\n' + shader.fragmentShader.replace('#include <map_fragment>', `
+        vec2 screenUV = 0.5 + 0.5 * portalClip.xy / portalClip.w;
+        vec2 nextUV = (mapTransform * vec3(screenUV, 1.)).xy;
+        diffuseColor *= texture2D(map, mix(vMapUv, nextUV, reveal));
+      `);
+    };
     screen.position.z = -0.12;
     screen.visible = false;
     leaf.parent.add(screen);
@@ -257,12 +278,14 @@ async function start() {
       if (!screen.userData.poster) {
         const tex = new Texture(im);
         tex.colorSpace = SRGBColorSpace;
-        tex.repeat.y = Math.min(1, im.naturalWidth / im.naturalHeight / eye.aspect);
-        tex.offset.y = (1 - tex.repeat.y) / 2;
         tex.needsUpdate = true;
         screen.userData.poster = tex;
       }
-      screen.material.map = screen.userData.poster;
+      const tex = screen.userData.poster;
+      const ratio = im.naturalWidth / im.naturalHeight / eye.aspect;
+      tex.repeat.set(Math.min(1, 1 / ratio), Math.min(1, ratio));
+      tex.offset.set((1 - tex.repeat.x) / 2, (1 - tex.repeat.y) / 2);
+      screen.material.map = tex;
     } else {
       // 次の場面の最初のカメラ位置。扉の中の動きは毎秒15回まで描く。
       if (screen.visible && screen.material.map === view.texture && now - screen.userData.drawn < 66) return;
@@ -341,7 +364,12 @@ async function start() {
   function resize() {
     const w = root.clientWidth || innerWidth, h = root.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
+    camera.aspect = w / h;
+    eye.aspect = Math.max(camera.aspect, gateAspect);
+    camera.updateProjectionMatrix(); eye.updateProjectionMatrix();
+    const height = Math.min(cv.height, 960 / Math.max(1, eye.aspect));
+    view.setSize(Math.max(1, Math.round(height * eye.aspect)), Math.max(1, Math.round(height)));
+    if (activeScreen) activeScreen.userData.drawn = -Infinity;
     stats.size = `${w}x${h}@${dpr}`;
     edgeDirty = true;
   }
@@ -394,7 +422,7 @@ async function start() {
     frame += (target - frame) * Math.min(1, dt * 7);   // やわらかく追いつく
     if (Math.abs(target - frame) < 0.01) frame = target;
     let f = frame;
-    for (const c of cuts) if (f > c && f < c + gap) f = f - c < gap / 2 ? c : c + gap;   // 扉をくぐる間は飛ぶ
+    for (const c of cuts) if (f >= c - 4 && f < c + gap) f = c + gap;   // 枠が画面外に出たら、幕を通り越す前に次の入口へ
     for (const a of scrollActs) a.time = Math.min(f, a.getClip().duration * fps) / fps;
     for (const m of mixers) m.update(dt);
     const k = placeAt(f);
@@ -407,11 +435,10 @@ async function start() {
       imgs.forEach((im, i) => { im.style.opacity = i === wait ? '1' : '0'; });
       edgeDirty = true;
     }
-    // 扉をくぐる光: 扉の手前では送った量で満ち、くぐった瞬間からは時間で引く(途中で止まっても白いまま残らない)
+    // 扉をくぐる光: 切り替えの瞬間だけ淡く光らせる(途中で止まっても白いまま残らない)
     const side = cuts.map(c => f > c).join();
     if (side !== lastSide) { if (lastSide != null) flashAt = now; lastSide = side; }
-    let fl = Math.max(0, 1 - (now - flashAt) / 550);
-    for (const c of cuts) if (f > c - 4 && f <= c) fl = Math.max(fl, (f - (c - 4)) / 4);
+    const fl = 0.12 * Math.max(0, 1 - (now - flashAt) / 180);
     flash.style.opacity = fl.toFixed(3);
     drawPortal(k, now);
     renderer.render(scene, camera);
