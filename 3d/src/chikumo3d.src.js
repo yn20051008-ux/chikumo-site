@@ -137,15 +137,15 @@ function posterMode() {
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const probe = document.createElement('canvas');
-const can3d = !!(probe.getContext && probe.getContext('webgl2')) && !reduce.matches && !/[?&]poster\b/.test(location.search);
-if (!can3d) posterMode();
+const context = !reduce.matches && !/[?&]poster\b/.test(location.search) && probe.getContext && probe.getContext('webgl2', { antialias: true, powerPreference: 'high-performance', alpha: false });
+if (!context) posterMode();
 else start().catch(err => { console.warn('chikumo3d: 3Dを出せないので絵にする', err); canvasFail(); });
 
 function canvasFail() { const c = root.querySelector('canvas'); if (c) c.remove(); posterMode(); }
 
 // ---------------------------------------------------------------- 3D
 async function start() {
-  const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance', alpha: false });
+  const renderer = new WebGLRenderer({ canvas: probe, context, alpha: false });
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = NoToneMapping;   // ブレンダーの絵(Standard)とそろえる
   let dpr = Math.min(devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
@@ -157,6 +157,7 @@ async function start() {
   const gl = renderer.getContext();
 
   const draco = new DRACOLoader(); draco.setDecoderPath(ds.draco || '/3d/vendor/draco/');
+  draco.preload();   // モデルの転送中に解凍の準備も済ませる
   const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
   const baseUrl = new URL(ds.glb || '/3d/tatoverse.glb', location.href);
   async function load(url) {
@@ -430,7 +431,9 @@ async function start() {
     pump(Math.max(f, target));
     // まだ読み終えていない場所では、その場所の絵を上に出しておく
     const wait = !zones[k] ? k : -1;
-    if (stats.first3d != null && wait !== posterK) {
+    // 初回はこのフレームで描いた3Dにすぐ切り替える。静止画同士の切り替えは従来どおり。
+    if (stats.first3d == null && imgs[0]) imgs[0].style.transitionDuration = '.18s';
+    if (wait !== posterK) {
       posterK = wait; if (wait >= 0) needPoster(wait);
       imgs.forEach((im, i) => { im.style.opacity = i === wait ? '1' : '0'; });
       edgeDirty = true;
@@ -451,8 +454,7 @@ async function start() {
     const used = performance.now() - now;
     if (stats.first3d == null) {
       stats.first3d = Math.round(performance.now());   // 頁を開いてから(ms)
-      setTimeout(() => { imgs.forEach((im, i) => { if (i !== posterK) im.style.opacity = '0'; }); }, 60);
-      posterK = -1; edgeDirty = true;
+      edgeDirty = true;
     }
     n++; acc += now - last; cpu += used; last = now;
     if (n === 60) {

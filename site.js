@@ -1,6 +1,16 @@
 // トップの頁の式(3Dの式とは別)。
 // 1) 3Dの式は、頁の字が1度描かれてから読む(字と1枚目の絵を先に出す ── 式が先に走ると最初の1コマが遅れる)
 //    描く合図(requestAnimationFrame)が来ない時(裏のタブなど)も、0.4秒で読み始める
+// 入口のモデルは3Dの式の到着を待たずに読み始める。静止画表示では不要。
+const glb = document.querySelector('[data-chikumo3d]')?.dataset.glb;
+if (glb && window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]poster\b/.test(location.search)) {
+  const model = document.createElement('link');
+  model.rel = 'preload';
+  model.as = 'fetch';
+  model.crossOrigin = 'anonymous';
+  model.href = glb;
+  document.head.appendChild(model);
+}
 let started = false;
 const start3d = () => { if (!started) { started = true; import('/3d/chikumo3d.js'); } };
 requestAnimationFrame(() => setTimeout(start3d, 0));
