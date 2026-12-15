@@ -5,118 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>タトての使い方</title>
 <meta name="description" content="タトてでできること。押すと届く、定型文、声、タトタイマー、タトGPS、通知から返す、今の状態、KYO、タトカ、タトークン、タトPay、タトバース、タトログ、タトワ、Apple Watch。">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta property="og:title" content="タトての使い方">
 <meta property="og:description" content="タトてでできること。押すと届く、定型文、声、タトタイマー、タトGPS、通知から返す、今の状態、KYO、タトカ、タトークン、タトPay、タトバース、タトログ、タトワ、Apple Watch。">
 <link rel="canonical" href="https://chikumo.jp/Library/tatote/tsukaikata/">
 <link rel="icon" type="image/svg+xml" href="/chikumo.svg">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+/* トップ(index.html)と同じ色と字。端末が暗い設定でも、空の薄紫のまま(color-scheme: light) */
 :root{
-  /* Shared/AppTheme.swift の実値 */
-  --bg:#FFF9FC; --surface:#FFFFFF;
-  --pink:#EC5C9E; --soft-pink:#FBE2EE;
-  --lavender:#C894E8; --soft-lavender:#F2E5FA;
-  --ink:#251F2C; --ink-2:#77717D;
-  --sep:#F0E7ED; --green:#67D878;
-  --r-card:26px; --r-btn:22px; --gap:14px; --pad:18px;
-  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
-  --round:ui-rounded,-apple-system,"Hiragino Sans",sans-serif;
+  color-scheme:light;
+  --sky:#efe6fb; --card:#ffffff; --ink:#3a2d5c; --ink-soft:#5c4f80;
+  --pink:#c9346f; --pink-deep:#ac275d; --soft-pink:#fbe2ee; --lavender:#c894e8;
+  --round:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;
+  font-family:var(--round); color:var(--ink); -webkit-text-size-adjust:100%;
 }
-html,body{min-height:100%;}
-body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.75;
-  -webkit-font-smoothing:antialiased;}
-.wrap{max-width:30rem;margin:0 auto;padding:calc(var(--pad) * 1.6) var(--pad) 4rem;}
+html,body{background:var(--sky);min-height:100%;}
+body{line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;}
+.wrap{position:relative;width:min(456px,100% - 32px);margin:0 auto;
+  padding:calc(env(safe-area-inset-top) + 20px) 0 calc(env(safe-area-inset-bottom) + 28px);}
+
+/* 右上の白い雲の丸(飾り) */
+.cloud{position:absolute;top:calc(env(safe-area-inset-top) + 18px);right:4px;width:84px;height:44px;pointer-events:none;}
+.cloud i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgb(58 45 92 / .06);}
+.cloud i:nth-child(1){left:0;top:12px;width:32px;height:32px;}
+.cloud i:nth-child(2){left:22px;top:0;width:40px;height:40px;}
+.cloud i:nth-child(3){left:54px;top:14px;width:28px;height:28px;}
 
 a.back{display:inline-flex;align-items:center;justify-content:center;
-  width:44px;height:44px;border-radius:50%;background:var(--surface);
-  box-shadow:0 6px 14px rgba(236,92,158,0.08);text-decoration:none;
-  color:var(--ink);font-size:20px;margin-bottom:1.4rem;}
-
-header{margin-bottom:1.6rem;}
-h1{font-size:2.1rem;font-weight:800;letter-spacing:0.04em;display:flex;align-items:center;gap:0.4rem;}
+  width:44px;height:44px;border-radius:50%;background:var(--card);
+  box-shadow:0 8px 26px rgb(58 45 92 / .12);text-decoration:none;
+  color:var(--ink);font-size:20px;font-weight:800;}
+a.back:active{transform:scale(.95);}
+header{margin:14px 0 18px;}
+h1{font-size:1.875rem;line-height:1.25;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;}
 h1 .heart{color:var(--pink);font-size:1.5rem;}
-header p{margin-top:0.2rem;font-size:0.88rem;color:var(--ink-2);}
 
-.card{background:var(--surface);border-radius:var(--r-card);padding:var(--pad);
-  box-shadow:0 6px 14px rgba(236,92,158,0.08);margin-bottom:var(--gap);}
-.card h2{font-size:0.82rem;font-weight:700;color:var(--ink-2);margin-bottom:0.9rem;letter-spacing:0.04em;}
+/* 見出し(ピンクの丸い帯) */
+.group{margin-top:22px;container-type:inline-size;}
+.group:first-of-type{margin-top:0;}
+.group h2{display:inline-flex;align-items:center;min-height:34px;padding:2px 18px;border-radius:999px;
+  background:var(--soft-pink);color:var(--pink-deep);font-size:.9375rem;font-weight:800;letter-spacing:.04em;margin-bottom:12px;}
 
-/* 本＝アプリの絵文字の丸 */
-.books{display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem 0.6rem;}
-.book{display:flex;flex-direction:column;align-items:center;gap:0.45rem;
-  text-decoration:none;color:inherit;}
-.disc{width:74px;height:74px;border-radius:50%;background:var(--surface);
-  display:flex;align-items:center;justify-content:center;font-size:32px;
-  border:1px solid var(--sep);position:relative;transition:transform .16s ease;}
-.book:hover .disc,.book:focus-visible .disc{transform:scale(1.06);}
-.book.open .disc{border:3px solid transparent;
-  background:linear-gradient(var(--surface),var(--surface)) padding-box,
+/* 札: 白・角丸24・薄い影(トップの「よくある質問」の紙と同じ) */
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.panels.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+.panel{background:var(--card);border-radius:24px;padding:16px 12px 14px;
+  box-shadow:0 8px 26px rgb(58 45 92 / .10);min-width:0;overflow-wrap:anywhere;text-wrap:pretty;word-break:auto-phrase;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.panel.wide{grid-column:1 / -1;}
+
+/* 使い方: 絵で見せる */
+.row{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap;font-size:1.5rem;line-height:1.3;}
+.row .arrow{color:var(--pink);font-size:1rem;font-weight:800;}
+.row .x{font-size:1.25rem;font-weight:800;color:var(--ink);}
+.row .bubble{background:var(--soft-pink);border-radius:16px;padding:.1rem .5rem;font-size:.8125rem;font-weight:700;line-height:1.5;}
+.row .grey{filter:grayscale(1);opacity:.45;}
+.tag{margin-top:.5rem;font-size:.8125rem;line-height:1.55;color:var(--ink-soft);font-weight:600;}
+
+/* 数の輪(薄紫→ピンク)は今までと同じ */
+.ring{display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%;
+  width:3.25rem;height:3.25rem;max-width:100%;border:6px solid transparent;
+  font-size:1.125rem;font-weight:800;color:var(--ink);line-height:1;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
              linear-gradient(135deg,var(--lavender),var(--pink)) border-box;}
-.book.shut{cursor:default;}
-.book.shut .disc{background:#F6F3F5;border-color:var(--sep);filter:grayscale(1);opacity:0.55;}
-.book.shut .name{color:var(--ink-2);opacity:0.7;}
-.name{font-size:0.74rem;font-weight:700;text-align:center;line-height:1.35;}
+.ring.n3{font-size:.9375rem;}
+.row .ring{width:2.5rem;height:2.5rem;border-width:5px;font-size:.875rem;}
 
-/* 鍵の印(語ではなく形で示す) */
-.legend{display:flex;gap:1.2rem;align-items:center;justify-content:center;
-  margin:0.2rem 0 1.2rem;font-size:0.78rem;color:var(--ink-2);}
-.legend span{display:inline-flex;align-items:center;gap:0.35rem;}
-.dot{width:16px;height:16px;border-radius:50%;display:inline-block;}
-.dot.on{background:linear-gradient(135deg,var(--lavender),var(--pink));}
-.dot.off{background:#DCD5DA;}
+/* 決まりごと: 輪を上に、絵と字を下に */
+.num .lbl{display:block;margin-top:.5rem;font-size:.75rem;line-height:1.5;color:var(--ink-soft);font-weight:600;}
+.num{justify-content:flex-start;}
+.num .what{font-size:1rem;}
+.num.wide{flex-direction:row;justify-content:flex-start;gap:12px;text-align:left;padding:14px 16px;}
+.num.wide .lbl{margin-top:0;font-size:.8125rem;}
 
-footer{margin-top:2rem;text-align:center;font-size:0.74rem;color:var(--ink-2);}
-footer a{color:var(--ink-2);}
+/* 頁の終わりの App Store(トップのボタンと同じ見た目。下に付いて回らない) */
+.get{display:flex;align-items:center;justify-content:center;text-align:center;
+  width:min(320px,100%);min-height:54px;margin:28px auto 0;padding:8px 20px;border-radius:27px;
+  background:var(--pink);color:#fff;text-decoration:none;font-size:1.0625rem;font-weight:800;letter-spacing:.02em;line-height:1.3;
+  box-shadow:0 8px 22px rgb(184 45 104 / .32);}
+.get:active{background:var(--pink-deep);transform:scale(.98);}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
 
-/* 本のページ */
-.lead{font-size:0.95rem;color:var(--ink-2);margin-bottom:1.2rem;}
-.step{display:flex;align-items:center;gap:0.5rem;font-size:30px;margin:0.2rem 0 0.5rem;flex-wrap:wrap;}
-.step .arrow{color:var(--pink);font-size:20px;font-weight:700;}
-.step .chip{background:var(--soft-pink);border-radius:999px;padding:0.1rem 0.7rem;
-  font-size:0.86rem;font-weight:700;color:var(--ink);}
-.cap{font-size:0.84rem;color:var(--ink-2);}
-.ring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-family:var(--round);font-size:2rem;font-weight:800;color:var(--ink);
-  border:9px solid transparent;
-  background:linear-gradient(var(--surface),var(--surface)) padding-box,
-             linear-gradient(135deg,var(--lavender),var(--pink)) border-box;}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:0.55rem 0.9rem;align-items:baseline;}
-.facts .k{font-size:1.5rem;line-height:1.2;}
-.facts .v{font-family:var(--round);font-size:1.05rem;font-weight:700;}
-.facts .v small{display:block;font-family:var(--sans);font-size:0.78rem;font-weight:400;color:var(--ink-2);}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#17131A;--surface:#221C26;--ink:#F1EAF2;--ink-2:#A79FAC;--sep:#332B37;
-        --soft-pink:#3A2330;--soft-lavender:#2E2440;}
-  .book.shut .disc{background:#2A232E;}
-  .dot.off{background:#4A414F;}
-}
+footer{margin-top:14px;text-align:center;font-size:.8125rem;color:var(--ink-soft);}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink-soft);font-weight:700;}
 
-/* 本のページ: 絵で見せる */
-.panels{display:grid;gap:var(--gap);}
-.panel{background:var(--surface);border-radius:var(--r-card);padding:1.1rem var(--pad);
-  box-shadow:0 6px 14px rgba(236,92,158,0.08);}
-.row{display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;font-size:34px;line-height:1.25;}
-.row .arrow{color:var(--pink);font-size:22px;font-weight:800;}
-.row .x{font-family:var(--round);font-size:1.4rem;font-weight:800;color:var(--ink);}
-.row .bubble{background:var(--soft-pink);border-radius:16px;padding:0.15rem 0.7rem;
-  font-size:0.95rem;font-weight:700;}
-.row .grey{filter:grayscale(1);opacity:0.45;}
-.tag{margin-top:0.55rem;font-size:0.82rem;color:var(--ink-2);}
-.num{display:flex;align-items:center;gap:0.9rem;}
-.num .ring{width:70px;height:70px;border-width:7px;font-size:1.5rem;flex:none;}
-.num .what{font-size:26px;}
-.num .cap{font-size:0.82rem;color:var(--ink-2);}
-
+/* 小さい画面・大きい字: 列を減らして、はみ出さない */
+@container (width < 16rem){ .panels{grid-template-columns:minmax(0,1fr);} }
+@container (width < 17rem){ .panels.three{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:359px){ .row{font-size:1.375rem;} .panel{padding:14px 10px 12px;} .three .panel{padding:14px 6px 12px;} }
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="cloud" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="back" href="/Library/tatote/">←</a>
 <header>
   <h1>使い方<span class="heart">♡</span></h1>
 </header>
 
+<section class="group" aria-labelledby="g0">
+<h2 id="g0">タトモ</h2>
 <div class="panels">
   <div class="panel">
     <div class="row">👋<span class="arrow">→</span>👤<span class="arrow">→</span>📳</div>
@@ -190,27 +179,33 @@ footer a{color:var(--ink-2);}
     <div class="row">🪙<span class="arrow">→</span>👤</div>
     <div class="tag">タトPayを、タトモへ渡す</div>
   </div>
-  <div class="panel">
+  <div class="panel wide">
     <div class="row">🪙<span class="arrow">→</span>👋<span class="x">×10</span></div>
     <div class="tag">1タトPayで、タトークン10</div>
   </div>
-  <div class="panel">
+</div>
+</section>
+
+<section class="group" aria-labelledby="g1">
+<h2 id="g1">タトバース</h2>
+<div class="panels">
+  <div class="panel wide">
     <div class="row">🎤<span class="arrow">→</span>💬</div>
-    <div class="tag">タトバースで、近くのこっこに声で話しかける</div>
+    <div class="tag">近くのこっこに声で話しかける</div>
   </div>
-  <div class="panel">
+  <div class="panel wide">
     <div class="row">🚪<span class="arrow">→</span>🏝️<span class="arrow">→</span>🎰<span class="arrow">→</span>🛍️<span class="arrow">→</span>☕<span class="arrow">→</span>✈️</div>
     <div class="tag">ドアを押すと、島・タトベガス・タトモール・タトカフェ・タト空港へ</div>
   </div>
-  <div class="panel">
+  <div class="panel wide">
     <div class="row">🛌 👣<span class="arrow">→</span>🏃</div>
-    <div class="tag">タトバースのこっこは、よく寝ると速く、たくさん歩くと遠くまで</div>
+    <div class="tag">こっこは、よく寝ると速く、たくさん歩くと遠くまで</div>
   </div>
-  <div class="panel">
+  <div class="panel wide">
     <div class="row">📡 🗺️</div>
-    <div class="tag">タトバースのどこに、こっこがいるか分かる</div>
+    <div class="tag">どこに、こっこがいるか分かる</div>
   </div>
-  <div class="panel">
+  <div class="panel wide">
     <div class="row">🎰 ✨</div>
     <div class="tag">光る台は1台につき毎日1回無料。週間・月間・歴代を切り替えて、次の目標を見てみよう。1位でも翌日また挑戦できるよ</div>
   </div>
@@ -254,6 +249,12 @@ footer a{color:var(--ink-2);}
     <div class="row">🦅<span class="arrow">→</span>🏝️</div>
     <div class="tag">ワシに乗ると、前の島へ戻る</div>
   </div>
+</div>
+</section>
+
+<section class="group" aria-labelledby="g2">
+<h2 id="g2">そのほか</h2>
+<div class="panels">
   <div class="panel">
     <div class="row">📅 🔍</div>
     <div class="tag">送った・届いたを日ごとに</div>
@@ -270,11 +271,14 @@ footer a{color:var(--ink-2);}
     <div class="row">⌚️ 👋 😴 💬 📅 📷</div>
     <div class="tag">Watchだけでも、ほぼ全部</div>
   </div>
-  <div class="panel">
+  <div class="panel wide">
     <div class="row">📝<span class="arrow">→</span>📌</div>
     <div class="tag">困ったときは、10文字で開発者へ</div>
   </div>
 </div>
+</section>
+
+<a class="get" href="https://apps.apple.com/jp/app/id6797687954">App Store で手に入れる</a>
 
 <footer><a href="/Library/tatote/">本棚</a> ・ <a href="/">chikumo.jp</a></footer>
 </div>
