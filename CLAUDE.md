@@ -22,6 +22,7 @@
 | `robots.txt` / `sitemap.xml` / `llms.txt` | 検索とAIへの案内。サイトマップは残る頁だけ | 頁を足し引きしたら直す |
 | `app-ads.txt` / `CNAME` | 広告の届け出・独自ドメイン | **1バイトも変えない** |
 | `404.html` | 見つかりません | |
+| `go.html` / `ab/go.js` | 中継の頁 `chikumo.jp/go?from=instagram\|youtube`。来た元を1回数えて、すぐ App Store へ送る(Instagram・YouTube のリンクの先)。検索に載せない・サイトマップに入れない | 頁の鳴。URL を変えない(外のリンクが指している) |
 
 ## 字の決まり
 
