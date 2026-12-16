@@ -103,7 +103,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 <body>
 <div class="wrap">
 <div class="cloud" aria-hidden="true"><i></i><i></i><i></i></div>
-<a class="back" href="/Library/tatote/">←</a>
+<a class="back" href="/">←</a>
 <header>
   <h1>使い方<span class="heart">♡</span></h1>
 </header>
@@ -286,5 +286,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 
 <footer><a href="/Library/tatote/">本棚</a> ・ <a href="/">chikumo.jp</a></footer>
 </div>
+<script>
+/* 戻るボタン: 同じサイトの頁から来て履歴があれば1つ前へ戻る。直接開いた・外から来たときは href の新しいトップ / へ */
+document.querySelector('a.back').addEventListener('click', function (e) {
+  var r = document.referrer;
+  if (!r || history.length < 2) return;
+  try { if (new URL(r).origin !== location.origin) return; } catch (_) { return; }
+  e.preventDefault();
+  history.back();
+});
+</script>
 </body>
 </html>
