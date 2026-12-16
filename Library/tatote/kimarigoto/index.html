@@ -75,7 +75,11 @@ h1 .heart{color:var(--pink);font-size:1.5rem;}
 /* 決まりごと: 輪を上に、絵と字を下に */
 .num .lbl{display:block;margin-top:.5rem;font-size:.75rem;line-height:1.5;color:var(--ink-soft);font-weight:600;}
 .num{justify-content:flex-start;}
-.num .what{font-size:1rem;}
+.num .what{display:block;font-size:1rem;}
+/* 名前は言葉ごとのかたまり(折れない)の間の<wbr>でだけ折る。text-wrap:pretty は WebKit では行の長さを均すので、
+   1行めが「絵文字+1字」まで縮み言葉の途中で折れていた。ここでは使わない */
+.num .cap{display:block;overflow-wrap:normal;text-wrap:wrap;}
+.num .cap>span{white-space:nowrap;}
 .num.wide{flex-direction:row;justify-content:flex-start;gap:12px;text-align:left;padding:14px 16px;}
 .num.wide .lbl{margin-top:0;font-size:.8125rem;}
 
@@ -94,6 +98,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 @container (width < 16rem){ .panels{grid-template-columns:minmax(0,1fr);} }
 @container (width < 17rem){ .panels.three{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:359px){ .row{font-size:1.375rem;} .panel{padding:14px 10px 12px;} .three .panel{padding:14px 6px 12px;} }
+/* 3列で札の中が77pxまで狭まると、12pxでは「（持てる最大）」などの括弧が1行に入らない。読める下限の11pxへ */
+@media (max-width:359px){ .three .num:not(.wide) .lbl{font-size:.6875rem;} }
 </style>
 </head>
 <body>
@@ -109,79 +115,79 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 <div class="panels three">
   <div class="panel num">
     <span class="ring">6</span>
-    <span class="lbl"><span class="what">👥</span> <span class="cap">タトモ</span></span>
+    <span class="lbl"><span class="what">👥</span> <span class="cap"><span>タトモ</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">3</span>
-    <span class="lbl"><span class="what">🏷️</span> <span class="cap">名前の文字</span></span>
+    <span class="lbl"><span class="what">🏷️</span> <span class="cap"><span>名前の</span><wbr><span>文字</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">60</span>
-    <span class="lbl"><span class="what">⏱️</span> <span class="cap">招待コード（秒）</span></span>
+    <span class="lbl"><span class="what">⏱️</span> <span class="cap"><span>招待コード</span><wbr><span>（秒）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">24</span>
-    <span class="lbl"><span class="what">📩</span> <span class="cap">友達申請（時間）</span></span>
+    <span class="lbl"><span class="what">📩</span> <span class="cap"><span>友達申請</span><wbr><span>（時間）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">60</span>
-    <span class="lbl"><span class="what">👋</span> <span class="cap">タトークン（持てる最大）</span></span>
+    <span class="lbl"><span class="what">👋</span> <span class="cap"><span>タトークン</span><wbr><span>（持てる最大）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">60</span>
-    <span class="lbl"><span class="what">👊</span> <span class="cap">連打（1回で）</span></span>
+    <span class="lbl"><span class="what">👊</span> <span class="cap"><span>連打</span><wbr><span>（1回で）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">60</span>
-    <span class="lbl"><span class="what">📺</span> <span class="cap">動画で回復（満タンまで）</span></span>
+    <span class="lbl"><span class="what">📺</span> <span class="cap"><span>動画で</span><wbr><span>回復</span><wbr><span>（満タンまで）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">10</span>
-    <span class="lbl"><span class="what">🪙</span> <span class="cap">1タトPayで換わるタトークン</span></span>
+    <span class="lbl"><span class="what">🪙</span> <span class="cap"><span>1タトPayで</span><wbr><span>換わる</span><wbr><span>タトークン</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">6</span>
-    <span class="lbl"><span class="what">💸</span> <span class="cap">タトPayを渡す（1日の回数）</span></span>
+    <span class="lbl"><span class="what">💸</span> <span class="cap"><span>タトPayを</span><wbr><span>渡す</span><wbr><span>（1日の回数）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">2</span>
-    <span class="lbl"><span class="what">🔔</span> <span class="cap">通知から返せる数</span></span>
+    <span class="lbl"><span class="what">🔔</span> <span class="cap"><span>通知から</span><wbr><span>返せる数</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">27</span>
-    <span class="lbl"><span class="what">💬</span> <span class="cap">定型文</span></span>
+    <span class="lbl"><span class="what">💬</span> <span class="cap"><span>定型文</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">6</span>
-    <span class="lbl"><span class="what">✍️</span> <span class="cap">定型文の文字（1つ）</span></span>
+    <span class="lbl"><span class="what">✍️</span> <span class="cap"><span>定型文の</span><wbr><span>文字</span><wbr><span>（1つ）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">18</span>
-    <span class="lbl"><span class="what">🔗</span> <span class="cap">定型文をつなげた文字</span></span>
+    <span class="lbl"><span class="what">🔗</span> <span class="cap"><span>定型文を</span><wbr><span>つなげた</span><wbr><span>文字</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">54</span>
-    <span class="lbl"><span class="what">😴</span> <span class="cap">今の状態</span></span>
+    <span class="lbl"><span class="what">😴</span> <span class="cap"><span>今の</span><wbr><span>状態</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">27</span>
-    <span class="lbl"><span class="what">📝</span> <span class="cap">ひとこと（1枠の長さは定型文と同じ）</span></span>
+    <span class="lbl"><span class="what">📝</span> <span class="cap"><span>ひとこと</span><wbr><span>（1枠の</span><wbr><span>長さは</span><wbr><span>定型文と</span><wbr><span>同じ）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">1</span>
-    <span class="lbl"><span class="what">📷</span> <span class="cap">KYO（1人1枚・日付で消える）</span></span>
+    <span class="lbl"><span class="what">📷</span> <span class="cap"><span>KYO</span><wbr><span>（1人1枚・</span><wbr><span>日付で</span><wbr><span>消える）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring">2</span>
-    <span class="lbl"><span class="what">🤝</span> <span class="cap">タトワ（両方が入れたときだけ）</span></span>
+    <span class="lbl"><span class="what">🤝</span> <span class="cap"><span>タトワ</span><wbr><span>（両方が</span><wbr><span>入れた</span><wbr><span>ときだけ）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring n3">300</span>
-    <span class="lbl"><span class="what">🖼️</span> <span class="cap">写真（KB）</span></span>
+    <span class="lbl"><span class="what">🖼️</span> <span class="cap"><span>写真</span><wbr><span>（KB）</span></span></span>
   </div>
   <div class="panel num">
     <span class="ring n3">365</span>
-    <span class="lbl"><span class="what">🗄️</span> <span class="cap">サーバーの控え（日）</span></span>
+    <span class="lbl"><span class="what">🗄️</span> <span class="cap"><span>サーバーの</span><wbr><span>控え</span><wbr><span>（日）</span></span></span>
   </div>
 </div>
 </section>
@@ -191,15 +197,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 <div class="panels three">
   <div class="panel num wide">
     <span class="ring">50</span>
-    <span class="lbl"><span class="what">👑</span> <span class="cap">各台の週間・月間・歴代で、今の1位の点を超えるたびに各50タトコイン。自分の首位更新も対象。初記録と同点は対象外</span></span>
+    <span class="lbl"><span class="what">👑</span> <span class="cap"><span>各台の</span><wbr><span>週間・</span><wbr><span>月間・</span><wbr><span>歴代で、</span><wbr><span>今の</span><wbr><span>1位の</span><wbr><span>点を</span><wbr><span>超える</span><wbr><span>たびに</span><wbr><span>各50</span><wbr><span>タトコイン。</span><wbr><span>自分の</span><wbr><span>首位更新も</span><wbr><span>対象。</span><wbr><span>初記録と</span><wbr><span>同点は</span><wbr><span>対象外</span></span></span>
   </div>
   <div class="panel num wide">
     <span class="ring n3">100</span>
-    <span class="lbl"><span class="what">☀️</span> <span class="cap">週間1位のタトコイン。日曜の終わりで締め、月曜に配布（日本時間）</span></span>
+    <span class="lbl"><span class="what">☀️</span> <span class="cap"><span>週間1位の</span><wbr><span>タトコイン。</span><wbr><span>日曜の</span><wbr><span>終わりで</span><wbr><span>締め、</span><wbr><span>月曜に</span><wbr><span>配布</span><wbr><span>（日本時間）</span></span></span>
   </div>
   <div class="panel num wide">
     <span class="ring n3">200</span>
-    <span class="lbl"><span class="what">🌙</span> <span class="cap">月間1位のタトコイン。月末で締め、翌月1日に配布。週間との重複も可。歴代はリセットなし</span></span>
+    <span class="lbl"><span class="what">🌙</span> <span class="cap"><span>月間1位の</span><wbr><span>タトコイン。</span><wbr><span>月末で</span><wbr><span>締め、</span><wbr><span>翌月1日に</span><wbr><span>配布。</span><wbr><span>週間との</span><wbr><span>重複も</span><wbr><span>可。</span><wbr><span>歴代は</span><wbr><span>リセット</span><wbr><span>なし</span></span></span>
   </div>
 </div>
 </section>
