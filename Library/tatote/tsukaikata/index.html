@@ -62,6 +62,10 @@ h1 .heart{color:var(--pink);font-size:1.5rem;}
 .row .bubble{background:var(--soft-pink);border-radius:16px;padding:.1rem .5rem;font-size:.8125rem;font-weight:700;line-height:1.5;}
 .row .grey{filter:grayscale(1);opacity:.45;}
 .tag{margin-top:.5rem;font-size:.8125rem;line-height:1.55;color:var(--ink-soft);font-weight:600;}
+/* 説明は言葉ごとのかたまり(折れない)の間の<wbr>でだけ折る。text-wrap:pretty は WebKit では行の長さを均すので、
+   言葉の途中(「タト/モ」「マフラ/ー」)で折れていた。ここでは使わない */
+.tag{overflow-wrap:normal;text-wrap:wrap;}
+.tag>span{white-space:nowrap;}
 
 /* 数の輪(薄紫→ピンク)は今までと同じ */
 .ring{display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%;
@@ -109,79 +113,79 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 <div class="panels">
   <div class="panel">
     <div class="row">👋<span class="arrow">→</span>👤<span class="arrow">→</span>📳</div>
-    <div class="tag">名前を押すと、合図が届く</div>
+    <div class="tag"><span>名前を</span><wbr><span>押すと、</span><wbr><span>合図が</span><wbr><span>届く</span></div>
   </div>
   <div class="panel">
     <div class="row">👋<span class="x">×60</span></div>
-    <div class="tag">続けて押すと、まとめて届く</div>
+    <div class="tag"><span>続けて</span><wbr><span>押すと、</span><wbr><span>まとめて</span><wbr><span>届く</span></div>
   </div>
   <div class="panel">
     <div class="row">🎨<span class="arrow">→</span>👋</div>
-    <div class="tag">自分で描いた絵文字で呼ぶ</div>
+    <div class="tag"><span>自分で</span><wbr><span>描いた</span><wbr><span>絵文字で</span><wbr><span>呼ぶ</span></div>
   </div>
   <div class="panel">
     <div class="row"><span class="bubble">今から行く</span><span class="arrow">→</span>👤</div>
-    <div class="tag">決めた言葉を27まで</div>
+    <div class="tag"><span>決めた</span><wbr><span>言葉を</span><wbr><span>27まで</span></div>
   </div>
   <div class="panel">
     <div class="row"><span class="bubble">一緒に</span><span class="arrow">+</span><span class="bubble">帰ろ</span><span class="arrow">→</span>👤</div>
-    <div class="tag">列ごとに選ぶと、つながって飛ぶ</div>
+    <div class="tag"><span>列ごとに</span><wbr><span>選ぶと、</span><wbr><span>つながって</span><wbr><span>飛ぶ</span></div>
   </div>
   <div class="panel">
     <div class="row">🎤<span class="arrow">→</span>💬<span class="arrow">→</span>👤</div>
-    <div class="tag">話した言葉が、文字で飛ぶ</div>
+    <div class="tag"><span>話した</span><wbr><span>言葉が、</span><wbr><span>文字で</span><wbr><span>飛ぶ</span></div>
   </div>
   <div class="panel">
     <div class="row">🕐<span class="arrow">→</span>👤</div>
-    <div class="tag">待ち合わせの時刻と場所を届ける</div>
+    <div class="tag"><span>待ち合わせの</span><wbr><span>時刻と</span><wbr><span>場所を</span><wbr><span>届ける</span></div>
   </div>
   <div class="panel">
     <div class="row">📍<span class="arrow">→</span>👤<span class="arrow">→</span>🗺️</div>
-    <div class="tag">いまいる場所を、地図で届ける</div>
+    <div class="tag"><span>いまいる</span><wbr><span>場所を、</span><wbr><span>地図で</span><wbr><span>届ける</span></div>
   </div>
   <div class="panel">
     <div class="row">🔔<span class="arrow">→</span>👌 🙅‍♀️</div>
-    <div class="tag">通知からその場で返す（2つ）</div>
+    <div class="tag"><span>通知から</span><wbr><span>その場で</span><wbr><span>返す</span><wbr><span>（2つ）</span></div>
   </div>
   <div class="panel">
     <div class="row">👤<span class="arrow">→</span><span class="arrow">→</span>📞</div>
-    <div class="tag">画像を右へ引くと通話（通話料なし）</div>
+    <div class="tag"><span>画像を</span><wbr><span>右へ</span><wbr><span>引くと</span><wbr><span>通話</span><wbr><span>（通話料なし）</span></div>
   </div>
   <div class="panel">
     <div class="row">📹<span class="arrow">←</span><span class="arrow">←</span>👋</div>
-    <div class="tag">ボタンを左へ引くと、ビデオ通話</div>
+    <div class="tag"><span>ボタンを</span><wbr><span>左へ</span><wbr><span>引くと、</span><wbr><span>ビデオ通話</span></div>
   </div>
   <div class="panel">
     <div class="row">😴 <span class="bubble">3階にいる</span></div>
-    <div class="tag">押される前に、置き手紙</div>
+    <div class="tag"><span>押される</span><wbr><span>前に、</span><wbr><span>置き手紙</span></div>
   </div>
   <div class="panel">
     <div class="row">📷<span class="arrow">→</span>🌅<span class="arrow">→</span>🌙</div>
-    <div class="tag">今日の1枚。日が変わると消える</div>
+    <div class="tag"><span>今日の</span><wbr><span>1枚。</span><wbr><span>日が</span><wbr><span>変わると</span><wbr><span>消える</span></div>
   </div>
   <div class="panel">
     <div class="row">🛑 <span class="grey">👤</span></div>
-    <div class="tag">今日は誰ともつながらない</div>
+    <div class="tag"><span>今日は</span><wbr><span>誰とも</span><wbr><span>つながらない</span></div>
   </div>
   <div class="panel">
     <div class="row">🗓️<span class="arrow">→</span>👥</div>
-    <div class="tag">予定を、タトモと見せ合う</div>
+    <div class="tag"><span>予定を、</span><wbr><span>タトモと</span><wbr><span>見せ合う</span></div>
   </div>
   <div class="panel">
     <div class="row">⏰ 🔕</div>
-    <div class="tag">マナーモードでも鳴る目覚まし</div>
+    <div class="tag"><span>マナーモードでも</span><wbr><span>鳴る</span><wbr><span>目覚まし</span></div>
   </div>
   <div class="panel">
     <div class="row">📺<span class="arrow">→</span><span class="ring" style="width:60px;height:60px;border-width:6px;font-size:1.2rem">60</span></div>
-    <div class="tag">足りなくなったら、動画で満タン</div>
+    <div class="tag"><span>足りなく</span><wbr><span>なったら、</span><wbr><span>動画で</span><wbr><span>満タン</span></div>
   </div>
   <div class="panel">
     <div class="row">🪙<span class="arrow">→</span>👤</div>
-    <div class="tag">タトPayを、タトモへ渡す</div>
+    <div class="tag"><span>タトPayを、</span><wbr><span>タトモへ</span><wbr><span>渡す</span></div>
   </div>
   <div class="panel wide">
     <div class="row">🪙<span class="arrow">→</span>👋<span class="x">×10</span></div>
-    <div class="tag">1タトPayで、タトークン10</div>
+    <div class="tag"><span>1タトPayで、</span><wbr><span>タトークン10</span></div>
   </div>
 </div>
 </section>
@@ -191,63 +195,63 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 <div class="panels">
   <div class="panel wide">
     <div class="row">🎤<span class="arrow">→</span>💬</div>
-    <div class="tag">近くのこっこに声で話しかける</div>
+    <div class="tag"><span>近くの</span><wbr><span>こっこに</span><wbr><span>声で</span><wbr><span>話しかける</span></div>
   </div>
   <div class="panel wide">
     <div class="row">🚪<span class="arrow">→</span>🏝️<span class="arrow">→</span>🎰<span class="arrow">→</span>🛍️<span class="arrow">→</span>☕<span class="arrow">→</span>✈️</div>
-    <div class="tag">ドアを押すと、島・タトベガス・タトモール・タトカフェ・タト空港へ</div>
+    <div class="tag"><span>ドアを</span><wbr><span>押すと、</span><wbr><span>島・</span><wbr><span>タトベガス・</span><wbr><span>タトモール・</span><wbr><span>タトカフェ・</span><wbr><span>タト空港へ</span></div>
   </div>
   <div class="panel wide">
     <div class="row">🛌 👣<span class="arrow">→</span>🏃</div>
-    <div class="tag">こっこは、よく寝ると速く、たくさん歩くと遠くまで</div>
+    <div class="tag"><span>こっこは、</span><wbr><span>よく</span><wbr><span>寝ると</span><wbr><span>速く、</span><wbr><span>たくさん</span><wbr><span>歩くと</span><wbr><span>遠くまで</span></div>
   </div>
   <div class="panel wide">
     <div class="row">📡 🗺️</div>
-    <div class="tag">どこに、こっこがいるか分かる</div>
+    <div class="tag"><span>どこに、</span><wbr><span>こっこが</span><wbr><span>いるか</span><wbr><span>分かる</span></div>
   </div>
   <div class="panel wide">
     <div class="row">🎰 ✨</div>
-    <div class="tag">光る台は1台につき毎日1回無料。週間・月間・歴代を切り替えて、次の目標を見てみよう。1位でも翌日また挑戦できるよ</div>
+    <div class="tag"><span>光る台は</span><wbr><span>1台に</span><wbr><span>つき</span><wbr><span>毎日</span><wbr><span>1回無料。</span><wbr><span>週間・</span><wbr><span>月間・</span><wbr><span>歴代を</span><wbr><span>切り替えて、</span><wbr><span>次の</span><wbr><span>目標を</span><wbr><span>見てみよう。</span><wbr><span>1位でも</span><wbr><span>翌日</span><wbr><span>また</span><wbr><span>挑戦できるよ</span></div>
   </div>
   <div class="panel">
     <div class="row">🛍️ 🎩 🧣</div>
-    <div class="tag">タトモールで、帽子・マフラーを着替える</div>
+    <div class="tag"><span>タトモールで、</span><wbr><span>帽子・</span><wbr><span>マフラーを</span><wbr><span>着替える</span></div>
   </div>
   <div class="panel">
     <div class="row">👁️ 🪞</div>
-    <div class="tag">美容整形のお店で、目を変える</div>
+    <div class="tag"><span>美容整形の</span><wbr><span>お店で、</span><wbr><span>目を</span><wbr><span>変える</span></div>
   </div>
   <div class="panel">
     <div class="row">💇 ✂️</div>
-    <div class="tag">美容院で、髪型を変える</div>
+    <div class="tag"><span>美容院で、</span><wbr><span>髪型を</span><wbr><span>変える</span></div>
   </div>
   <div class="panel">
     <div class="row">💎 🕶️</div>
-    <div class="tag">アクセサリーレンタルで、メガネとポシェットを借りる</div>
+    <div class="tag"><span>アクセサリー</span><wbr><span>レンタルで、</span><wbr><span>メガネと</span><wbr><span>ポシェットを</span><wbr><span>借りる</span></div>
   </div>
   <div class="panel">
     <div class="row">💋 ✨</div>
-    <div class="tag">メイクサロンで、ほっぺと目じりに光るメイクを付ける</div>
+    <div class="tag"><span>メイクサロンで、</span><wbr><span>ほっぺと</span><wbr><span>目じりに</span><wbr><span>光る</span><wbr><span>メイクを</span><wbr><span>付ける</span></div>
   </div>
   <div class="panel">
     <div class="row">👘</div>
-    <div class="tag">呉服屋で、着物と浴衣を試着する</div>
+    <div class="tag"><span>呉服屋で、</span><wbr><span>着物と</span><wbr><span>浴衣を</span><wbr><span>試着する</span></div>
   </div>
   <div class="panel">
     <div class="row">💇 🏮</div>
-    <div class="tag">和の美容院で、和の髪型にする</div>
+    <div class="tag"><span>和の</span><wbr><span>美容院で、</span><wbr><span>和の</span><wbr><span>髪型に</span><wbr><span>する</span></div>
   </div>
   <div class="panel">
     <div class="row">🛵</div>
-    <div class="tag">乗り物屋で、試し乗りと1日レンタル</div>
+    <div class="tag"><span>乗り物屋で、</span><wbr><span>試し乗りと</span><wbr><span>1日</span><wbr><span>レンタル</span></div>
   </div>
   <div class="panel">
     <div class="row">📜<span class="arrow">→</span>🏝️</div>
-    <div class="tag">鶴の紙で島の絵を押すと、その島へ渡る</div>
+    <div class="tag"><span>鶴の紙で</span><wbr><span>島の</span><wbr><span>絵を</span><wbr><span>押すと、</span><wbr><span>その島へ</span><wbr><span>渡る</span></div>
   </div>
   <div class="panel">
     <div class="row">🦅<span class="arrow">→</span>🏝️</div>
-    <div class="tag">ワシに乗ると、前の島へ戻る</div>
+    <div class="tag"><span>ワシに</span><wbr><span>乗ると、</span><wbr><span>前の</span><wbr><span>島へ</span><wbr><span>戻る</span></div>
   </div>
 </div>
 </section>
@@ -257,23 +261,23 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;c
 <div class="panels">
   <div class="panel">
     <div class="row">📅 🔍</div>
-    <div class="tag">送った・届いたを日ごとに</div>
+    <div class="tag"><span>送った・</span><wbr><span>届いたを</span><wbr><span>日ごとに</span></div>
   </div>
   <div class="panel">
     <div class="row">🇯🇵 🇺🇸 🇰🇷 🇹🇭</div>
-    <div class="tag">旗を押すと、言葉が変わる</div>
+    <div class="tag"><span>旗を</span><wbr><span>押すと、</span><wbr><span>言葉が</span><wbr><span>変わる</span></div>
   </div>
   <div class="panel">
     <div class="row">🔢<span class="arrow">→</span>👥</div>
-    <div class="tag">招待コードで、友達を増やす</div>
+    <div class="tag"><span>招待コードで、</span><wbr><span>友達を</span><wbr><span>増やす</span></div>
   </div>
   <div class="panel">
     <div class="row">⌚️ 👋 😴 💬 📅 📷</div>
-    <div class="tag">Watchだけでも、ほぼ全部</div>
+    <div class="tag"><span>Watchだけでも、</span><wbr><span>ほぼ</span><wbr><span>全部</span></div>
   </div>
   <div class="panel wide">
     <div class="row">📝<span class="arrow">→</span>📌</div>
-    <div class="tag">困ったときは、10文字で開発者へ</div>
+    <div class="tag"><span>困ったときは、</span><wbr><span>10文字で</span><wbr><span>開発者へ</span></div>
   </div>
 </div>
 </section>
