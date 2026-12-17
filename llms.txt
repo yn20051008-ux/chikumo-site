@@ -22,3 +22,4 @@
 - [Instagram](https://www.instagram.com/tatote_official/): タトての公式アカウント
 - [使い方](https://chikumo.jp/Library/tatote/tsukaikata/): タトての使い方
 - [決まりごと](https://chikumo.jp/Library/tatote/kimarigoto/): タトての決まりごと
+- [本棚](https://chikumo.jp/Library/tatote/): タトての本棚。つかう人の本と、開発の本棚(背表紙の厚さは本の本当の行数)・本「タトての開発方法」の章

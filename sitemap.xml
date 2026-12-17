@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://chikumo.jp/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://chikumo.jp/Library/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://chikumo.jp/Library/tatote/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/tatote/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/tatote/hon/kernel/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/tatote/hon/driver/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/tatote/hon/shi/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/tatote/hon/mei/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/tatote/hon/ji/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/tatote/hon/ou/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chikumo.jp/Library/tatote/hon/suji/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chikumo.jp/Library/tatote/tsukaikata/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://chikumo.jp/Library/tatote/kimarigoto/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://chikumo.jp/nijusshiki/</loc><lastmod>2026-12-10</lastmod></url>
