@@ -18,7 +18,7 @@
 |---|---|---|
 | `index.html` / `site.js` | トップの頁(①入口 ②場所ごとの字 ③いちばん下の紙)。字とボタンは3Dの上に重ねる本物の字 | 頁の鳴 |
 | `3d/` | ブレンダーで作った3D空間と映す式。作る式は `tatoru-ios` の `Scripts/site_blender/` | 3Dの鳴だけ。頁から触らない |
-| `Library/`(本棚)・`nijusshiki/`・`meibunki/`・`shishiki/` | 残す7頁。`tatoru-ios` の `Docs/本棚/蔵書.json` と `Scripts/bookshelf.py` が元との食い違いを見張る(作る道具は無く、頁は手で書く) | 中身(字・数・並び)を手で変えない(URLも変えない)。見た目だけ直すときは、前後で札の数と数字を機械で突き合わせる |
+| `Library/`(本棚)・`nijusshiki/` | 残す5頁。`tatoru-ios` の `Docs/本棚/蔵書.json` と `Scripts/bookshelf.py` が元との食い違いを見張る(作る道具は無く、頁は手で書く) | 中身(字・数・並び)を手で変えない(URLも変えない)。見た目だけ直すときは、前後で札の数と数字を機械で突き合わせる |
 | `robots.txt` / `sitemap.xml` / `llms.txt` | 検索とAIへの案内。サイトマップは残る頁だけ | 頁を足し引きしたら直す |
 | `app-ads.txt` / `CNAME` | 広告の届け出・独自ドメイン | **1バイトも変えない** |
 | `404.html` | 見つかりません | |
