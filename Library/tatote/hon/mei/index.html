@@ -20,7 +20,7 @@
 <header>
   <p class="pt">タトての開発方法 ・ 第2部 担当の本</p>
   <h1><span class="no">4</span>鳴の本</h1>
-  <p class="meta">実物 ・ <span id="vn">108</span>行 ・ <span id="vd">2026年12月22日</span>の版</p>
+  <p class="meta">実物 ・ <span id="vn">109</span>行 ・ <span id="vd">2026年12月22日</span>の版</p>
 </header>
 
 <div class="card ringcard">
@@ -32,114 +32,115 @@
 <div class="card text">
 <p class="none" id="none" hidden>この日は、まだこの本は在りません。</p>
 <ol class="hon" id="hon" data-src="mei">
-<li class="h1" id="L1" tabindex="0" style="--a:rgb(224,69,127)"><span class="m"># </span>鳴の本（タトてドライバー）</li>
+<li class="h1" id="L1" tabindex="0" style="--a:rgb(226,85,122)"><span class="m"># </span>鳴の本（タトてドライバー）</li>
 <li class="e" id="L2"></li>
-<li class="" id="L3" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">**</span><b>1つの会話 ＝ 1つの物(長くしない)</b><span class="m">**</span>(オーナー確定 2026-12-08)。会話が長いほど、毎回読み直す量が増える。</li>
+<li class="" id="L3" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">**</span><b>1つの会話 ＝ 1つの物(長くしない)</b><span class="m">**</span>(オーナー確定 2026-12-08)。会話が長いほど、毎回読み直す量が増える。</li>
 <li class="e" id="L4"></li>
-<li class="" id="L5" tabindex="0" style="--a:rgb(167,132,159)">---</li>
+<li class="" id="L5" tabindex="0" style="--a:rgb(165,130,162)">---</li>
 <li class="e" id="L6"></li>
-<li class="h2" id="L7" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">## </span>定型ワークフロー(GitHub Issue対応)</li>
+<li class="h2" id="L7" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">## </span>定型ワークフロー(GitHub Issue対応)</li>
 <li class="e" id="L8"></li>
-<li class="" id="L9" tabindex="0" style="--a:rgb(167,132,159)">1. <span class="m">`</span><code>gh issue list --state open</code><span class="m">`</span>(<span class="m">`</span><code>--label 重大</code><span class="m">`</span> で絞れる)</li>
-<li class="" id="L10" tabindex="0" style="--a:rgb(167,132,159)">2. 添付画像は <span class="m">`</span><code>gh api &lt;user-attachments URL&gt;</code><span class="m">`</span>(非公開リポジトリのため素の<span class="m">`</span><code>curl</code><span class="m">`</span>は404)</li>
-<li class="" id="L11" tabindex="0" style="--a:rgb(167,132,159)">3. <span class="m">**</span><b>根本原因を調べてから直す</b><span class="m">**</span>(推測で改修しない)</li>
-<li class="" id="L12" tabindex="0" style="--a:rgb(224,69,127)">4. 変更した振る舞いの試験を追加。反復中は関係するXCTestを <span class="m">`</span><code>-only-testing:</code><span class="m">`</span> で、Workerは該当する <span class="m">`</span><code>node --test &lt;ファイル&gt;</code><span class="m">`</span> で確認する。文書だけなら参照と文書の判定、道具だけならその自己試験。アプリに影響する生成物・設定はアプリ変更として扱う。</li>
-<li class="" id="L13" tabindex="0" style="--a:rgb(224,69,127)">5. 仕上げに変更した範囲を一度確認。Worker変更は <span class="m">`</span><code>cd CloudEdge &amp;&amp; node --test</code><span class="m">`</span> 全件。アプリ変更は該当ターゲットのビルド・試験。試験が同じ構成をビルドしたら単独の再ビルドは不要。Release固有の変更を除きArchiveは示で行う。</li>
-<li class="" id="L14" tabindex="0" style="--a:rgb(167,132,159)">6. <span class="m">**</span><b>UIが絡むなら、シミュレータで自分が押す。</b><span class="m">**</span> <span class="m">`</span><code>Scripts/operate.sh &lt;画面の名前&gt;</code><span class="m">`</span></li>
-<li class="" id="L15" tabindex="0" style="--a:rgb(167,132,159)">   (残っていないと<span class="m">`</span><code>upload_testflight.sh</code><span class="m">`</span>が止まる)</li>
-<li class="" id="L16" tabindex="0" style="--a:rgb(167,132,159)">7. ブランチ → commit → push → <span class="m">`</span><code>gh pr create</code><span class="m">`</span>。**<span class="m">`</span><code>Closes #N</code><span class="m">`</span>は1 Issueにつき1行**</li>
-<li class="" id="L17" tabindex="0" style="--a:rgb(167,132,159)">   (カンマ区切りは最初の番号しか閉じない)</li>
-<li class="" id="L18" tabindex="0" style="--a:rgb(167,132,159)">7.5. <span class="m">**</span><b>確かめたぶんだけ、対象Issueの判定にチェックを付ける。</b><span class="m">**</span></li>
-<li class="" id="L19" tabindex="0" style="--a:rgb(167,132,159)">   付けないとIssueは自動で閉じない(<span class="m">`</span><code>gh issue edit &lt;N&gt; --body-file</code><span class="m">`</span>)。</li>
-<li class="" id="L20" tabindex="0" style="--a:rgb(167,132,159)">   <span class="m">**</span><b>確かめていない判定に付けない</b><span class="m">**</span>(嘘のクローズになる)</li>
-<li class="" id="L21" tabindex="0" style="--a:rgb(167,132,159)">7.6. **機能を足した・変えた・消したなら、同じPRで</li>
-<li class="" id="L22" tabindex="0" style="--a:rgb(225,79,124)">   [<span class="m">`</span><code>TatoeGuide.swift</code><span class="m">`</span>](../../TatoeiOS/Views/TatoeGuide.swift)(タトエ)も直す。**</li>
-<li class="" id="L23" tabindex="0" style="--a:rgb(194,156,135)">   利用者が読む唯一の説明である。<span class="m">**</span><b>タトエは現物を指すので図は古びない</b><span class="m">**</span>が、</li>
-<li class="" id="L24" tabindex="0" style="--a:rgb(194,156,135)">   **歩と的(<span class="m">`</span><code>tatoeGuideAnchor</code><span class="m">`</span>)は自分で足す。** 直さないと判断したならPRに理由を1行書く</li>
-<li class="" id="L25" tabindex="0" style="--a:rgb(167,132,159)">8. **<span class="m">`</span><code>sh Scripts/merge_pr.sh &lt;N&gt;</code><span class="m">`</span>** でマージ(素の<span class="m">`</span><code>gh pr merge</code><span class="m">`</span>を使わない)。</li>
-<li class="" id="L26" tabindex="0" style="--a:rgb(167,132,159)">   Issueを閉じないPRは <span class="m">`</span><code>--closes-nothing</code><span class="m">`</span></li>
-<li class="" id="L27" tabindex="0" style="--a:rgb(167,132,159)">9. 閉じ漏れ: <span class="m">`</span><code>python3 Scripts/close_finished_issues.py</code><span class="m">`</span>(判定が全部済んでいるのに開いている) /</li>
-<li class="" id="L28" tabindex="0" style="--a:rgb(167,132,159)">   <span class="m">`</span><code>python3 Scripts/unclosed_issues.py</code><span class="m">`</span>(PRが名乗ったのに<span class="m">`</span><code>Closes</code><span class="m">`</span>が無い。<span class="m">**</span><b>再オープンが混ざる</b><span class="m">**</span>)</li>
-<li class="" id="L29" tabindex="0" style="--a:rgb(225,79,124)">18. <span class="m">**</span><b>この周回の差分を書く。行き先は2つで、混ぜない</b><span class="m">**</span>(継＝思鳴|示応)</li>
-<li class="" id="L30" tabindex="0" style="--a:rgb(225,79,124)">    - <span class="m">**</span><b>示応</b><span class="m">**</span>(実装・実測値・落とし穴) → [<span class="m">`</span><code>Docs/継の記録.md</code><span class="m">`</span>](../../Docs/継の記録.md)の<span class="m">**</span><b>主題の節へ1行</b><span class="m">**</span>で足す(経緯はPR本文へ)</li>
-<li class="" id="L31" tabindex="0" style="--a:rgb(225,79,124)">    - <span class="m">**</span><b>確定値(上限・期限・回復条件)</b><span class="m">**</span> → [<span class="m">`</span><code>Docs/仕様表.md</code><span class="m">`</span>](../../Docs/仕様表.md)を<span class="m">**</span><b>書き換え</b><span class="m">**</span></li>
-<li class="" id="L32" tabindex="0" style="--a:rgb(225,79,124)">      (追記しない。書き換えないと<span class="m">`</span><code>node --test</code><span class="m">`</span>が落ちる)</li>
-<li class="" id="L33" tabindex="0" style="--a:rgb(225,79,124)">    - 迷ったら示応側へ。思鳴の継が伸びると読まれなくなり、仕組みが死ぬ</li>
-<li class="e" id="L34"></li>
-<li class="" id="L35" tabindex="0" style="--a:rgb(225,79,124)">**不具合を自分で見つけたときは、直そうとする前に<span class="m">`</span><code>gh issue create</code><span class="m">`</span>で起票する。**</li>
-<li class="" id="L36" tabindex="0" style="--a:rgb(225,79,124)">発見→調査→修正の途中で切れても、Issueさえ残っていれば次の周回が引き継げる。</li>
-<li class="e" id="L37"></li>
-<li class="h2" id="L38" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">## </span>🚨 機械が止めること(作るとき)</li>
-<li class="e" id="L39"></li>
-<li class="tb" id="L40" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">|</span> 何を止めるか <span class="m">|</span> 打つコマンド <span class="m">|</span></li>
-<li class="tb" id="L41" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">|</span>---<span class="m">|</span>---<span class="m">|</span></li>
-<li class="tb" id="L42" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">|</span> <span class="m">**</span><b>押さずに内部テストへ出すこと</b><span class="m">**</span>(利用者が触る面を変えたら、押した後の画面が要る) <span class="m">|</span> <span class="m">`</span><code>Scripts/operate.sh &lt;画面の名前&gt;</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L43" tabindex="0" style="--a:rgb(225,75,125)"><span class="m">|</span> <span class="m">**</span><b>差分のある点検を回さずに出すこと</b><span class="m">**</span>(画面試験・島の海の重なり・等間隔 ── 下の節) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/diff_check.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L44" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">|</span> <span class="m">**</span><b>タトバースの絵・重さを基準と比べずに出すこと／場所の物を静的・動的に分けないこと</b><span class="m">**</span>([<span class="m">`</span><code>軽量化の規範</code><span class="m">`</span>](../../Docs/軽量化の規範.md)) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/tatobase_weight.py</code><span class="m">`</span> / <span class="m">`</span><code>node Scripts/stage_objects.mjs</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L45" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">|</span> <span class="m">**</span><b>シミュレータを起動せず再開すること</b><span class="m">**</span>(iPhoneとWatchの両方・最新ビルド) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/simulators.py --start</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L46" tabindex="0" style="--a:rgb(232,130,110)"><span class="m">|</span> <span class="m">**</span><b>UIの寸法が段階の外へ出ること</b><span class="m">**</span>(正本<span class="m">`</span><code>AppTheme.swift</code><span class="m">`</span>) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/ui_check.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L47" tabindex="0" style="--a:rgb(232,130,110)"><span class="m">|</span> <span class="m">**</span><b>寸法・比率がフィボナッチ(黄金比)から外れること</b><span class="m">**</span>(必須。未対応は出る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/fibonacci_check.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L48" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">|</span> <span class="m">**</span><b>「追加しない」と決めた仕様が入ること</b><span class="m">**</span>(正本は思鳴の継 §4) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/wont_do.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L49" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">|</span> <span class="m">**</span><b>公式でないこっこちゃんを弾かせること</b><span class="m">**</span>(絵の実体は<span class="m">`</span><code>Shared/Resources/Kokko.xcassets</code><span class="m">`</span>の1枚) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/marketing_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L50" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">|</span> <span class="m">**</span><b>揃えるために体験を削ること</b><span class="m">**</span>(見本が上限を使うか・文字を切っていないか) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/ux_check.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L51" tabindex="0" style="--a:rgb(231,188,100)"><span class="m">|</span> <span class="m">**</span><b>飛び出した画面が下へ引いて閉じないこと</b><span class="m">**</span>(例外は理由の註釈つき) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/dismiss_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L52" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">|</span> <span class="m">**</span><b>無言語の操作説明(タトエ)が現物と食い違うこと</b><span class="m">**</span> <span class="m">|</span> 同じPRで直す(定型ワークフロー 7.6) <span class="m">|</span></li>
-<li class="tb" id="L53" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">|</span> <span class="m">**</span><b>生産性のないループが入ること</b><span class="m">**</span>(呼び出しが環になる・終わりのない繰り返し) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/loop_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L54" tabindex="0" style="--a:rgb(178,142,150)"><span class="m">|</span> <span class="m">**</span><b>文書の数が仕様表と食い違うこと</b><span class="m">**</span>(決め直すのは一箇所でも、数は4冊へ散る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/doc_values.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L55" tabindex="0" style="--a:rgb(171,135,156)"><span class="m">|</span> <span class="m">**</span><b>訳が正本から遅れること</b><span class="m">**</span>(旗で選べる言語に、読めない規約を置かない) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/translation_guard.py --stamp</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L56" tabindex="0" style="--a:rgb(176,140,151)"><span class="m">|</span> <span class="m">**</span><b>言語の決めごとが崩れること</b><span class="m">**</span>(旗の訳・名乗り・並び。<span class="m">**</span><b>言語で決める。地域で決めない</b><span class="m">**</span>) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/language_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="e" id="L57"></li>
-<li class="h3" id="L58" tabindex="0" style="--a:rgb(225,75,125)"><span class="m">### </span>🔁 点検は差分で回す(オーナー確定 2026-12-10・正本は思鳴の継 許-3.4)</li>
-<li class="e" id="L59"></li>
-<li class="" id="L60" tabindex="0" style="--a:rgb(224,69,127)"><span class="m">**</span><b>合格した点検は、差分が出るまで合格のまま。</b><span class="m">**</span> <span class="m">`</span><code>diff_check.py</code><span class="m">`</span> が差分のある物だけ回して合格を残す(<span class="m">`</span><code>--dry-run</code><span class="m">`</span> で数・理由・見込みの分)。内部テスト前は <span class="m">`</span><code>python3 Scripts/diff_check.py --only sea</code><span class="m">`</span>、審査前は応の全点検で3つまとめて回す。見積もり不要なら実行直前の dry-run は省く。</li>
-<li class="" id="L61" tabindex="0" style="--a:rgb(225,75,125)">- 表(見張る場所)に無いファイル・新しいファイル・アプリの本体・<span class="m">`</span><code>tatobase.js</code><span class="m">`</span> が変われば全部。絞るのは、その場所・ゲームだけが読む台本・線画・版の行・試験の関数1つ・点検の道具</li>
-<li class="" id="L62" tabindex="0" style="--a:rgb(225,75,125)">- 島の海を回し直す Swift・文言は、台本を読み込んで値を渡す物(<span class="m">`</span><code>SEA_SWIFT</code><span class="m">`</span>)だけ。場所の台本が別名でも自分の表の外へ触る・網の鍵が自分の id と違う・試験のクラスに private でない支えがある、なら全部</li>
-<li class="" id="L63" tabindex="0" style="--a:rgb(225,75,125)">- シミュレータの OS・機種・Xcode が変われば全部。落ちた・飛ばした物は合格にしない</li>
-<li class="" id="L64" tabindex="0" style="--a:rgb(225,75,125)">- 多い時は2台で並べる(<span class="m">`</span><code>DEVICES</code><span class="m">`</span>)。並べて落ちた物は、1台で1回だけ回し直す</li>
-<li class="" id="L65" tabindex="0" style="--a:rgb(225,75,125)">- **試験を足したら表(<span class="m">`</span><code>WORLD_TESTS</code><span class="m">`</span>・<span class="m">`</span><code>NATIVE_CLASSES</code><span class="m">`</span>)へ1行。** 無ければコミットが止まる</li>
-<li class="e" id="L66"></li>
-<li class="h3" id="L67" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">### </span>🚨 Appleのことは、Apple関連のときだけ(オーナー確定 2026-08-29・最小常駐)</li>
-<li class="e" id="L68"></li>
-<li class="" id="L69" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">**</span><b>発火語</b><span class="m">**</span> ── iOS / iPadOS / watchOS / Swift / SwiftUI / Xcode / Apple Framework /</li>
-<li class="" id="L70" tabindex="0" style="--a:rgb(167,132,159)">APNs / Push / 通知 / Background / WatchConnectivity / Widget / CloudKit / StoreKit /</li>
-<li class="" id="L71" tabindex="0" style="--a:rgb(167,132,159)">Capability / Entitlement / Permission / TestFlight / App Store</li>
-<li class="e" id="L72"></li>
-<li class="" id="L73" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">**</span><b>当たらない回は、Apple資料を読まない・Apple確認をしない・Apple規則を出力しない。</b><span class="m">**</span></li>
-<li class="e" id="L74"></li>
-<li class="" id="L75" tabindex="0" style="--a:rgb(225,79,124)">当たったら **[<span class="m">`</span><code>Docs/Apple/INDEX.md</code><span class="m">`</span>](../../Docs/Apple/INDEX.md) だけ**を読み、</li>
-<li class="" id="L76" tabindex="0" style="--a:rgb(167,132,159)">そこから論点に要るファイルだけ読む。<span class="m">**</span><b>先読みしない。</b><span class="m">**</span></li>
-<li class="" id="L77" tabindex="0" style="--a:rgb(167,132,159)">記録で決まるなら外部確認しない ── 確認するのは</li>
-<li class="" id="L78" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">**</span><b>記録なし / 判定不能 / 対象OS不一致 / API変更の可能性 / Deprecated / 保証範囲が不明</b><span class="m">**</span>のときだけで、</li>
-<li class="" id="L79" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">**</span><b>確認先はApple公式</b><span class="m">**</span>(第三者情報だけで確定しない)。</li>
-<li class="e" id="L80"></li>
-<li class="" id="L81" tabindex="0" style="--a:rgb(167,132,159)">判定は <span class="m">**</span><b>OK / COND / NO-GUARANTEE / NG</b><span class="m">**</span> の4語。</li>
-<li class="" id="L82" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">**</span><b>作るのは自由。UNKNOWN のまま実装してよい</b><span class="m">**</span> ── 認・思では止めない(許-16)。</li>
-<li class="" id="L83" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">**</span><b>止まるのは応の手前</b><span class="m">**</span>(内部テストへ出す時)だけである。</li>
-<li class="" id="L84" tabindex="0" style="--a:rgb(167,132,159)">根拠は **<span class="m">`</span><code>公式:</code><span class="m">`</span>(URL必須) / <span class="m">`</span><code>実機:</code><span class="m">`</span> / <span class="m">`</span><code>実測:</code><span class="m">`</span> / <span class="m">`</span><code>現物:</code><span class="m">`</span> / <span class="m">`</span><code>Issue:</code><span class="m">`</span>** で始める ──</li>
-<li class="" id="L85" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">**</span><b>強さが分からない記録は、誤りを固定する。</b><span class="m">**</span> 実測・実機は180日で「要再確認」になる。</li>
-<li class="" id="L86" tabindex="0" style="--a:rgb(167,132,159)">記録は説明文でなく1行 ── <span class="m">`</span><code>ID | 対象 | 判定 | 条件 | OS | 根拠 | 確認日</code><span class="m">`</span>。</li>
-<li class="" id="L87" tabindex="0" style="--a:rgb(167,132,159)"><span class="m">**</span><b>新しい差分があるときだけ追記する</b><span class="m">**</span>(差分なしなら再要約も再記録もしない)。</li>
-<li class="e" id="L88"></li>
-<li class="h2" id="L89" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">## </span>🚨 機械が無い規則(作るとき)</li>
-<li class="e" id="L90"></li>
-<li class="" id="L91" tabindex="0" style="--a:rgb(225,79,124)">- <span class="m">**</span><b>推測で改修しない(禁止・オーナー確定 2026-08-25)。</b><span class="m">**</span> 手戻りの最大の原因。</li>
-<li class="" id="L92" tabindex="0" style="--a:rgb(225,79,124)">  直す前に <span class="m">**</span><b>①テストで固定する ②実測する(ログ・画面・APIの実応答) ③現物を読む</b><span class="m">**</span> の</li>
-<li class="" id="L93" tabindex="0" style="--a:rgb(225,79,124)">  どれか1つを踏む。<span class="m">**</span><b>オーナーの操作を原因にしない。</b><span class="m">**</span> 報告に推測を混ぜない</li>
-<li class="" id="L94" tabindex="0" style="--a:rgb(225,79,124)">- <span class="m">**</span><b>違和感を覚えたら、出す前に思鳴を確かめる。</b><span class="m">**</span> 作ったものに自分で違和感があるなら、</li>
-<li class="" id="L95" tabindex="0" style="--a:rgb(225,79,124)">  それは思鳴が一致していない印である。<span class="m">**</span><b>出してから「ここはどうしますか」が一番高くつく</b><span class="m">**</span></li>
-<li class="" id="L96" tabindex="0" style="--a:rgb(225,79,124)">- <span class="m">**</span><b>使われなくなったコードは、その場で消す。</b><span class="m">**</span> 仕様を変えたら、その仕様のために</li>
-<li class="" id="L97" tabindex="0" style="--a:rgb(225,79,124)">  作ったものを<span class="m">**</span><b>同じPRで</b><span class="m">**</span>消す。「後で消す」は来ない。消せないものには理由を書く</li>
-<li class="" id="L98" tabindex="0" style="--a:rgb(225,79,124)">- <span class="m">**</span><b>設計書と現物が食い違ったら現物が正</b><span class="m">**</span>(許-7)。文書を現物へ合わせる。</li>
-<li class="" id="L99" tabindex="0" style="--a:rgb(225,79,124)">  ただしIssueが「未実装・仕様逸脱」と言っているなら文書が正</li>
-<li class="" id="L100" tabindex="0" style="--a:rgb(225,77,125)">- <span class="m">**</span><b>「ブレンダーを使って、優しさ、曲線、可愛いで作ってね」</b><span class="m">**</span>(オーナー確定 2026-12-09)。</li>
-<li class="" id="L101" tabindex="0" style="--a:rgb(225,77,125)">  ブレンダーで作る物(ポリゴン3D)の形は、この3語 ── 優しさ・曲線・可愛い ── に合わせる。正本は思鳴の継「ステージの描き方」</li>
-<li class="" id="L102" tabindex="0" style="--a:rgb(225,75,125)">- <span class="m">**</span><b>「タトバースの目指す仕組みは人の構造！」</b><span class="m">**</span>(オーナー確定 2026-12-10)。</li>
-<li class="" id="L103" tabindex="0" style="--a:rgb(225,75,125)">  タトバースの仕組みを決めるときは、先に「人ではどうなっているか」を見て、それに寄せる。正本は思鳴の継「タトバースの目指す仕組みは、人の構造である」</li>
-<li class="e" id="L104"></li>
-<li class="h2" id="L105" tabindex="0" style="--a:rgb(225,79,124)"><span class="m">## </span>プロジェクトの形(作るとき)</li>
-<li class="e" id="L106"></li>
-<li class="" id="L107" tabindex="0" style="--a:rgb(225,79,124)">- <span class="m">`</span><code>Shared/</code><span class="m">`</span> はiPhoneとWatchの両方が読む。<span class="m">**</span><b>UIKitは使えない</b><span class="m">**</span>(watchOS側でビルドが壊れる)</li>
-<li class="" id="L108" tabindex="0" style="--a:rgb(225,79,124)">- <span class="m">`</span><code>project.yml</code><span class="m">`</span> を変えたら **<span class="m">`</span><code>xcodegen generate --quiet</code><span class="m">`</span> を必ず再実行**</li>
+<li class="" id="L9" tabindex="0" style="--a:rgb(165,130,162)">1. <span class="m">`</span><code>gh issue list --state open</code><span class="m">`</span>(<span class="m">`</span><code>--label 重大</code><span class="m">`</span> で絞れる)</li>
+<li class="" id="L10" tabindex="0" style="--a:rgb(165,130,162)">2. 添付画像は <span class="m">`</span><code>gh api &lt;user-attachments URL&gt;</code><span class="m">`</span>(非公開リポジトリのため素の<span class="m">`</span><code>curl</code><span class="m">`</span>は404)</li>
+<li class="" id="L11" tabindex="0" style="--a:rgb(165,130,162)">3. <span class="m">**</span><b>根本原因を調べてから直す</b><span class="m">**</span>(推測で改修しない)</li>
+<li class="" id="L12" tabindex="0" style="--a:rgb(226,85,122)">4. 変更した振る舞いの試験を追加。反復中は関係するXCTestを <span class="m">`</span><code>-only-testing:</code><span class="m">`</span> で、Workerは該当する <span class="m">`</span><code>node --test &lt;ファイル&gt;</code><span class="m">`</span> で確認する。文書だけなら参照と文書の判定、道具だけならその自己試験。アプリに影響する生成物・設定はアプリ変更として扱う。</li>
+<li class="" id="L13" tabindex="0" style="--a:rgb(226,85,122)">5. 仕上げに変更した範囲を一度確認。Worker変更は <span class="m">`</span><code>cd CloudEdge &amp;&amp; node --test</code><span class="m">`</span> 全件。アプリ変更は該当ターゲットのビルド・試験。試験が同じ構成をビルドしたら単独の再ビルドは不要。Release固有の変更を除きArchiveは示で行う。</li>
+<li class="" id="L14" tabindex="0" style="--a:rgb(165,130,162)">6. <span class="m">**</span><b>UIが絡むなら、シミュレータで自分が押す。</b><span class="m">**</span> <span class="m">`</span><code>Scripts/operate.sh &lt;画面の名前&gt;</code><span class="m">`</span></li>
+<li class="" id="L15" tabindex="0" style="--a:rgb(165,130,162)">   (残っていないと<span class="m">`</span><code>upload_testflight.sh</code><span class="m">`</span>が止まる)</li>
+<li class="" id="L16" tabindex="0" style="--a:rgb(165,130,162)">7. ブランチ → commit → push → <span class="m">`</span><code>gh pr create</code><span class="m">`</span>。**<span class="m">`</span><code>Closes #N</code><span class="m">`</span>は1 Issueにつき1行**</li>
+<li class="" id="L17" tabindex="0" style="--a:rgb(165,130,162)">   (カンマ区切りは最初の番号しか閉じない)</li>
+<li class="" id="L18" tabindex="0" style="--a:rgb(165,130,162)">7.5. <span class="m">**</span><b>確かめたぶんだけ、対象Issueの判定にチェックを付ける。</b><span class="m">**</span></li>
+<li class="" id="L19" tabindex="0" style="--a:rgb(165,130,162)">   付けないとIssueは自動で閉じない(<span class="m">`</span><code>gh issue edit &lt;N&gt; --body-file</code><span class="m">`</span>)。</li>
+<li class="" id="L20" tabindex="0" style="--a:rgb(165,130,162)">   <span class="m">**</span><b>確かめていない判定に付けない</b><span class="m">**</span>(嘘のクローズになる)</li>
+<li class="" id="L21" tabindex="0" style="--a:rgb(165,130,162)">7.6. **機能を足した・変えた・消したなら、同じPRで</li>
+<li class="" id="L22" tabindex="0" style="--a:rgb(227,95,120)">   [<span class="m">`</span><code>TatoeGuide.swift</code><span class="m">`</span>](../../TatoeiOS/Views/TatoeGuide.swift)(タトエ)も直す。**</li>
+<li class="" id="L23" tabindex="0" style="--a:rgb(190,152,139)">   利用者が読む唯一の説明である。<span class="m">**</span><b>タトエは現物を指すので図は古びない</b><span class="m">**</span>が、</li>
+<li class="" id="L24" tabindex="0" style="--a:rgb(190,152,139)">   **歩と的(<span class="m">`</span><code>tatoeGuideAnchor</code><span class="m">`</span>)は自分で足す。** 直さないと判断したならPRに理由を1行書く</li>
+<li class="" id="L25" tabindex="0" style="--a:rgb(165,130,162)">8. **<span class="m">`</span><code>sh Scripts/merge_pr.sh &lt;N&gt;</code><span class="m">`</span>** でマージ(素の<span class="m">`</span><code>gh pr merge</code><span class="m">`</span>を使わない)。</li>
+<li class="" id="L26" tabindex="0" style="--a:rgb(165,130,162)">   Issueを閉じないPRは <span class="m">`</span><code>--closes-nothing</code><span class="m">`</span></li>
+<li class="" id="L27" tabindex="0" style="--a:rgb(165,130,162)">9. 閉じ漏れ: <span class="m">`</span><code>python3 Scripts/close_finished_issues.py</code><span class="m">`</span>(判定が全部済んでいるのに開いている) /</li>
+<li class="" id="L28" tabindex="0" style="--a:rgb(165,130,162)">   <span class="m">`</span><code>python3 Scripts/unclosed_issues.py</code><span class="m">`</span>(PRが名乗ったのに<span class="m">`</span><code>Closes</code><span class="m">`</span>が無い。<span class="m">**</span><b>再オープンが混ざる</b><span class="m">**</span>)</li>
+<li class="" id="L29" tabindex="0" style="--a:rgb(224,69,127)">18. <span class="m">**</span><b>この周回の差分を書く。どの層で確かめたかで分け、混ぜない</b><span class="m">**</span>(継＝思鳴|示応)</li>
+<li class="" id="L30" tabindex="0" style="--a:rgb(224,69,127)">    - <span class="m">**</span><b>鳴</b><span class="m">**</span>(シミュレータ・試験で確かめた実測値・落とし穴。思鳴の側) → [<span class="m">`</span><code>Docs/継の記録.md</code><span class="m">`</span>](../../Docs/継の記録.md)の<span class="m">**</span><b>主題の節へ1行</b><span class="m">**</span>、頭に <span class="m">`</span><code>〔鳴〕</code><span class="m">`</span> で足す(経緯はPR本文へ)</li>
+<li class="" id="L31" tabindex="0" style="--a:rgb(224,69,127)">    - <span class="m">**</span><b>示応</b><span class="m">**</span>(実機・本番・Apple・配信で分かったこと) → 同じ<span class="m">`</span><code>継の記録.md</code><span class="m">`</span>へ1行、頭に <span class="m">`</span><code>〔示応〕</code><span class="m">`</span> で足す</li>
+<li class="" id="L32" tabindex="0" style="--a:rgb(227,95,120)">    - <span class="m">**</span><b>確定値(上限・期限・回復条件)</b><span class="m">**</span> → [<span class="m">`</span><code>Docs/仕様表.md</code><span class="m">`</span>](../../Docs/仕様表.md)を<span class="m">**</span><b>書き換え</b><span class="m">**</span></li>
+<li class="" id="L33" tabindex="0" style="--a:rgb(227,95,120)">      (追記しない。書き換えないと<span class="m">`</span><code>node --test</code><span class="m">`</span>が落ちる)</li>
+<li class="" id="L34" tabindex="0" style="--a:rgb(224,69,127)">    - 合意・許でないものは<span class="m">`</span><code>思鳴の継.md</code><span class="m">`</span>へ書かない。思鳴の継が伸びると読まれなくなり、仕組みが死ぬ</li>
+<li class="e" id="L35"></li>
+<li class="" id="L36" tabindex="0" style="--a:rgb(227,95,120)">**不具合を自分で見つけたときは、直そうとする前に<span class="m">`</span><code>gh issue create</code><span class="m">`</span>で起票する。**</li>
+<li class="" id="L37" tabindex="0" style="--a:rgb(227,95,120)">発見→調査→修正の途中で切れても、Issueさえ残っていれば次の周回が引き継げる。</li>
+<li class="e" id="L38"></li>
+<li class="h2" id="L39" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">## </span>🚨 機械が止めること(作るとき)</li>
+<li class="e" id="L40"></li>
+<li class="tb" id="L41" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">|</span> 何を止めるか <span class="m">|</span> 打つコマンド <span class="m">|</span></li>
+<li class="tb" id="L42" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">|</span>---<span class="m">|</span>---<span class="m">|</span></li>
+<li class="tb" id="L43" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">|</span> <span class="m">**</span><b>押さずに内部テストへ出すこと</b><span class="m">**</span>(利用者が触る面を変えたら、押した後の画面が要る) <span class="m">|</span> <span class="m">`</span><code>Scripts/operate.sh &lt;画面の名前&gt;</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L44" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">|</span> <span class="m">**</span><b>差分のある点検を回さずに出すこと</b><span class="m">**</span>(画面試験・島の海の重なり・等間隔 ── 下の節) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/diff_check.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L45" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">|</span> <span class="m">**</span><b>タトバースの絵・重さを基準と比べずに出すこと／場所の物を静的・動的に分けないこと</b><span class="m">**</span>([<span class="m">`</span><code>軽量化の規範</code><span class="m">`</span>](../../Docs/軽量化の規範.md)) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/tatobase_weight.py</code><span class="m">`</span> / <span class="m">`</span><code>node Scripts/stage_objects.mjs</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L46" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">|</span> <span class="m">**</span><b>シミュレータを起動せず再開すること</b><span class="m">**</span>(iPhoneとWatchの両方・最新ビルド) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/simulators.py --start</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L47" tabindex="0" style="--a:rgb(233,142,107)"><span class="m">|</span> <span class="m">**</span><b>UIの寸法が段階の外へ出ること</b><span class="m">**</span>(正本<span class="m">`</span><code>AppTheme.swift</code><span class="m">`</span>) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/ui_check.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L48" tabindex="0" style="--a:rgb(233,142,107)"><span class="m">|</span> <span class="m">**</span><b>寸法・比率がフィボナッチ(黄金比)から外れること</b><span class="m">**</span>(必須。未対応は出る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/fibonacci_check.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L49" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">|</span> <span class="m">**</span><b>「追加しない」と決めた仕様が入ること</b><span class="m">**</span>(正本は思鳴の継 §4) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/wont_do.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L50" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">|</span> <span class="m">**</span><b>公式でないこっこちゃんを弾かせること</b><span class="m">**</span>(絵の実体は<span class="m">`</span><code>Shared/Resources/Kokko.xcassets</code><span class="m">`</span>の1枚) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/marketing_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L51" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">|</span> <span class="m">**</span><b>揃えるために体験を削ること</b><span class="m">**</span>(見本が上限を使うか・文字を切っていないか) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/ux_check.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L52" tabindex="0" style="--a:rgb(224,182,107)"><span class="m">|</span> <span class="m">**</span><b>飛び出した画面が下へ引いて閉じないこと</b><span class="m">**</span>(例外は理由の註釈つき) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/dismiss_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L53" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">|</span> <span class="m">**</span><b>無言語の操作説明(タトエ)が現物と食い違うこと</b><span class="m">**</span> <span class="m">|</span> 同じPRで直す(定型ワークフロー 7.6) <span class="m">|</span></li>
+<li class="tb" id="L54" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">|</span> <span class="m">**</span><b>生産性のないループが入ること</b><span class="m">**</span>(呼び出しが環になる・終わりのない繰り返し) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/loop_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L55" tabindex="0" style="--a:rgb(175,139,153)"><span class="m">|</span> <span class="m">**</span><b>文書の数が仕様表と食い違うこと</b><span class="m">**</span>(決め直すのは一箇所でも、数は4冊へ散る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/doc_values.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L56" tabindex="0" style="--a:rgb(168,133,159)"><span class="m">|</span> <span class="m">**</span><b>訳が正本から遅れること</b><span class="m">**</span>(旗で選べる言語に、読めない規約を置かない) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/translation_guard.py --stamp</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L57" tabindex="0" style="--a:rgb(173,137,154)"><span class="m">|</span> <span class="m">**</span><b>言語の決めごとが崩れること</b><span class="m">**</span>(旗の訳・名乗り・並び。<span class="m">**</span><b>言語で決める。地域で決めない</b><span class="m">**</span>) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/language_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="e" id="L58"></li>
+<li class="h3" id="L59" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">### </span>🔁 点検は差分で回す(オーナー確定 2026-12-10・正本は思鳴の継 許-3.4)</li>
+<li class="e" id="L60"></li>
+<li class="" id="L61" tabindex="0" style="--a:rgb(226,85,122)"><span class="m">**</span><b>合格した点検は、差分が出るまで合格のまま。</b><span class="m">**</span> <span class="m">`</span><code>diff_check.py</code><span class="m">`</span> が差分のある物だけ回して合格を残す(<span class="m">`</span><code>--dry-run</code><span class="m">`</span> で数・理由・見込みの分)。内部テスト前は <span class="m">`</span><code>python3 Scripts/diff_check.py --only sea</code><span class="m">`</span>、審査前は応の全点検で3つまとめて回す。見積もり不要なら実行直前の dry-run は省く。</li>
+<li class="" id="L62" tabindex="0" style="--a:rgb(227,91,121)">- 表(見張る場所)に無いファイル・新しいファイル・アプリの本体・<span class="m">`</span><code>tatobase.js</code><span class="m">`</span> が変われば全部。絞るのは、その場所・ゲームだけが読む台本・線画・版の行・試験の関数1つ・点検の道具</li>
+<li class="" id="L63" tabindex="0" style="--a:rgb(227,91,121)">- 島の海を回し直す Swift・文言は、台本を読み込んで値を渡す物(<span class="m">`</span><code>SEA_SWIFT</code><span class="m">`</span>)だけ。場所の台本が別名でも自分の表の外へ触る・網の鍵が自分の id と違う・試験のクラスに private でない支えがある、なら全部</li>
+<li class="" id="L64" tabindex="0" style="--a:rgb(227,91,121)">- シミュレータの OS・機種・Xcode が変われば全部。落ちた・飛ばした物は合格にしない</li>
+<li class="" id="L65" tabindex="0" style="--a:rgb(227,91,121)">- 多い時は2台で並べる(<span class="m">`</span><code>DEVICES</code><span class="m">`</span>)。並べて落ちた物は、1台で1回だけ回し直す</li>
+<li class="" id="L66" tabindex="0" style="--a:rgb(227,91,121)">- **試験を足したら表(<span class="m">`</span><code>WORLD_TESTS</code><span class="m">`</span>・<span class="m">`</span><code>NATIVE_CLASSES</code><span class="m">`</span>)へ1行。** 無ければコミットが止まる</li>
+<li class="e" id="L67"></li>
+<li class="h3" id="L68" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">### </span>🚨 Appleのことは、Apple関連のときだけ(オーナー確定 2026-08-29・最小常駐)</li>
+<li class="e" id="L69"></li>
+<li class="" id="L70" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">**</span><b>発火語</b><span class="m">**</span> ── iOS / iPadOS / watchOS / Swift / SwiftUI / Xcode / Apple Framework /</li>
+<li class="" id="L71" tabindex="0" style="--a:rgb(165,130,162)">APNs / Push / 通知 / Background / WatchConnectivity / Widget / CloudKit / StoreKit /</li>
+<li class="" id="L72" tabindex="0" style="--a:rgb(165,130,162)">Capability / Entitlement / Permission / TestFlight / App Store</li>
+<li class="e" id="L73"></li>
+<li class="" id="L74" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">**</span><b>当たらない回は、Apple資料を読まない・Apple確認をしない・Apple規則を出力しない。</b><span class="m">**</span></li>
+<li class="e" id="L75"></li>
+<li class="" id="L76" tabindex="0" style="--a:rgb(227,95,120)">当たったら **[<span class="m">`</span><code>Docs/Apple/INDEX.md</code><span class="m">`</span>](../../Docs/Apple/INDEX.md) だけ**を読み、</li>
+<li class="" id="L77" tabindex="0" style="--a:rgb(165,130,162)">そこから論点に要るファイルだけ読む。<span class="m">**</span><b>先読みしない。</b><span class="m">**</span></li>
+<li class="" id="L78" tabindex="0" style="--a:rgb(165,130,162)">記録で決まるなら外部確認しない ── 確認するのは</li>
+<li class="" id="L79" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">**</span><b>記録なし / 判定不能 / 対象OS不一致 / API変更の可能性 / Deprecated / 保証範囲が不明</b><span class="m">**</span>のときだけで、</li>
+<li class="" id="L80" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">**</span><b>確認先はApple公式</b><span class="m">**</span>(第三者情報だけで確定しない)。</li>
+<li class="e" id="L81"></li>
+<li class="" id="L82" tabindex="0" style="--a:rgb(165,130,162)">判定は <span class="m">**</span><b>OK / COND / NO-GUARANTEE / NG</b><span class="m">**</span> の4語。</li>
+<li class="" id="L83" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">**</span><b>作るのは自由。UNKNOWN のまま実装してよい</b><span class="m">**</span> ── 認・思では止めない(許-16)。</li>
+<li class="" id="L84" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">**</span><b>止まるのは応の手前</b><span class="m">**</span>(内部テストへ出す時)だけである。</li>
+<li class="" id="L85" tabindex="0" style="--a:rgb(165,130,162)">根拠は **<span class="m">`</span><code>公式:</code><span class="m">`</span>(URL必須) / <span class="m">`</span><code>実機:</code><span class="m">`</span> / <span class="m">`</span><code>実測:</code><span class="m">`</span> / <span class="m">`</span><code>現物:</code><span class="m">`</span> / <span class="m">`</span><code>Issue:</code><span class="m">`</span>** で始める ──</li>
+<li class="" id="L86" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">**</span><b>強さが分からない記録は、誤りを固定する。</b><span class="m">**</span> 実測・実機は180日で「要再確認」になる。</li>
+<li class="" id="L87" tabindex="0" style="--a:rgb(165,130,162)">記録は説明文でなく1行 ── <span class="m">`</span><code>ID | 対象 | 判定 | 条件 | OS | 根拠 | 確認日</code><span class="m">`</span>。</li>
+<li class="" id="L88" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">**</span><b>新しい差分があるときだけ追記する</b><span class="m">**</span>(差分なしなら再要約も再記録もしない)。</li>
+<li class="e" id="L89"></li>
+<li class="h2" id="L90" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">## </span>🚨 機械が無い規則(作るとき)</li>
+<li class="e" id="L91"></li>
+<li class="" id="L92" tabindex="0" style="--a:rgb(227,95,120)">- <span class="m">**</span><b>推測で改修しない(禁止・オーナー確定 2026-08-25)。</b><span class="m">**</span> 手戻りの最大の原因。</li>
+<li class="" id="L93" tabindex="0" style="--a:rgb(227,95,120)">  直す前に <span class="m">**</span><b>①テストで固定する ②実測する(ログ・画面・APIの実応答) ③現物を読む</b><span class="m">**</span> の</li>
+<li class="" id="L94" tabindex="0" style="--a:rgb(227,95,120)">  どれか1つを踏む。<span class="m">**</span><b>オーナーの操作を原因にしない。</b><span class="m">**</span> 報告に推測を混ぜない</li>
+<li class="" id="L95" tabindex="0" style="--a:rgb(227,95,120)">- <span class="m">**</span><b>違和感を覚えたら、出す前に思鳴を確かめる。</b><span class="m">**</span> 作ったものに自分で違和感があるなら、</li>
+<li class="" id="L96" tabindex="0" style="--a:rgb(227,95,120)">  それは思鳴が一致していない印である。<span class="m">**</span><b>出してから「ここはどうしますか」が一番高くつく</b><span class="m">**</span></li>
+<li class="" id="L97" tabindex="0" style="--a:rgb(227,95,120)">- <span class="m">**</span><b>使われなくなったコードは、その場で消す。</b><span class="m">**</span> 仕様を変えたら、その仕様のために</li>
+<li class="" id="L98" tabindex="0" style="--a:rgb(227,95,120)">  作ったものを<span class="m">**</span><b>同じPRで</b><span class="m">**</span>消す。「後で消す」は来ない。消せないものには理由を書く</li>
+<li class="" id="L99" tabindex="0" style="--a:rgb(227,95,120)">- <span class="m">**</span><b>設計書と現物が食い違ったら現物が正</b><span class="m">**</span>(許-7)。文書を現物へ合わせる。</li>
+<li class="" id="L100" tabindex="0" style="--a:rgb(227,95,120)">  ただしIssueが「未実装・仕様逸脱」と言っているなら文書が正</li>
+<li class="" id="L101" tabindex="0" style="--a:rgb(227,93,120)">- <span class="m">**</span><b>「ブレンダーを使って、優しさ、曲線、可愛いで作ってね」</b><span class="m">**</span>(オーナー確定 2026-12-09)。</li>
+<li class="" id="L102" tabindex="0" style="--a:rgb(227,93,120)">  ブレンダーで作る物(ポリゴン3D)の形は、この3語 ── 優しさ・曲線・可愛い ── に合わせる。正本は思鳴の継「ステージの描き方」</li>
+<li class="" id="L103" tabindex="0" style="--a:rgb(227,91,121)">- <span class="m">**</span><b>「タトバースの目指す仕組みは人の構造！」</b><span class="m">**</span>(オーナー確定 2026-12-10)。</li>
+<li class="" id="L104" tabindex="0" style="--a:rgb(227,91,121)">  タトバースの仕組みを決めるときは、先に「人ではどうなっているか」を見て、それに寄せる。正本は思鳴の継「タトバースの目指す仕組みは、人の構造である」</li>
+<li class="e" id="L105"></li>
+<li class="h2" id="L106" tabindex="0" style="--a:rgb(227,95,120)"><span class="m">## </span>プロジェクトの形(作るとき)</li>
+<li class="e" id="L107"></li>
+<li class="" id="L108" tabindex="0" style="--a:rgb(227,95,120)">- <span class="m">`</span><code>Shared/</code><span class="m">`</span> はiPhoneとWatchの両方が読む。<span class="m">**</span><b>UIKitは使えない</b><span class="m">**</span>(watchOS側でビルドが壊れる)</li>
+<li class="" id="L109" tabindex="0" style="--a:rgb(227,95,120)">- <span class="m">`</span><code>project.yml</code><span class="m">`</span> を変えたら **<span class="m">`</span><code>xcodegen generate --quiet</code><span class="m">`</span> を必ず再実行**</li>
 </ol>
 </div>
 <p class="rev">元の文書 Docs/層/鳴.md を、1字も変えずに載せています。行を押すと、その行の生まれが出ます。</p>
