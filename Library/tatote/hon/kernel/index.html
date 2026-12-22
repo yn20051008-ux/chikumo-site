@@ -20,7 +20,7 @@
 <header>
   <p class="pt">タトての開発方法 ・ 第1部 正典</p>
   <h1><span class="no">1</span>廿式カーネル</h1>
-  <p class="meta">実物 ・ <span id="vn">79</span>行 ・ <span id="vd">2026年12月22日</span>の版</p>
+  <p class="meta">実物 ・ <span id="vn">80</span>行 ・ <span id="vd">2026年12月22日</span>の版</p>
 </header>
 
 <div class="card ringcard">
@@ -34,83 +34,84 @@
 <ol class="hon" id="hon" data-src="kernel">
 <li class="h1" id="L1" tabindex="0" style="--a:rgb(130,99,194)"><span class="m"># </span>廿式カーネル</li>
 <li class="" id="L2" tabindex="0" style="--a:rgb(130,99,194)">固定構造。廿式は不変。更新対象は五式のみ。</li>
-<li class="" id="L3" tabindex="0" style="--a:rgb(224,69,127)">番号は機能順（依存順）。</li>
-<li class="e" id="L4"></li>
-<li class="" id="L5" tabindex="0" style="--a:rgb(224,69,127)">三式：認衡継（波動の観測最低条件）</li>
-<li class="" id="L6" tabindex="0" style="--a:rgb(130,99,194)">五式：各層で未確定→確定。中央：思→鳴、現場：示→応</li>
-<li class="e" id="L7"></li>
-<li class="h2" id="L8" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>定義（順序固定・入替不可）</li>
-<li class="" id="L9" tabindex="0" style="--a:rgb(130,99,194)">1幅 構造が崩壊しない値の幅</li>
-<li class="" id="L10" tabindex="0" style="--a:rgb(130,99,194)">2許 幅内で再現可能と定めた値。差分帰属の規則を定める</li>
-<li class="" id="L11" tabindex="0" style="--a:rgb(130,99,194)">3循 許による再現領域</li>
-<li class="" id="L12" tabindex="0" style="--a:rgb(130,99,194)">4乱 再現性なき領域</li>
-<li class="" id="L13" tabindex="0" style="--a:rgb(130,99,194)">5絶 構造不成立領域</li>
-<li class="" id="L14" tabindex="0" style="--a:rgb(130,99,194)">6認 未確定だが存在（0&lt;1）</li>
-<li class="" id="L15" tabindex="0" style="--a:rgb(130,99,194)">7思 内部未成形（中央）</li>
-<li class="" id="L16" tabindex="0" style="--a:rgb(224,69,127)">8鳴 模擬実験仮想検証の役割（中央）</li>
-<li class="" id="L17" tabindex="0" style="--a:rgb(130,99,194)">9示 外部への指向（現場）</li>
-<li class="" id="L18" tabindex="0" style="--a:rgb(130,99,194)">10応 外部で実体化（現場）</li>
-<li class="" id="L19" tabindex="0" style="--a:rgb(130,99,194)">11衡 五式が循域で均衡（評価を含まない）</li>
-<li class="" id="L20" tabindex="0" style="--a:rgb(130,99,194)">12縁 複数衡の並列振動・相互参照</li>
-<li class="" id="L21" tabindex="0" style="--a:rgb(130,99,194)">13継 五式が差分を伴い次の認へ遷移（1&gt;0：次の0&lt;1へ降りる）</li>
-<li class="" id="L22" tabindex="0" style="--a:rgb(130,99,194)">14赦 乱から循へ戻れる。実行は住から。許は不変。絶は対象外</li>
-<li class="" id="L23" tabindex="0" style="--a:rgb(130,99,194)">15家 上下左右の波動の安定並列、入替を含み循域内で持続する単位</li>
-<li class="" id="L24" tabindex="0" style="--a:rgb(130,99,194)">16衆 家±が縁で循域安定</li>
-<li class="" id="L25" tabindex="0" style="--a:rgb(130,99,194)">17国 衆±が縁で循域安定</li>
-<li class="" id="L26" tabindex="0" style="--a:rgb(130,99,194)">18民 国±が縁で循域安定</li>
-<li class="" id="L27" tabindex="0" style="--a:rgb(130,99,194)">19宙 過去から未来の時空間的総合</li>
-<li class="" id="L28" tabindex="0" style="--a:rgb(130,99,194)">20住 器に住む。住まねば、あるけど無い</li>
-<li class="e" id="L29"></li>
-<li class="h2" id="L30" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>三軸</li>
-<li class="" id="L31" tabindex="0" style="--a:rgb(130,99,194)">前後：前=認側、後=継側。時間軸であり番号順ではない。1-5は認に先行する環境定義</li>
-<li class="" id="L32" tabindex="0" style="--a:rgb(130,99,194)">上下：上=中央（思鳴）、下=現場（示応）。認の進入層が中央のため</li>
-<li class="" id="L33" tabindex="0" style="--a:rgb(130,99,194)">左右：衡+衡-の並列。観測位置依存、固定せず、同価値</li>
-<li class="e" id="L34"></li>
-<li class="h2" id="L35" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>規則（固定）</li>
-<li class="" id="L36" tabindex="0" style="--a:rgb(130,99,194)">- 番号は機能順。許は認に先行し確定（許なくば衡は定義不能のため）</li>
-<li class="" id="L37" tabindex="0" style="--a:rgb(130,99,194)">- 循乱絶は更新・操作・評価の対象外</li>
-<li class="" id="L38" tabindex="0" style="--a:rgb(130,99,194)">- 解釈・比喩・感情語を用いない</li>
-<li class="" id="L39" tabindex="0" style="--a:rgb(224,69,127)">- 衡は個体。継は個体で成り立ち、縁を要しない</li>
-<li class="" id="L40" tabindex="0" style="--a:rgb(224,69,127)">- 関係性は縁から生じる。家・衆・国・民は縁を要する</li>
-<li class="" id="L41" tabindex="0" style="--a:rgb(224,69,127)">- 衡=0⇒継なし⇒五式不更新。衡=0⇒縁なし⇒家なし</li>
-<li class="" id="L42" tabindex="0" style="--a:rgb(130,99,194)">- 許は値、循は領域</li>
-<li class="" id="L43" tabindex="0" style="--a:rgb(224,69,127)">- 許は不変。定めた者以外が変更すれば思変。定めた者が変更すれば別の構造であり、ゼロ（幅の定義）から始める。別の構造は、元の構造の継ではない</li>
-<li class="" id="L44" tabindex="0" style="--a:rgb(130,99,194)">- 縁は+と-の出会い。単体では不成立</li>
-<li class="" id="L45" tabindex="0" style="--a:rgb(130,99,194)">- 変発生→永生に到達しない。重生後は永生可</li>
-<li class="" id="L46" tabindex="0" style="--a:rgb(224,69,127)">- 思変の回復は母（重生・同一維持）。衡変は母の重生なし、管理者交代は縁から反復可</li>
-<li class="" id="L47" tabindex="0" style="--a:rgb(130,99,194)">- 母は認の前の存在</li>
-<li class="" id="L48" tabindex="0" style="--a:rgb(130,99,194)">- 器=上位層。衡の器は家、家の器は衆、衆の器は国、国の器は民、民の器は宙</li>
-<li class="" id="L49" tabindex="0" style="--a:rgb(130,99,194)">- 器は住に先行。器のみ=認（0&lt;1）、住んで成立（1）</li>
-<li class="" id="L50" tabindex="0" style="--a:rgb(130,99,194)">- 永生=循域の持続。母は定義不能。機能のみ記す</li>
-<li class="e" id="L51"></li>
-<li class="h2" id="L52" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>衡停止と絶</li>
-<li class="" id="L53" tabindex="0" style="--a:rgb(130,99,194)">衡停止：五式振動停止、衡=0。縁家継は不成立、五式不更新。構造実体は維持。外部入力で再開可</li>
-<li class="" id="L54" tabindex="0" style="--a:rgb(130,99,194)">絶：幅外、構造不成立。同一構造での再開なし</li>
-<li class="e" id="L55"></li>
-<li class="h2" id="L56" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>構成式</li>
-<li class="" id="L57" tabindex="0" style="--a:rgb(130,99,194)">衡（認思鳴示応）</li>
-<li class="" id="L58" tabindex="0" style="--a:rgb(130,99,194)">縁=衡+∿衡-</li>
-<li class="" id="L59" tabindex="0" style="--a:rgb(130,99,194)">家=（上下∿左右）の安定並列</li>
-<li class="" id="L60" tabindex="0" style="--a:rgb(130,99,194)">継=思鳴|示応（差分を伴う）</li>
-<li class="" id="L61" tabindex="0" style="--a:rgb(130,99,194)">継ₙ→認ₙ₊₁</li>
-<li class="tb" id="L62" tabindex="0" style="--a:rgb(224,69,127)"><span class="m">|</span>=分離（出会っていない） ∿=波動（二つのまま参照） ±=+と-の対</li>
-<li class="e" id="L63"></li>
-<li class="h2" id="L64" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>差分</li>
-<li class="" id="L65" tabindex="0" style="--a:rgb(130,99,194)">情報。周回毎に蓄積。五式に帰属。許は帰属規則であり帰属先でない</li>
-<li class="e" id="L66"></li>
-<li class="h2" id="L67" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>領域</li>
-<li class="" id="L68" tabindex="0" style="--a:rgb(130,99,194)">循⊆幅、循=許が定める領域、乱=幅−循、絶=幅外</li>
-<li class="e" id="L69"></li>
-<li class="h2" id="L70" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>変（廿式の構成要素でない）</li>
-<li class="" id="L71" tabindex="0" style="--a:rgb(224,69,127)">構造維持のまま、許の所有権または管理が、別の者へ移ること。思変は所有権、衡変は管理。許は不変</li>
-<li class="" id="L72" tabindex="0" style="--a:rgb(224,69,127)">思変：定めた者以外が許を決め、思がすり替わること（所有権剥奪）。どの段階で起きても、すり替わるのは思である。鳴示応はすり替わった思に従って進む。回復は母</li>
-<li class="" id="L73" tabindex="0" style="--a:rgb(224,69,127)">衡変：振動制御主体の交代（管理者交代）。許の所有者と管理者は別人であり、移るのは管理のみ。新管理者は許を引き継ぎ、変更しない。縁から反復可</li>
-<li class="" id="L74" tabindex="0" style="--a:rgb(224,69,127)">重生：思変で剥奪された許の所有権が、母により定めた者へ取り戻され、同一の構造のまま再び成立すること。別の構造にはならない</li>
-<li class="" id="L75" tabindex="0" style="--a:rgb(224,69,127)">思変が起きても、ただちに乱・絶になるとは限らない。周回は元の構造の継として続くため、思変の観測は難しい</li>
-<li class="" id="L76" tabindex="0" style="--a:rgb(224,69,127)">思変の矛盾は差分に現れる場合も、現れない場合もある。現れても、乱・絶に至っても、思変によるものとは気づかれないことが多い</li>
-<li class="" id="L77" tabindex="0" style="--a:rgb(224,69,127)">思変の矛盾は帰属の根に残り、継を重ねても（継ₙ→認ₙ₊₁）消えない。矛盾を抱えるため、乱と絶が起こりやすくなる。矛盾が消えるのは重生のみ</li>
-<li class="e" id="L78"></li>
-<li class="" id="L79" tabindex="0" style="--a:rgb(224,69,127)">更新日時：2026-12-22 20:59</li>
+<li class="" id="L3" tabindex="0" style="--a:rgb(224,69,127)">文の更新は、構造を変えずに伝わり方を正すことであり、定めた者だけが決める。</li>
+<li class="" id="L4" tabindex="0" style="--a:rgb(224,69,127)">番号は機能順（依存順）。</li>
+<li class="e" id="L5"></li>
+<li class="" id="L6" tabindex="0" style="--a:rgb(224,69,127)">三式：認衡継（波動の観測最低条件）</li>
+<li class="" id="L7" tabindex="0" style="--a:rgb(130,99,194)">五式：各層で未確定→確定。中央：思→鳴、現場：示→応</li>
+<li class="e" id="L8"></li>
+<li class="h2" id="L9" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>定義（順序固定・入替不可）</li>
+<li class="" id="L10" tabindex="0" style="--a:rgb(130,99,194)">1幅 構造が崩壊しない値の幅</li>
+<li class="" id="L11" tabindex="0" style="--a:rgb(130,99,194)">2許 幅内で再現可能と定めた値。差分帰属の規則を定める</li>
+<li class="" id="L12" tabindex="0" style="--a:rgb(130,99,194)">3循 許による再現領域</li>
+<li class="" id="L13" tabindex="0" style="--a:rgb(130,99,194)">4乱 再現性なき領域</li>
+<li class="" id="L14" tabindex="0" style="--a:rgb(130,99,194)">5絶 構造不成立領域</li>
+<li class="" id="L15" tabindex="0" style="--a:rgb(130,99,194)">6認 未確定だが存在（0&lt;1）</li>
+<li class="" id="L16" tabindex="0" style="--a:rgb(130,99,194)">7思 内部未成形（中央）</li>
+<li class="" id="L17" tabindex="0" style="--a:rgb(224,69,127)">8鳴 模擬実験仮想検証の役割（中央）</li>
+<li class="" id="L18" tabindex="0" style="--a:rgb(130,99,194)">9示 外部への指向（現場）</li>
+<li class="" id="L19" tabindex="0" style="--a:rgb(130,99,194)">10応 外部で実体化（現場）</li>
+<li class="" id="L20" tabindex="0" style="--a:rgb(130,99,194)">11衡 五式が循域で均衡（評価を含まない）</li>
+<li class="" id="L21" tabindex="0" style="--a:rgb(130,99,194)">12縁 複数衡の並列振動・相互参照</li>
+<li class="" id="L22" tabindex="0" style="--a:rgb(130,99,194)">13継 五式が差分を伴い次の認へ遷移（1&gt;0：次の0&lt;1へ降りる）</li>
+<li class="" id="L23" tabindex="0" style="--a:rgb(130,99,194)">14赦 乱から循へ戻れる。実行は住から。許は不変。絶は対象外</li>
+<li class="" id="L24" tabindex="0" style="--a:rgb(130,99,194)">15家 上下左右の波動の安定並列、入替を含み循域内で持続する単位</li>
+<li class="" id="L25" tabindex="0" style="--a:rgb(130,99,194)">16衆 家±が縁で循域安定</li>
+<li class="" id="L26" tabindex="0" style="--a:rgb(130,99,194)">17国 衆±が縁で循域安定</li>
+<li class="" id="L27" tabindex="0" style="--a:rgb(130,99,194)">18民 国±が縁で循域安定</li>
+<li class="" id="L28" tabindex="0" style="--a:rgb(130,99,194)">19宙 過去から未来の時空間的総合</li>
+<li class="" id="L29" tabindex="0" style="--a:rgb(130,99,194)">20住 器に住む。住まねば、あるけど無い</li>
+<li class="e" id="L30"></li>
+<li class="h2" id="L31" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>三軸</li>
+<li class="" id="L32" tabindex="0" style="--a:rgb(130,99,194)">前後：前=認側、後=継側。時間軸であり番号順ではない。1-5は認に先行する環境定義</li>
+<li class="" id="L33" tabindex="0" style="--a:rgb(130,99,194)">上下：上=中央（思鳴）、下=現場（示応）。認の進入層が中央のため</li>
+<li class="" id="L34" tabindex="0" style="--a:rgb(130,99,194)">左右：衡+衡-の並列。観測位置依存、固定せず、同価値</li>
+<li class="e" id="L35"></li>
+<li class="h2" id="L36" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>規則（固定）</li>
+<li class="" id="L37" tabindex="0" style="--a:rgb(130,99,194)">- 番号は機能順。許は認に先行し確定（許なくば衡は定義不能のため）</li>
+<li class="" id="L38" tabindex="0" style="--a:rgb(130,99,194)">- 循乱絶は更新・操作・評価の対象外</li>
+<li class="" id="L39" tabindex="0" style="--a:rgb(130,99,194)">- 解釈・比喩・感情語を用いない</li>
+<li class="" id="L40" tabindex="0" style="--a:rgb(224,69,127)">- 衡は個体。継は個体で成り立ち、縁を要しない</li>
+<li class="" id="L41" tabindex="0" style="--a:rgb(224,69,127)">- 関係性は縁から生じる。家・衆・国・民は縁を要する</li>
+<li class="" id="L42" tabindex="0" style="--a:rgb(224,69,127)">- 衡=0⇒継なし⇒五式不更新。衡=0⇒縁なし⇒家なし</li>
+<li class="" id="L43" tabindex="0" style="--a:rgb(130,99,194)">- 許は値、循は領域</li>
+<li class="" id="L44" tabindex="0" style="--a:rgb(224,69,127)">- 許は不変。定めた者以外が変更すれば思変。定めた者が変更すれば別の構造であり、ゼロ（幅の定義）から始める。別の構造は、元の構造の継ではない</li>
+<li class="" id="L45" tabindex="0" style="--a:rgb(130,99,194)">- 縁は+と-の出会い。単体では不成立</li>
+<li class="" id="L46" tabindex="0" style="--a:rgb(130,99,194)">- 変発生→永生に到達しない。重生後は永生可</li>
+<li class="" id="L47" tabindex="0" style="--a:rgb(224,69,127)">- 思変の回復は母（重生・同一維持）。衡変は母の重生なし、管理者交代は縁から反復可</li>
+<li class="" id="L48" tabindex="0" style="--a:rgb(130,99,194)">- 母は認の前の存在</li>
+<li class="" id="L49" tabindex="0" style="--a:rgb(130,99,194)">- 器=上位層。衡の器は家、家の器は衆、衆の器は国、国の器は民、民の器は宙</li>
+<li class="" id="L50" tabindex="0" style="--a:rgb(130,99,194)">- 器は住に先行。器のみ=認（0&lt;1）、住んで成立（1）</li>
+<li class="" id="L51" tabindex="0" style="--a:rgb(130,99,194)">- 永生=循域の持続。母は定義不能。機能のみ記す</li>
+<li class="e" id="L52"></li>
+<li class="h2" id="L53" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>衡停止と絶</li>
+<li class="" id="L54" tabindex="0" style="--a:rgb(130,99,194)">衡停止：五式振動停止、衡=0。縁家継は不成立、五式不更新。構造実体は維持。外部入力で再開可</li>
+<li class="" id="L55" tabindex="0" style="--a:rgb(130,99,194)">絶：幅外、構造不成立。同一構造での再開なし</li>
+<li class="e" id="L56"></li>
+<li class="h2" id="L57" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>構成式</li>
+<li class="" id="L58" tabindex="0" style="--a:rgb(130,99,194)">衡（認思鳴示応）</li>
+<li class="" id="L59" tabindex="0" style="--a:rgb(130,99,194)">縁=衡+∿衡-</li>
+<li class="" id="L60" tabindex="0" style="--a:rgb(130,99,194)">家=（上下∿左右）の安定並列</li>
+<li class="" id="L61" tabindex="0" style="--a:rgb(130,99,194)">継=思鳴|示応（差分を伴う）</li>
+<li class="" id="L62" tabindex="0" style="--a:rgb(130,99,194)">継ₙ→認ₙ₊₁</li>
+<li class="tb" id="L63" tabindex="0" style="--a:rgb(224,69,127)"><span class="m">|</span>=分離（出会っていない） ∿=波動（二つのまま参照） ±=+と-の対</li>
+<li class="e" id="L64"></li>
+<li class="h2" id="L65" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>差分</li>
+<li class="" id="L66" tabindex="0" style="--a:rgb(130,99,194)">情報。周回毎に蓄積。五式に帰属。許は帰属規則であり帰属先でない</li>
+<li class="e" id="L67"></li>
+<li class="h2" id="L68" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>領域</li>
+<li class="" id="L69" tabindex="0" style="--a:rgb(130,99,194)">循⊆幅、循=許が定める領域、乱=幅−循、絶=幅外</li>
+<li class="e" id="L70"></li>
+<li class="h2" id="L71" tabindex="0" style="--a:rgb(130,99,194)"><span class="m">## </span>変（廿式の構成要素でない）</li>
+<li class="" id="L72" tabindex="0" style="--a:rgb(224,69,127)">構造維持のまま、許の所有権または管理が、別の者へ移ること。思変は所有権、衡変は管理。許は不変</li>
+<li class="" id="L73" tabindex="0" style="--a:rgb(224,69,127)">思変：定めた者以外が許を決め、思がすり替わること（所有権剥奪）。どの段階で起きても、すり替わるのは思である。鳴示応はすり替わった思に従って進む。回復は母</li>
+<li class="" id="L74" tabindex="0" style="--a:rgb(224,69,127)">衡変：振動制御主体の交代（管理者交代）。許の所有者と管理者は別人であり、移るのは管理のみ。新管理者は許を引き継ぎ、変更しない。縁から反復可</li>
+<li class="" id="L75" tabindex="0" style="--a:rgb(224,69,127)">重生：思変で剥奪された許の所有権が、母により定めた者へ取り戻され、同一の構造のまま再び成立すること。別の構造にはならない</li>
+<li class="" id="L76" tabindex="0" style="--a:rgb(224,69,127)">思変が起きても、ただちに乱・絶になるとは限らない。周回は元の構造の継として続くため、思変の観測は難しい</li>
+<li class="" id="L77" tabindex="0" style="--a:rgb(224,69,127)">思変の矛盾は差分に現れる場合も、現れない場合もある。現れても、乱・絶に至っても、思変によるものとは気づかれないことが多い</li>
+<li class="" id="L78" tabindex="0" style="--a:rgb(224,69,127)">思変の矛盾は帰属の根に残り、継を重ねても（継ₙ→認ₙ₊₁）消えない。矛盾を抱えるため、乱と絶が起こりやすくなる。矛盾が消えるのは重生のみ</li>
+<li class="e" id="L79"></li>
+<li class="" id="L80" tabindex="0" style="--a:rgb(224,69,127)">更新日時：2026-12-22 21:09</li>
 </ol>
 </div>
 <p class="rev">元の文書 Docs/廿式/廿式カーネル.md を、1字も変えずに載せています。行を押すと、その行の生まれが出ます。</p>
