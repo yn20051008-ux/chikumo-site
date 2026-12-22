@@ -20,7 +20,7 @@
 <header>
   <p class="pt">タトての開発方法 ・ 第2部 担当の本</p>
   <h1><span class="no">6</span>応の本</h1>
-  <p class="meta">実物 ・ <span id="vn">22</span>行 ・ <span id="vd">2026年12月23日</span>の版</p>
+  <p class="meta">実物 ・ <span id="vn">26</span>行 ・ <span id="vd">2026年12月23日</span>の版</p>
 </header>
 
 <div class="card ringcard">
@@ -32,28 +32,32 @@
 <div class="card text">
 <p class="none" id="none" hidden>この日は、まだこの本は在りません。</p>
 <ol class="hon" id="hon" data-src="ou">
-<li class="h1" id="L1" tabindex="0" style="--a:rgb(226,82,123)"><span class="m"># </span>応の本（タトてドライバー）</li>
+<li class="h1" id="L1" tabindex="0" style="--a:rgb(226,87,122)"><span class="m"># </span>応の本（タトてドライバー）</li>
 <li class="e" id="L2"></li>
-<li class="h2" id="L3" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">## </span>審査へ出す</li>
+<li class="h2" id="L3" tabindex="0" style="--a:rgb(227,96,120)"><span class="m">## </span>審査へ出す</li>
 <li class="e" id="L4"></li>
-<li class="" id="L5" tabindex="0" style="--a:rgb(165,130,162)">**審査へ出すのは <span class="m">`</span><code>python3 Scripts/submit_for_review.py</code><span class="m">`</span>**(旧APIの</li>
-<li class="" id="L6" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">`</span><code>appStoreVersionSubmissions</code><span class="m">`</span>はCREATE不可(403)。<span class="m">`</span><code>reviewSubmissions</code><span class="m">`</span>を使う)。</li>
-<li class="e" id="L7"></li>
-<li class="" id="L8" tabindex="0" style="--a:rgb(224,69,127)">**出す前の全点検は <span class="m">`</span><code>git push</code><span class="m">`</span> のたびに裏で自動的に始まる**(<span class="m">`</span><code>.githooks/pre-push</code><span class="m">`</span>。</li>
-<li class="" id="L9" tabindex="0" style="--a:rgb(224,69,127)">GitHub Actionsが止まっていても人もAIも呼ばずに回る。2026-12-20)。応は</li>
-<li class="" id="L10" tabindex="0" style="--a:rgb(224,69,127)"><span class="m">`</span><code>python3 Scripts/all_checks.py --status</code><span class="m">`</span> の1つだけ叩く ── 出せる/出せない(検査名・理由)/実行中の</li>
-<li class="" id="L11" tabindex="0" style="--a:rgb(224,69,127)">どれか数行。全文は <span class="m">`</span><code>.all_checked/logs/</code><span class="m">`</span>(<span class="m">[</span>手順<span class="m">](../../Docs/審査提出チェック.md)</span>)。記録が無ければ</li>
-<li class="" id="L12" tabindex="0" style="--a:rgb(224,69,127)"><span class="m">`</span><code>submit_for_review.py</code><span class="m">`</span> が止まる。飛ばす引数は無い。</li>
-<li class="e" id="L13"></li>
-<li class="h2" id="L14" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">## </span>🚨 機械が止めること(応の手前)</li>
+<li class="" id="L5" tabindex="0" style="--a:rgb(224,69,127)">**入口は <span class="m">`</span><code>Scripts/ou.py</code><span class="m">`</span> 1本。秘書が動かす。AIは考えない・直さない**(#1947)。</li>
+<li class="e" id="L6"></li>
+<li class="cd" id="L7" tabindex="0" style="--a:rgb(224,69,127)">```bash</li>
+<li class="cd" id="L8" tabindex="0" style="--a:rgb(224,69,127)">python3 Scripts/ou.py                                       # 下見(AppleへはGETだけ)。足りない事を全部並べる</li>
+<li class="cd" id="L9" tabindex="0" style="--a:rgb(224,69,127)">python3 Scripts/ou.py --apply --permit &quot;&lt;オーナーの言葉&gt; (YYYY-MM-DD)&quot;   # 許可が出たら1回</li>
+<li class="cd" id="L10" tabindex="0" style="--a:rgb(224,69,127)">```</li>
+<li class="e" id="L11"></li>
+<li class="" id="L12" tabindex="0" style="--a:rgb(224,69,127)">止まったら、出た3行(何が違うか・根拠・戻す先)の担当へ返し、直ってからもう一度動かす。</li>
+<li class="" id="L13" tabindex="0" style="--a:rgb(224,69,127)">登録・照合・提出・配信の記録まで続け、済んだ操作は重ねない。</li>
+<li class="" id="L14" tabindex="0" style="--a:rgb(224,69,127)">説明文・動画・確認記録は、応より前に終わらせておく(<span class="m">[</span>手順<span class="m">](../審査提出チェック.md)</span>)。</li>
 <li class="e" id="L15"></li>
-<li class="tb" id="L16" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">|</span> 何を止めるか <span class="m">|</span> 打つコマンド <span class="m">|</span></li>
-<li class="tb" id="L17" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">|</span>---<span class="m">|</span>---<span class="m">|</span></li>
-<li class="tb" id="L18" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">|</span> <span class="m">**</span><b>本棚の公開が現物から遅れること</b><span class="m">**</span>(棚は別リポジトリ) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/bookshelf.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L19" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">|</span> <span class="m">**</span><b>販促画像がオーナーの印なしに変わること</b><span class="m">**</span>(消すのも見る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/marketing_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L20" tabindex="0" style="--a:rgb(165,130,162)"><span class="m">|</span> <span class="m">**</span><b>Apple仕様を UNKNOWN のまま出すこと</b><span class="m">**</span>(<span class="m">**</span><b>応の手前だけが止める。</b><span class="m">**</span>commit時は問うだけ) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/apple_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L21" tabindex="0" style="--a:rgb(238,182,96)"><span class="m">|</span> <span class="m">**</span><b>審査メモが権限を説明しないまま出すこと</b><span class="m">**</span>(1.0.39で約5日止まった。提出直前はAppleに入った文まで見る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/review_notes_check.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L22" tabindex="0" style="--a:rgb(227,91,121)"><span class="m">|</span> <span class="m">**</span><b>提出build・説明・添付動画・画像・確認記録の不整合</b><span class="m">**</span>(動画はAIがシミュレータで撮る。オーナーへ頼まない) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/review_submission_check.py --live</code><span class="m">`</span> (<span class="m">[</span>手順<span class="m">](../../Docs/審査提出チェック.md)</span>) <span class="m">|</span></li>
+<li class="" id="L16" tabindex="0" style="--a:rgb(224,69,127)">**出す前の全点検は <span class="m">`</span><code>git push</code><span class="m">`</span> のたびに裏で自動的に始まる**(<span class="m">`</span><code>.githooks/pre-push</code><span class="m">`</span>)。進み具合は <span class="m">`</span><code>python3 Scripts/all_checks.py --status</code><span class="m">`</span>。記録が無ければ <span class="m">`</span><code>ou.py</code><span class="m">`</span> が止まる。飛ばす引数は無い。</li>
+<li class="e" id="L17"></li>
+<li class="h2" id="L18" tabindex="0" style="--a:rgb(224,69,127)"><span class="m">## </span>🚨 機械が止めること(<span class="m">`</span><code>ou.py</code><span class="m">`</span> が順に呼ぶ)</li>
+<li class="e" id="L19"></li>
+<li class="tb" id="L20" tabindex="0" style="--a:rgb(227,96,120)"><span class="m">|</span> 何を止めるか <span class="m">|</span> 打つコマンド <span class="m">|</span></li>
+<li class="tb" id="L21" tabindex="0" style="--a:rgb(227,96,120)"><span class="m">|</span>---<span class="m">|</span>---<span class="m">|</span></li>
+<li class="tb" id="L22" tabindex="0" style="--a:rgb(227,96,120)"><span class="m">|</span> <span class="m">**</span><b>本棚の公開が現物から遅れること</b><span class="m">**</span>(棚は別リポジトリ) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/bookshelf.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L23" tabindex="0" style="--a:rgb(227,96,120)"><span class="m">|</span> <span class="m">**</span><b>販促画像がオーナーの印なしに変わること</b><span class="m">**</span>(消すのも見る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/marketing_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L24" tabindex="0" style="--a:rgb(164,130,162)"><span class="m">|</span> <span class="m">**</span><b>Apple仕様を UNKNOWN のまま出すこと</b><span class="m">**</span>(<span class="m">**</span><b>応の手前だけが止める。</b><span class="m">**</span>commit時は問うだけ) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/apple_guard.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L25" tabindex="0" style="--a:rgb(224,69,127)"><span class="m">|</span> <span class="m">**</span><b>審査メモが権限を説明しないまま出すこと</b><span class="m">**</span> <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/review_notes_check.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L26" tabindex="0" style="--a:rgb(224,69,127)"><span class="m">|</span> <span class="m">**</span><b>提出build・説明・添付・画像・確認記録の不整合</b><span class="m">**</span>(動画はAIが撮る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/review_submission_check.py --live</code><span class="m">`</span> <span class="m">|</span></li>
 </ol>
 </div>
 <p class="rev">元の文書 Docs/層/応.md を、1字も変えずに載せています。行を押すと、その行の生まれが出ます。</p>
