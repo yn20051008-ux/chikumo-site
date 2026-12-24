@@ -18,6 +18,7 @@
 |---|---|---|
 | `index.html` / `site.js` | トップの頁(①入口 ②場所ごとの字 ③いちばん下の紙)。字とボタンは3Dの上に重ねる本物の字 | 頁の鳴 |
 | `3d/` | ブレンダーで作った3D空間と映す式。作る式は `tatoru-ios` の `Scripts/site_blender/` | 3Dの鳴だけ。頁から触らない |
+| `3d/shima/` | 入口と島の3D。アプリの島の台本から、`tatoru-ios` の `Scripts/site_shima/tsukuru.py` が作る(枠 `index.html`・島 `shima.js`・立体の網 `ami.js`・描く式 `shiki.js`・控えの式 `hikae.js`)。`shiki.js` は、島の式38本を25本にまとめて先に組み、初めの待ちを短くする。式をまとめて組む口(KHR_parallel_shader_compile)が無いブラウザ(Firefox など)と、まとめた式が組めない端末は、`hikae.js` を読んで元の38本で描く。どちらも出せない時は止め絵のまま | 3Dの鳴だけ。手で直さず、道具で作り直す。`shiki.js` と `hikae.js` は必ず一緒に公開する |
 | `Library/tatote/` の `index.html`・`hondana.css`・`tana.js`・`sho.js`・`hon/`・`data/`(生きている本棚と、本の章) | `tatoru-ios` の `python3 Scripts/hondana.py --site <この場所>` が、目次(`Docs/本棚/目次.json`)と Git の履歴から作る。背表紙の厚さ＝本の本当の行数・日付のつまみ・行の生まれ。門(出してはいけない語・実物と1字でも違う・数字が現物と違う・印の無い解説・ひらけない本の中身)に当たると作らない | **手で直さない。** 直すのは `tatoru-ios` の `Scripts/hondana.py` と `Scripts/hondana/`。章を足し引きしたら `sitemap.xml` も直す |
 | `Library/index.html`・`Library/tatote/tsukaikata/`・`Library/tatote/kimarigoto/`・`nijusshiki/` | 残す頁(手で書く)。`tatoru-ios` の `Docs/本棚/蔵書.json` と `Scripts/bookshelf.py` が元との食い違いを見張る | 中身(字・数・並び)を手で変えない(URLも変えない)。見た目だけ直すときは、前後で札の数と数字を機械で突き合わせる |
 | `robots.txt` / `sitemap.xml` / `llms.txt` | 検索とAIへの案内。サイトマップは残る頁だけ | 頁を足し引きしたら直す |
