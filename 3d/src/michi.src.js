@@ -11,7 +11,7 @@
 //   ・3Dは画面の端から端まで(position: fixed・高さ 100lvh・一番奥 z-index:0)。字やボタンは z-index:1 以上で上に重ねる
 //   ・Safari(iOS 26)の上下の帯(時計の帯・下の道具の帯)の中は、iOS が頁に描かせない。帯の色は「画面の上の端・下の端に触れている
 //     一番手前の fixed の物の background-color」で決まる(高さが 12px 未満の物・下に隠れた物は使われない ── シミュレータで確かめた)。
-//     この式が上と下に高さ16pxの帯を置き、3D(または絵)の端の色を1秒に5回写す。帯は内側へ透ける(mask)ので、3Dとの継ぎ目は見えない
+//     この式が上と下に高さ16pxの帯を置き、3D(または絵)の端の色を写す(3Dの色は、送りが止まって0.3秒後に1回だけ読む ── 読むと、描き終わるまで頁が止まる)。帯は内側へ透ける(mask)ので、3Dとの継ぎ目は見えない
 //     ── 字の層で帯の色を決めたいときは、上や下の端に触れる fixed の物(高さ12px以上・z-index 4 以上・背景色つき)を置く。それが一番手前になり、帯はその色になる
 //   ・下へ送った量 ＝ data-track の要素(無ければ頁全体)を、どこまで送ったか(0〜1)。1つの場所は 100コマで、量は場所の数で等しく割る
 //   ・頁の CSP に要る物: connect-src 'self' blob: data: / img-src 'self' blob: data: / script-src 'self' 'wasm-unsafe-eval' / worker-src 'self' blob:
@@ -162,7 +162,6 @@ function posterMode() {
 const KOKKO = [-10.4, 5.0, 12 * Math.PI / 180];     // こっこの立つ所と向き
 const MICHI = [
   { v: 0,   me: [-9.55, 1.78, 15.60], to: [-10.30, 2.32, 5.00], fy: 36 },   // ① ヤシの下(画面の上の端は仰角 21° まで。それより上は、空の絵が鏡に折り返す所が見える)
-  { v: 8,   me: [-9.55, 1.78, 15.60], to: [-10.30, 2.32, 5.00], fy: 36 },
   { v: 116, me: [-10.85, 1.40, 9.93], to: [-10.76, 0.98, 4.99], fy: 48 },   // ② こっこのそば(こっこは右、左に海と岩)
   { v: 132, me: [-9.99, 1.40, 9.94], to: [-10.76, 0.98, 5.06], fy: 48 },
   { v: 152, me: [-7.40, 2.90, 15.20], to: [-5.60, 1.10, 8.00], fy: 44 },     // 手前の岩を越えて、扉へ回る
@@ -171,6 +170,7 @@ const MICHI = [
   { v: 200, me: [-3.00, 1.10, 11.55], to: [-3.00, 1.10, 9.90], fy: 40 },
 ];
 const TOBIRA = [171, 187];
+const TSUKU = matchMedia('(pointer: coarse)').matches ? 16 : 7;   // 送った量へ追いつく強さ。指の端末は、指に付いて動くように強く(9割まで約0.13秒)
 /** 途中の値。前後の傾きをそろえてつなぎ、行き過ぎない(単調な3次)。 */
 function through(pick, v) {
   const n = MICHI.length;
@@ -178,7 +178,8 @@ function through(pick, v) {
   const a = MICHI[i], b = MICHI[i + 1], h = b.v - a.v, t = clamp((v - a.v) / h, 0, 1);
   const slope = j => (pick(MICHI[j + 1]) - pick(MICHI[j])) / (MICHI[j + 1].v - MICHI[j].v);
   const tangent = j => {
-    if (j === 0 || j === n - 1) return 0;
+    if (j === 0) return slope(0);     // 送り始めたら、すぐ動く
+    if (j === n - 1) return 0;
     const p = slope(j - 1), q = slope(j);
     return p * q <= 0 ? 0 : 2 * p * q / (p + q);
   };
@@ -256,12 +257,13 @@ function moving() {
   }
 
   let frame = readProgress() * frames, nowK = 0, tobira = 0, last = performance.now(), n = 0, acc = 0, cpu = 0;
-  let lastSide = null, flashAt = -1e9, edgeAt = 0, posterK = 0;
+  let lastSide = null, flashAt = -1e9, posterK = 0;
+  let edge = null, edgeFrom = null, edgeFl = 0, edgeRead = false, stillF = -1, stillAt = 0;
   function step() {
     const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000);
     api.progress = readProgress();
     const target = api.progress * frames;
-    frame += (target - frame) * Math.min(1, dt * 7);   // やわらかく追いつく
+    frame += (target - frame) * (1 - Math.exp(-dt * TSUKU));   // やわらかく追いつく(1秒のコマ数が違っても、同じ速さ)
     if (Math.abs(target - frame) < 0.01) frame = target;
     let f = frame;
     for (const c of cuts) if (f >= c - 4 && f < c + CUT_GAP) f = c + CUT_GAP;   // 枠が画面外に出たら、幕を通り越す前に次の入口へ
@@ -303,11 +305,14 @@ function moving() {
     flash.style.opacity = fl.toFixed(3);
     if (k > ISLAND && deepOk && stats.first3d == null) stats.first3d = Math.round(now);
     if (k > ISLAND && deepOk) space.draw({ zone: GLB[k], next: GLB[k + 1], nextPoster: k + 1, frame: f - (k * FRAMES_PER_PLACE - GLB[k] * FRAMES_PER_PLACE), dt, now });
-    // 帯の色: 描いた直後の画の上の端・下の端を読む(1秒に5回)。絵を出している間は絵の端
-    if (edgeDirty || now - edgeAt > 200 || fl > 0) {
-      const e = wait >= 0 ? posterEdges(imgs[wait]) : k <= ISLAND ? shima.iro : [space.row(0.5), space.row(visibleBottom(size()[1]) - 1.5)];
-      if (e) { setEdges(e[0], e[1], fl); edgeDirty = false; edgeAt = now; }
-    }
+    // 帯の色: 絵を出している間は絵の端。島は、島の枠が読んだ色。部屋から先は、着いた時に絵の端の色へ替え、送りが止まって0.3秒後に、描いた画の端を1回だけ読む
+    if (f !== stillF) { stillF = f; stillAt = now; edgeRead = false; }
+    const from = wait >= 0 ? imgs[wait] : k <= ISLAND ? shima.iro : k;
+    let e = null;
+    if (edgeDirty || from !== edgeFrom) { e = wait >= 0 ? posterEdges(from) : k <= ISLAND ? from : posterEdges(imgs[k]); if (e) { edgeFrom = from; edgeDirty = edgeRead = false; } }
+    if (!e && k > ISLAND && wait < 0 && !edgeRead && now - stillAt > 300) { edgeRead = true; edgeFrom = from; edgeDirty = false; e = [space.row(0.5), space.row(visibleBottom(size()[1]) - 1.5)]; }
+    if (e) edge = e;
+    if (edge && (e || fl !== edgeFl)) { setEdges(edge[0], edge[1], fl); edgeFl = fl; }
     n++; acc += now - last; cpu += performance.now() - now; last = now;
     if (n === 60) {
       stats.frameMs = +(acc / n).toFixed(1); stats.cpuMs = +(cpu / n).toFixed(2);
@@ -331,9 +336,8 @@ const can3d = () => { try { const g = document.createElement('canvas').getContex
 if (reduce.matches || /[?&]poster\b/.test(location.search) || !can3d()) posterMode();
 else { moving(); reduce.addEventListener('change', () => { if (reduce.matches) location.reload(); }); }
 
-// 確かめ用: ?stats で数を画面の隅へ
-const statsEl = /[?&]stats\b/.test(location.search) ? Object.assign(document.createElement('pre'), { style: 'position:fixed;left:6px;bottom:40%;z-index:9;margin:0;font:10px/1.25 ui-monospace,monospace;color:#3a2d5c;background:#fffc;padding:4px 6px;border-radius:8px;max-width:94vw;white-space:pre-wrap' }) : null;
-if (statsEl) { document.body.appendChild(statsEl); setInterval(() => { statsEl.textContent = JSON.stringify({ mode: api.mode, place: api.place && api.place.name, p: +api.progress.toFixed(3), ...stats }); }, 500); }
+// 確かめ用: ?stats で、速さの数を画面に出し、部分ごとの重さを約40秒で自分で比べる(付けない時は、読みもしない)
+if (/[?&]stats\b/.test(location.search)) import(ds.shiki.replace('chikumo3d', 'hakaru')).then(m => m.hakaru(api));
 // 確かめ用: ?at=0.43 で、その進み(0〜1)の画で止める(シミュレータで場所ごとの画を撮る)
 const atM = /[?&]at=([\d.]+)/.exec(location.search);
 if (atM) api.setProgress(+atM[1]);
