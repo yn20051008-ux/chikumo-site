@@ -32,33 +32,33 @@
 <div class="card text">
 <p class="none" id="none" hidden>この日は、まだこの本は在りません。</p>
 <ol class="hon" id="hon" data-src="ji">
-<li class="h1" id="L1" tabindex="0" style="--a:rgb(224,73,126)"><span class="m"># </span>示の本（タトてドライバー）</li>
+<li class="h1" id="L1" tabindex="0" style="--a:rgb(226,89,122)"><span class="m"># </span>示の本（タトてドライバー）</li>
 <li class="e" id="L2"></li>
-<li class="h2" id="L3" tabindex="0" style="--a:rgb(226,82,123)"><span class="m">## </span>定型ワークフロー 10〜19(内部テストへ出す)</li>
+<li class="h2" id="L3" tabindex="0" style="--a:rgb(228,98,119)"><span class="m">## </span>定型ワークフロー 10〜19(内部テストへ出す)</li>
 <li class="e" id="L4"></li>
-<li class="" id="L5" tabindex="0" style="--a:rgb(224,73,126)">配布前にAppleの実状態を確認。海の点検は <span class="m">`</span><code>python3 Scripts/diff_check.py --only sea</code><span class="m">`</span>。合格済みは再実行せず、アップロード時の照合も残す。</li>
+<li class="" id="L5" tabindex="0" style="--a:rgb(224,69,127)">配布前にAppleの実状態を確認。海の点検は <span class="m">`</span><code>python3 Scripts/diff_check.py --only sea</code><span class="m">`</span>。合格済みは再実行せず、アップロード時の照合も残す。画面試験は先に回す組だけを待ち、<span class="m">**</span><b>残りは配信の直後に始める</b><span class="m">**</span>(許-3.4)。機能点検の押し直しも、配信の直後に始める。</li>
 <li class="e" id="L6"></li>
-<li class="" id="L7" tabindex="0" style="--a:rgb(167,132,160)">10. <span class="m">`</span><code>project.yml</code><span class="m">`</span> の <span class="m">`</span><code>CURRENT_PROJECT_VERSION</code><span class="m">`</span> を1つ上げ、<span class="m">`</span><code>xcodegen generate --quiet</code><span class="m">`</span> を実行し、</li>
-<li class="" id="L8" tabindex="0" style="--a:rgb(167,132,160)">    <span class="m">`</span><code>main</code><span class="m">`</span>へ直接コミット・push(<span class="m">**</span><b>上げてコミットしてからアップロードする。重複は拒否される</b><span class="m">**</span>)</li>
-<li class="" id="L9" tabindex="0" style="--a:rgb(167,132,160)">11. <span class="m">`</span><code>main</code><span class="m">`</span>で改めてビルド・テスト・アーカイブ</li>
-<li class="" id="L10" tabindex="0" style="--a:rgb(167,132,160)">12. <span class="m">`</span><code>sh Scripts/upload_testflight.sh</code><span class="m">`</span>(成功すると配信の記録へ自動でコミットまで残る)</li>
-<li class="" id="L11" tabindex="0" style="--a:rgb(224,69,127)">13. <span class="m">`</span><code>python3 Scripts/testflight_release.py --submit &lt;N&gt; --retire &lt;N-2&gt; --notes &quot;&lt;日本語&gt;&quot; --apply</code><span class="m">`</span></li>
-<li class="" id="L12" tabindex="0" style="--a:rgb(224,69,127)">    ── <span class="m">**</span><b>ひとつ前(N-1)は残す。</b><span class="m">**</span> 端末に入っているビルドを急に切ると表示が乱れる(2026-12-15)。道具が N-1 以降を断る。</li>
-<li class="" id="L13" tabindex="0" style="--a:rgb(224,69,127)">    アップロードと配信の前に、番号が1系列か(Xcode Cloud の流れが無効・project.yml より大きい有効ビルドが0本)を道具が見る</li>
-<li class="" id="L14" tabindex="0" style="--a:rgb(167,132,160)">14. 配信状況をApp Store Connect APIで確認する</li>
-<li class="" id="L15" tabindex="0" style="--a:rgb(167,132,160)">15. <span class="m">**</span><b>スクリプトを通さずAppleへ出した操作は手で記録する。</b><span class="m">**</span></li>
-<li class="" id="L16" tabindex="0" style="--a:rgb(153,119,173)">    <span class="m">`</span><code>Scripts/record_release.sh &quot;App Reviewへ提出&quot; &lt;ビルド番号&gt;</code><span class="m">`</span></li>
-<li class="" id="L17" tabindex="0" style="--a:rgb(167,132,160)">16. **<span class="m">`</span><code>CloudEdge/worker.js</code><span class="m">`</span>を変えたら、本番デプロイは毎回オーナーへ確認する。**</li>
-<li class="" id="L18" tabindex="0" style="--a:rgb(167,132,160)">    許可が出たら **<span class="m">`</span><code>sh CloudEdge/deploy.sh</code><span class="m">`</span>**(素の<span class="m">`</span><code>npx wrangler deploy</code><span class="m">`</span>を使わない)</li>
-<li class="" id="L19" tabindex="0" style="--a:rgb(167,132,160)">17. <span class="m">`</span><code>curl https://api-tatoe.chikumo.jp/healthz</code><span class="m">`</span> で<span class="m">`</span><code>commit</code><span class="m">`</span>が今のSHAになるまで見る</li>
-<li class="" id="L20" tabindex="0" style="--a:rgb(226,82,123)">19. ユーザーへ、対応内容と現在のバージョンを報告する</li>
+<li class="" id="L7" tabindex="0" style="--a:rgb(164,129,163)">10. <span class="m">`</span><code>project.yml</code><span class="m">`</span> の <span class="m">`</span><code>CURRENT_PROJECT_VERSION</code><span class="m">`</span> を1つ上げ、<span class="m">`</span><code>xcodegen generate --quiet</code><span class="m">`</span> を実行し、</li>
+<li class="" id="L8" tabindex="0" style="--a:rgb(164,129,163)">    <span class="m">`</span><code>main</code><span class="m">`</span>へ直接コミット・push(<span class="m">**</span><b>上げてコミットしてからアップロードする。重複は拒否される</b><span class="m">**</span>)</li>
+<li class="" id="L9" tabindex="0" style="--a:rgb(164,129,163)">11. <span class="m">`</span><code>main</code><span class="m">`</span>で改めてビルド・テスト・アーカイブ</li>
+<li class="" id="L10" tabindex="0" style="--a:rgb(164,129,163)">12. <span class="m">`</span><code>sh Scripts/upload_testflight.sh</code><span class="m">`</span>(成功すると配信の記録へ自動でコミットまで残る)</li>
+<li class="" id="L11" tabindex="0" style="--a:rgb(226,85,123)">13. <span class="m">`</span><code>python3 Scripts/testflight_release.py --submit &lt;N&gt; --retire &lt;N-2&gt; --notes &quot;&lt;日本語&gt;&quot; --apply</code><span class="m">`</span></li>
+<li class="" id="L12" tabindex="0" style="--a:rgb(226,85,123)">    ── <span class="m">**</span><b>ひとつ前(N-1)は残す。</b><span class="m">**</span> 端末に入っているビルドを急に切ると表示が乱れる(2026-12-15)。道具が N-1 以降を断る。</li>
+<li class="" id="L13" tabindex="0" style="--a:rgb(226,85,123)">    アップロードと配信の前に、番号が1系列か(Xcode Cloud の流れが無効・project.yml より大きい有効ビルドが0本)を道具が見る</li>
+<li class="" id="L14" tabindex="0" style="--a:rgb(164,129,163)">14. 配信状況をApp Store Connect APIで確認する</li>
+<li class="" id="L15" tabindex="0" style="--a:rgb(164,129,163)">15. <span class="m">**</span><b>スクリプトを通さずAppleへ出した操作は手で記録する。</b><span class="m">**</span></li>
+<li class="" id="L16" tabindex="0" style="--a:rgb(151,118,175)">    <span class="m">`</span><code>Scripts/record_release.sh &quot;App Reviewへ提出&quot; &lt;ビルド番号&gt;</code><span class="m">`</span></li>
+<li class="" id="L17" tabindex="0" style="--a:rgb(164,129,163)">16. **<span class="m">`</span><code>CloudEdge/worker.js</code><span class="m">`</span>を変えたら、本番デプロイは毎回オーナーへ確認する。**</li>
+<li class="" id="L18" tabindex="0" style="--a:rgb(164,129,163)">    許可が出たら **<span class="m">`</span><code>sh CloudEdge/deploy.sh</code><span class="m">`</span>**(素の<span class="m">`</span><code>npx wrangler deploy</code><span class="m">`</span>を使わない)</li>
+<li class="" id="L19" tabindex="0" style="--a:rgb(164,129,163)">17. <span class="m">`</span><code>curl https://api-tatoe.chikumo.jp/healthz</code><span class="m">`</span> で<span class="m">`</span><code>commit</code><span class="m">`</span>が今のSHAになるまで見る</li>
+<li class="" id="L20" tabindex="0" style="--a:rgb(228,98,119)">19. ユーザーへ、対応内容と現在のバージョンを報告する</li>
 <li class="e" id="L21"></li>
-<li class="h2" id="L22" tabindex="0" style="--a:rgb(226,82,123)"><span class="m">## </span>🚨 機械が止めること(出すとき)</li>
+<li class="h2" id="L22" tabindex="0" style="--a:rgb(228,98,119)"><span class="m">## </span>🚨 機械が止めること(出すとき)</li>
 <li class="e" id="L23"></li>
-<li class="tb" id="L24" tabindex="0" style="--a:rgb(226,82,123)"><span class="m">|</span> 何を止めるか <span class="m">|</span> 打つコマンド <span class="m">|</span></li>
-<li class="tb" id="L25" tabindex="0" style="--a:rgb(226,82,123)"><span class="m">|</span>---<span class="m">|</span>---<span class="m">|</span></li>
-<li class="tb" id="L26" tabindex="0" style="--a:rgb(233,140,107)"><span class="m">|</span> <span class="m">**</span><b>機能点検が古いまま進むこと</b><span class="m">**</span>(証拠と時刻。コードが変われば自動で「古い」へ戻る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/feature_check.py</code><span class="m">`</span> → 押し直しは1回で <span class="m">`</span><code>Scripts/feature_restamp.py</code><span class="m">`</span> <span class="m">|</span></li>
-<li class="tb" id="L27" tabindex="0" style="--a:rgb(226,82,123)"><span class="m">|</span> <span class="m">**</span><b>タトカの祝日の一覧が古いまま進むこと</b><span class="m">**</span>(作って365日・旗の国が欠けた・年に1回作り直す) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/tatoka_holidays.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L24" tabindex="0" style="--a:rgb(228,98,119)"><span class="m">|</span> 何を止めるか <span class="m">|</span> 打つコマンド <span class="m">|</span></li>
+<li class="tb" id="L25" tabindex="0" style="--a:rgb(228,98,119)"><span class="m">|</span>---<span class="m">|</span>---<span class="m">|</span></li>
+<li class="tb" id="L26" tabindex="0" style="--a:rgb(234,152,104)"><span class="m">|</span> <span class="m">**</span><b>機能点検が古いまま進むこと</b><span class="m">**</span>(証拠と時刻。コードが変われば自動で「古い」へ戻る) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/feature_check.py</code><span class="m">`</span> → 押し直しは1回で <span class="m">`</span><code>Scripts/feature_restamp.py</code><span class="m">`</span> <span class="m">|</span></li>
+<li class="tb" id="L27" tabindex="0" style="--a:rgb(228,98,119)"><span class="m">|</span> <span class="m">**</span><b>タトカの祝日の一覧が古いまま進むこと</b><span class="m">**</span>(作って365日・旗の国が欠けた・年に1回作り直す) <span class="m">|</span> <span class="m">`</span><code>python3 Scripts/tatoka_holidays.py</code><span class="m">`</span> <span class="m">|</span></li>
 </ol>
 </div>
 <p class="rev">元の文書 Docs/層/示.md を、1字も変えずに載せています。行を押すと、その行の生まれが出ます。</p>
