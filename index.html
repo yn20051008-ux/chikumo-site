@@ -10,7 +10,7 @@
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data: https://api-tatoe.chikumo.jp; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self';">
-<link rel="preload" as="image" href="/3d/poster-0.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/3d/poster-iriguchi.webp" fetchpriority="high">
 <link rel="modulepreload" href="/ab/ab.js">
 <link rel="canonical" href="https://chikumo.jp/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -27,7 +27,7 @@
 <meta property="og:image" content="https://chikumo.jp/3d/key-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="タトバースの入口。こっこちゃんたちが扉へ向かって歩いている">
+<meta property="og:image:alt" content="タトバースの島。波打ち際に、こっこちゃんが立っている">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="タトて｜外にでよう！EQ空間">
@@ -106,13 +106,14 @@
      #track に z-index を付けない(付けると画面の端から端までが3Dの式の帯より手前になる)。字の物にだけ z-index を付ける */
   #track { position: relative; height: calc(var(--n) * 220svh); }
   /* 場所の境目を、3Dが次の場所へ替わる所(進み k/7 の少し後 ── カメラは送りに少し遅れて着く)に合わせる。字が替わり終わる所で扉をくぐる */
-  .hero { height: calc(var(--seg) + 30svh); }
-  .gap { height: 52svh; }
+  .hero { height: calc(var(--seg) - 26svh); }
+  .gap { height: 108svh; }
   .place { height: var(--seg); display: flex; flex-direction: column; justify-content: flex-end; }
   .place:last-of-type { height: calc(var(--seg) + 18svh); }
 
   /* ① 入口 */
-  .hero-text { position: sticky; z-index: 4; top: calc(env(safe-area-inset-top) + 9svh); text-align: center; padding: 0 24px; }
+  /* 題と1行は、左の雲の上(右はヤシの幹)。広い画面では、下のカードの左の端とそろえる */
+  .hero-text { position: sticky; z-index: 4; top: 33svh; box-sizing: border-box; width: min(456px, 100%); margin: 0 auto; padding: 0 20px; }
   h1 { margin: 0; font-size: 44px; line-height: 1.15; letter-spacing: .04em; font-weight: 800; text-shadow: 0 0 18px #fff, 0 0 4px #fff; }
   .hero-line { margin: 10px 0 0; font-size: 21px; line-height: 1.4; font-weight: 700; text-shadow: 0 0 14px #fff, 0 0 3px #fff; }
 
@@ -160,8 +161,8 @@
   .music:active { transform: scale(.95); }
   @media (max-width: 380px) { .cta a { font-size: 15px; } }
   .cta a:active { background: var(--pink-deep); transform: scale(.98); }
-  .hint { margin: 8px 0 0; font-size: 13px; line-height: 1.3; font-weight: 700; text-shadow: 0 0 10px #fff, 0 0 3px #fff; transition: opacity .3s ease; }
-  html[data-place-index]:not([data-place-index="0"]) .hint { opacity: 0; }
+  .hint { margin: 8px 0 0; font-size: 13px; line-height: 1.3; font-weight: 700; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px #fff, 0 0 10px #fff, 0 0 14px #fff; transition: opacity .3s ease; }
+  html.susunda .hint { opacity: 0; }
 
   /* 紙が画面の端に触れている間、Safari の上下の帯を紙の色にする(site.js が付け外し) */
   .edge { position: fixed; left: 0; right: 0; height: 14px; z-index: 6; background: var(--paper); display: none; pointer-events: none; }
@@ -176,7 +177,7 @@
 </style>
 </head>
 <body>
-<div data-chikumo3d data-glb="/3d/tatoverse.glb" data-draco="/3d/vendor/draco/" data-posters="/3d/poster-0.webp,/3d/poster-1.webp,/3d/poster-2.webp,/3d/poster-3.webp,/3d/poster-4.webp,/3d/poster-5.webp,/3d/poster-6.webp" data-places="入口,部屋,島,タトベガス,タトモール,タトカフェ,タト空港" data-track="#track"><img src="/3d/poster-0.webp" alt="タトバースの入口。こっこちゃんたちが扉へ向かって歩いている" width="1080" height="2340" fetchpriority="high"></div>
+<div data-chikumo3d data-shima="/3d/shima/" data-shiki="/3d/chikumo3d.js" data-glb="/3d/tatoverse.glb" data-draco="/3d/vendor/draco/" data-posters="/3d/poster-iriguchi.webp,/3d/poster-shima.webp,/3d/poster-heya.webp,/3d/poster-vegas.webp,/3d/poster-mall.webp,/3d/poster-cafe.webp,/3d/poster-kuko.webp" data-places="入口,島,部屋,タトベガス,タトモール,タトカフェ,タト空港" data-track="#track"><img src="/3d/poster-iriguchi.webp" alt="タトバースの島。ヤシの木の下に、こっこちゃんが立っている" width="1080" height="2340" fetchpriority="high"></div>
 
 <main id="track" style="--places: 7">
   <header class="hero">
@@ -186,8 +187,8 @@
     </div>
   </header>
   <div class="gap" aria-hidden="true"></div>
-  <section class="place" data-name="部屋"><div class="cap"><h2>部屋</h2><p>自分の部屋。扉を開けると、外の島へ。</p></div></section>
   <section class="place" data-name="島"><div class="cap"><h2>島</h2><p>みんなが居る島。近づいて、声で話しかける。</p></div></section>
+  <section class="place" data-name="部屋"><div class="cap"><h2>部屋</h2><p>自分の部屋。扉を開けると、次の場所へ。</p></div></section>
   <section class="place" data-name="タトベガス"><div class="cap"><h2>タトベガス</h2><p>ゲームの台が並ぶ部屋。毎日1回、無料で挑める。</p></div></section>
   <section class="place" data-name="タトモール"><div class="cap"><h2>タトモール</h2><p>タトコインでお買いもの。服屋さんと美容院。</p></div></section>
   <section class="place" data-name="タトカフェ"><div class="cap"><h2>タトカフェ</h2><p>相席でおしゃべり。マスターの一杯。</p></div></section>

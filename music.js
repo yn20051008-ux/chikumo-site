@@ -16,8 +16,8 @@ const eighth = 60 / 76 / 3;
 const piano = [2, .19, .012, 1.6], box = [3.01, .10, .007, 1.45];
 const wood = [3.95, .065, .006, .58], pluck = [2, .24, .009, .42];
 const strings = [2.005, .14, .32, 2.45];
-// 入口・部屋・島・ベガス・モール・カフェ・空港の主旋律と伴奏。
-const duets = [[box,piano],[piano,strings],[wood,pluck],[box,pluck],
+// 入口・島・部屋・ベガス・モール・カフェ・空港の主旋律と伴奏。
+const duets = [[box,piano],[wood,pluck],[piano,strings],[box,pluck],
                [pluck,wood],[piano,wood],[box,strings]];
 
 export function score(ctx, output) {
