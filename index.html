@@ -7,10 +7,11 @@
 <meta name="description" content="仲良し6人に合図を送れる「タトモ」と、匿名で交流できる「タトバース」。タトては、どちらのサービスでも安心・安全なEQ空間を目指しています。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#efe6fb">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data: https://api-tatoe.chikumo.jp; base-uri 'self'; form-action 'none'; object-src 'none'; manifest-src 'self';">
-<link rel="preload" as="image" href="/3d/poster-iriguchi.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/3d/poster-iriguchi.webp" media="not all and (orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/3d/poster-iriguchi-yoko.webp" media="(orientation: landscape)" fetchpriority="high">
 <link rel="modulepreload" href="/ab/ab.js">
 <link rel="canonical" href="https://chikumo.jp/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -87,8 +88,9 @@
 <style>
   :root {
     --ink: #3a2d5c; --ink-soft: #5c4f80; --pink: #c9346f; --pink-deep: #ac275d; --paper: #fffaf3; --sky: #efe6fb;
+    --u: 1svh;                                                  /* 送る量の1目もり ＝ 画面の高さの100分の1(指の端末では、開いた時の高さのまま使う ── 3d/michi.js) */
     --n: 7;                                                     /* 場所の数(入口を入れて7) */
-    --seg: calc((var(--n) * 220svh - 100svh) / var(--n));      /* 1つの場所を送る量(3Dの式と同じ割り方) */
+    --seg: calc((var(--n) * 220 - 100) * var(--u) / var(--n));      /* 1つの場所を送る量(3Dの式と同じ割り方) */
     --cta-gap: calc(env(safe-area-inset-bottom) + 10px);       /* 下のボタンの帯と画面の下の端のすき間 */
     --cta-h: 78px;                                              /* 下のボタンの帯の高さ */
     --cta: calc(var(--cta-h) + var(--cta-gap));                 /* 画面の下の端から、ボタンの帯の上まで */
@@ -98,37 +100,37 @@
   html, body { margin: 0; background: var(--sky); }
   body { overflow-x: clip; }
   /* 3Dの層(一番奥)。式が届く前から画面全部を覆う */
-  [data-chikumo3d] { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: 0; overflow: hidden; background: var(--sky); pointer-events: none; }
-  [data-chikumo3d] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  [data-chikumo3d] { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: var(--sky); pointer-events: none; }
+  [data-chikumo3d] img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
 
-  /* 送る道(3Dの式が data-track で読む)。高さ ＝ 場所の数 × 220svh */
+  /* 送る道(3Dの式が data-track で読む)。高さ ＝ 場所の数 × 220目もり */
   /* 頁の字の層は画面の上下の端に触れさせない ── 触れると Safari の上下の帯がその色(透明なら頁の地の色)になり、3Dの端の色を写せなくなる。
      #track に z-index を付けない(付けると画面の端から端までが3Dの式の帯より手前になる)。字の物にだけ z-index を付ける */
-  #track { position: relative; height: calc(var(--n) * 220svh); }
+  #track { position: relative; height: calc(var(--n) * 220 * var(--u)); }
   /* 場所の境目を、3Dが次の場所へ替わる所(進み k/7 の少し後 ── カメラは送りに少し遅れて着く)に合わせる。字が替わり終わる所で扉をくぐる */
-  .hero { height: calc(var(--seg) - 26svh); }
-  .gap { height: 108svh; }
+  .hero { height: calc(var(--seg) - 26 * var(--u)); }
+  .gap { height: calc(108 * var(--u)); }
   .place { height: var(--seg); display: flex; flex-direction: column; justify-content: flex-end; }
-  .place:last-of-type { height: calc(var(--seg) + 18svh); }
+  .place:last-of-type { height: calc(var(--seg) + 18 * var(--u)); }
 
   /* ① 入口 */
   /* 題と1行は、左の雲の上(右はヤシの幹)。広い画面では、下のカードの左の端とそろえる */
-  .hero-text { position: sticky; z-index: 4; top: 33svh; box-sizing: border-box; width: min(456px, 100%); margin: 0 auto; padding: 0 20px; }
+  .hero-text { position: relative; position: -webkit-sticky; position: sticky; z-index: 4; top: calc(33 * var(--u)); box-sizing: border-box; width: min(456px, 100%); margin: 0 auto; padding: 0 20px; }
   h1 { margin: 0; font-size: 44px; line-height: 1.15; letter-spacing: .04em; font-weight: 800; text-shadow: 0 0 18px #fff, 0 0 4px #fff; }
   .hero-line { margin: 10px 0 0; font-size: 21px; line-height: 1.4; font-weight: 700; text-shadow: 0 0 14px #fff, 0 0 3px #fff; }
 
   /* ② 場所ごとの見出しと短い文 */
   /* カードとボタン列の外端は、すべての画面幅で揃える。 */
   .cap, .actions, .sheet > * { box-sizing: border-box; width: min(456px, 100% - 32px); margin: 0 auto; }
-  .cap { position: sticky; z-index: 4; bottom: calc(var(--cta) + 18px); padding: 14px 18px 15px;
-         background: rgb(255 255 255 / .76); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  .cap { position: relative; position: -webkit-sticky; position: sticky; z-index: 4; bottom: calc(var(--cta) + 18px); padding: 14px 18px 15px;
+         background: rgba(255, 255, 255, .76); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
          border-radius: 24px; box-shadow: 0 8px 26px rgb(58 45 92 / .14); transition: opacity .35s ease; }
   html.paper-bottom .place:last-of-type .cap { opacity: 0; }
   .cap h2 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; }
   .cap p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
 
   /* 右の6つの点(今どこに居るか。入口は点の手前なので出さない) */
-  .dots { position: fixed; right: 14px; top: 26svh; z-index: 4; margin: 0; padding: 6px; list-style: none; display: grid; gap: 14px; justify-items: center;
+  .dots { position: fixed; right: 14px; top: calc(26 * var(--u)); z-index: 4; margin: 0; padding: 6px; list-style: none; display: grid; gap: 14px; justify-items: center;
           opacity: 0; transition: opacity .4s ease; pointer-events: none; }
   html:not(.paper-bottom)[data-place-index]:not([data-place-index="0"]) .dots { opacity: 1; }   /* 紙が上がったら消す */
   .dots li { width: 9px; height: 9px; border-radius: 50%; background: rgb(58 45 92 / .32); box-shadow: 0 0 0 2px rgb(255 255 255 / .7); transition: transform .3s ease, background-color .3s ease; }
@@ -148,7 +150,7 @@
   .sheet a:focus-visible, .cta a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
   /* 下のボタン(どの場所でも下に付いたまま。いちばん下では紙の中に収まる) */
-  .cta { position: sticky; bottom: var(--cta-gap); z-index: 5; margin-top: calc(-1 * var(--cta)); margin-bottom: var(--cta-gap); height: var(--cta-h); box-sizing: border-box;
+  .cta { position: relative; position: -webkit-sticky; position: sticky; bottom: var(--cta-gap); z-index: 5; margin-top: calc(-1 * var(--cta)); margin-bottom: var(--cta-gap); height: var(--cta-h); box-sizing: border-box;
          display: flex; flex-direction: column; align-items: center; justify-content: flex-start; pointer-events: none; }
   .cta a { pointer-events: auto; display: flex; align-items: center; justify-content: center; flex: 1; height: 54px; border-radius: 27px;
            background: var(--pink); color: #fff; text-decoration: none; font-size: 17px; font-weight: 800; letter-spacing: .02em;
@@ -174,10 +176,13 @@
   html.ab-ready [data-ab] { opacity: 1; animation: none; transition: opacity .2s ease; }
   @keyframes ab-show { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .dots, .dots li, .hint { transition: none; } }
+  /* svh・env() を知らない古いブラウザ(2022年より前)では、vh で同じ割り方にする */
+  @supports not (height: 1svh) { :root { --u: 1vh; } }
+  @supports not (bottom: env(safe-area-inset-bottom)) { :root { --cta-gap: 10px; } }
 </style>
 </head>
 <body>
-<div data-chikumo3d data-shima="/3d/shima/" data-shiki="/3d/chikumo3d.js" data-glb="/3d/tatoverse.glb" data-draco="/3d/vendor/draco/" data-posters="/3d/poster-iriguchi.webp,/3d/poster-shima.webp,/3d/poster-heya.webp,/3d/poster-vegas.webp,/3d/poster-mall.webp,/3d/poster-cafe.webp,/3d/poster-kuko.webp" data-places="入口,島,部屋,タトベガス,タトモール,タトカフェ,タト空港" data-track="#track"><img src="/3d/poster-iriguchi.webp" alt="タトバースの島。ヤシの木の下に、こっこちゃんが立っている" width="1080" height="2340" fetchpriority="high"></div>
+<div data-chikumo3d data-shima="/3d/shima/" data-shiki="/3d/chikumo3d.js" data-glb="/3d/tatoverse.glb" data-draco="/3d/vendor/draco/" data-posters="/3d/poster-iriguchi.webp,/3d/poster-shima.webp,/3d/poster-heya.webp,/3d/poster-vegas.webp,/3d/poster-mall.webp,/3d/poster-cafe.webp,/3d/poster-kuko.webp" data-places="入口,島,部屋,タトベガス,タトモール,タトカフェ,タト空港" data-track="#track"><picture><source media="(orientation: landscape)" type="image/webp" srcset="/3d/poster-iriguchi-yoko.webp"><source media="(orientation: landscape)" srcset="/3d/poster-iriguchi-yoko.jpg"><source type="image/webp" srcset="/3d/poster-iriguchi.webp"><img src="/3d/poster-iriguchi.jpg" alt="タトバースの島。ヤシの木の下に、こっこちゃんが立っている" width="1080" height="2340" fetchpriority="high"></picture></div>
 
 <main id="track" style="--places: 7">
   <header class="hero">

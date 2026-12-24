@@ -5,8 +5,8 @@
 //
 // ■ 載せ方(頁に置くのはこれだけ)
 //   <div data-chikumo3d data-shima="/3d/shima/" data-shiki="/3d/chikumo3d.js" data-glb="/3d/tatoverse.glb" data-draco="/3d/vendor/draco/"
-//        data-posters="(場所の順に、止め絵を7枚)" data-places="入口,島,部屋,タトベガス,タトモール,タトカフェ,タト空港" data-track="#track">
-//     <img src="(1枚目の止め絵)" alt="" fetchpriority="high"></div>   ← 1枚目の絵を HTML に置くと、式より先に出る
+//        data-posters="(場所の順に、止め絵を7枚。同じ名の -yoko.webp と .jpg も置く)" data-places="入口,島,部屋,タトベガス,タトモール,タトカフェ,タト空港" data-track="#track">
+//     <img src="(1枚目の止め絵)" alt="" fetchpriority="high"></div>   ← 1枚目の絵を HTML に置くと、式より先に出る(<picture> で横長・jpg も選べる)
 //   <script type="module" src="/3d/michi.js"></script>
 //   ・3Dは画面の端から端まで(position: fixed・高さ 100lvh・一番奥 z-index:0)。字やボタンは z-index:1 以上で上に重ねる
 //   ・Safari(iOS 26)の上下の帯(時計の帯・下の道具の帯)の中は、iOS が頁に描かせない。帯の色は「画面の上の端・下の端に触れている
@@ -20,11 +20,12 @@
 //   ・window.chikumo3d.progress(0〜1)・.place・.places・.mode('3d' か 'poster')・.stats・.setProgress(p)(送った量を外から渡す)
 // ■ 3Dが動かない端末(WebGL2 が無い)・動きを減らす設定(prefers-reduced-motion)の端末は、止め絵を画面全部に出し、場所が替わると絵を替える。
 //   途中で描けなくなった時・重すぎる時も、その場所の止め絵へ戻す。3Dの端末でも、読み込みの間は止め絵が先に出る。
-// ■ 作り直し: npx esbuild@0.28 3d/src/michi.src.js --bundle --minify --format=esm --outfile=3d/michi.js
+// ■ 作り直し: npx esbuild@0.28 3d/src/michi.src.js --bundle --minify --format=esm --target=es2019 --outfile=3d/michi.js
 const FRAMES_PER_PLACE = 100;
 const root = document.querySelector('[data-chikumo3d]');
 const ds = root.dataset;
-const posters = (ds.posters || '').split(',').filter(Boolean);
+const yoko = innerWidth > innerHeight ? '-yoko' : '';                    // 横長の画面には、横長に撮った止め絵(同じ名に -yoko)
+const posters = (ds.posters || '').split(',').filter(Boolean).map(src => src.replace(/\.webp$/, yoko + '.webp'));
 const places = (ds.places || '').split(',').filter(Boolean).map((name, i) => ({ name, frame: i * FRAMES_PER_PLACE + (i ? 2 : 0) }));
 const frames = Math.max(1, places.length) * FRAMES_PER_PLACE;
 const ISLAND = 1;                                   // 入口(0)と島(1)は、島の枠が描く。2つの間に切れ目は無い
@@ -43,17 +44,18 @@ const mix = (a, b, k) => a + (b - a) * k;
 Object.assign(root.style, { position: 'fixed', left: '0', top: '0', width: '100%', height: '100lvh', zIndex: '0', overflow: 'hidden', pointerEvents: 'none' });
 // 1枚目の絵は頁の HTML に <img> で置いておくと、この式が届く前に出る(置いてあればそれを使う)。2枚目からは要る時まで読まない
 let edgeDirty = true;
-const given = [...root.querySelectorAll('img')];
+const jpg = src => src.replace(/\.webp$/, '.jpg');   // webp を開けない古いブラウザへの控え(同じ絵・同じ名の .jpg)
 const imgs = posters.map((src, i) => {
-  const im = given.find(g => g.getAttribute('src') === src) || new Image();
+  const im = !i && root.querySelector('img') || new Image();
   im.dataset.src = src; im.decoding = 'async';
+  im.addEventListener('error', () => { if (im.getAttribute('src') === src) im.src = jpg(src); });
   if (i === 0) {
     if (!im.getAttribute('src')) im.src = src;
     const mark = () => { stats.firstPoster = Math.round(performance.now()); edgeDirty = true; };
-    if (im.complete && im.naturalWidth) { const e = performance.getEntriesByName(im.src)[0]; stats.firstPoster = Math.round(e ? e.responseEnd : performance.now()); }
+    if (im.complete && im.naturalWidth) { const e = performance.getEntriesByName(im.currentSrc || im.src)[0]; stats.firstPoster = Math.round(e ? e.responseEnd : performance.now()); }
     else { im.fetchPriority = 'high'; im.addEventListener('load', mark, { once: true }); }
   } else { im.alt = ''; im.addEventListener('load', () => { edgeDirty = true; }); }
-  Object.assign(im.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', opacity: i ? '0' : '1', transition: 'opacity .6s ease', zIndex: '2' });
+  Object.assign(im.style, { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', objectFit: 'cover', opacity: i ? '0' : '1', transition: 'opacity .6s ease', zIndex: '2' });
   if (!im.parentNode) root.appendChild(im);
   return im;
 });
@@ -62,7 +64,7 @@ function posterFor(k) { while (k > 0 && !(imgs[k] && imgs[k].complete && imgs[k]
 function needPoster(i) { const im = imgs[i]; if (im && !im.getAttribute('src')) im.src = im.dataset.src; }
 const flash = document.createElement('div');   // 扉をくぐる時の光(扉の中の光の幕と同じ色)
 const FLASH = [255, 247, 238];
-Object.assign(flash.style, { position: 'absolute', inset: '0', background: `rgb(${FLASH})`, opacity: '0', zIndex: '3' });
+Object.assign(flash.style, { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', background: `rgb(${FLASH})`, opacity: '0', zIndex: '3' });
 root.appendChild(flash);
 // Safari の上下の帯へ写す色(上の端・下の端に触れる fixed の帯 ── 見た目は3Dの端と同じ色なので見えない)
 const strips = ['top', 'bottom'].map(side => {
@@ -97,6 +99,20 @@ function posterEdges(im) {
     return [0, 1, 2].map(q => use.reduce((c, i) => c + d[i * 4 + q] / use.length, 0));
   };
   try { const e = [row(sy + 44 / s, true), row(sy + visibleBottom(H) / s - 3)]; return blank ? null : e; } catch (e) { return null; }
+}
+
+// 指の端末: 送る量の1目もり(--u)を、開いた時の高さで止める。アプリの中のブラウザは帯を畳むと窓の高さごと変わり、そのままでは見ている場所が隣へ動く。
+// 向きや幅が変わった時・窓を大きく分けた時(高さが3割より多く変わった時)は、測り直す
+if (track && matchMedia('(pointer: coarse)').matches) {
+  const st = document.documentElement.style; let w = 0, h = 0;
+  const hakaru = () => {
+    if (innerWidth === w && Math.abs(innerHeight - h) < h * 0.3) return;
+    const mae = track.getBoundingClientRect(), p = w && -mae.top / (mae.height - h);   // 測り直しても、見ている場所は同じ
+    w = innerWidth; h = innerHeight; st.removeProperty('--u');
+    const michi = track.getBoundingClientRect().height; st.setProperty('--u', michi / (places.length * 220) + 'px');
+    if (p > 0) scrollTo(0, scrollY + track.getBoundingClientRect().top + p * (michi - h));
+  };
+  hakaru(); addEventListener('resize', hakaru);
 }
 
 function readProgress() {
@@ -206,7 +222,7 @@ function moving() {
     deep = 'loading';
     import(ds.shiki).then(m => m.open({
       ds, stats, imgs, needPoster, zone0: GLB[ISLAND + 1], kokko3: () => island === 'failed' ? null : shima ? shima.kokko : undefined,
-      mount(cv) { Object.assign(cv.style, boxes, { zIndex: '1', visibility: 'hidden', transformOrigin: '0 0' }); root.insertBefore(cv, imgs[0]); },
+      mount(cv) { Object.assign(cv.style, boxes, { zIndex: '1', visibility: 'hidden', transformOrigin: '0 0' }); root.insertBefore(cv, root.querySelector('picture') || imgs[0]); },
       lost() { if (space) space.canvas.remove(); space = null; deep = 'failed'; hideDoor(); edgeDirty = true; },
       size, fresh() { edgeDirty = true; },
     })).then(s => {
@@ -264,8 +280,8 @@ function moving() {
         if (island === 'loading' && shima.junbi) { island = 'ready'; if (stats.first3d == null) stats.first3d = Math.round(now); edgeDirty = true; }
       }
     }
-    // 部屋から先: 島のこっこのそばへ進み始めたら、式と場面を読む
-    if (deep === 'none' && ds.shiki && (far > 40 || island === 'failed')) openDeep();
+    // 部屋から先: 島のこっこのそばへ進み始めたら、式と場面を読む(島の枠が描けない端末では読まない ── こっこの描き手を借りられないので、止め絵で見せる)
+    if (deep === 'none' && ds.shiki && far > 40 && island !== 'failed') openDeep();
     if (space) for (let i = ISLAND + 1; i < places.length; i++) if (far >= places[i].frame - 1.6 * FRAMES_PER_PLACE) space.want(GLB[i], i, i === k);
     const deepOk = !!space && space.has(GLB[k]);
     const ok = k <= ISLAND ? island === 'ready' && !resting && shima.coma > comaAt + 1 : deepOk;

@@ -29,6 +29,9 @@ export async function open({ ds, stats, imgs, needPoster, zone0, kokko3, mount, 
   mount(cv);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); stats.lost = (stats.lost || 0) + 1; lost(); });   // 描く板を失ったら、絵に任せる
   const gl = renderer.getContext();
+  // 続けられない(式を組めない・こっこを描けない): 欠けた画や前の形のこっこを出さず、描く板を失った時と同じ道で絵に任せる
+  function yameru(why) { stats.errors.push(why); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); else lost(); }
+  renderer.debug.onShaderError = () => yameru('shader');
 
   const draco = new DRACOLoader(); draco.setDecoderPath(ds.draco || '/3d/vendor/draco/');
   draco.preload();   // モデルの転送中に解凍の準備も済ませる
@@ -61,27 +64,24 @@ export async function open({ ds, stats, imgs, needPoster, zone0, kokko3, mount, 
     });
   }
   unlit(gltf.scene);
-  // こっこ: 置き場(extras kokko)へ、最初の glb の kokko-template を写して置く(網と絵は1つを皆で使う)
+  // こっこ: 置き場(extras kokko)へ、島の枠から借りた第三世代の描き手で描く。glb の中の kokko-template(前の形)は出さない
   const tpl = gltf.scene.getObjectByName('kokko-template');
   if (tpl) tpl.visible = false;
-  let K3;   // 第三世代の描き手(undefined ＝ まだ借りていない・null ＝ 借りられない)。在れば、写した物は出さず、同じ置き場へ描く
+  let K3;   // 描き手(undefined ＝ まだ借りていない・null ＝ 借りられない)。借りるまでは、その場所の止め絵を出しておく(has)
   cv.addEventListener('webglcontextrestored', () => { K3 = undefined; });   // 描く板が戻ったら、借り直す
-  const copies = [];
   function borrow() {
     if (K3 !== undefined) return;
     const make = kokko3();
     if (make === undefined) return;   // 島の枠が、まだ届いていない
     K3 = make ? make(gl) : null;
     renderer.resetState();
-    copies.forEach(c => { c.visible = !K3; });
+    if (!K3) yameru('kokko3');
   }
   function kokkos(node) {
     const slots = []; node.traverse(o => { if (o.userData && o.userData.kokko) slots.push(o); });
     for (const s of slots) {
       let z = s; while (z && !z.userData.hemi) z = z.parent;
       if (z) (z.userData.birds ||= []).push(s);
-      if (!tpl) continue;
-      const c = tpl.clone(); c.visible = !K3; c.position.set(0, 0, 0); c.quaternion.identity(); c.scale.set(1, 1, 1); s.add(c); copies.push(c);
     }
   }
   kokkos(gltf.scene);
@@ -127,9 +127,7 @@ export async function open({ ds, stats, imgs, needPoster, zone0, kokko3, mount, 
         const l = s.userData.light ||= lightAt(z, at);
         K3.draw(vp.elements, M, eyeAt, { ...still, ...l, rig: K3.rig(s.name, M, true, 0, now / 1000), layers: screen ? null : 3 });
       }
-    } catch (err) {   // 借りた描き手が使えなくなったら、場面のこっこへ戻す
-      stats.errors.push('kokko3 ' + (err && err.message || err)); K3 = null; copies.forEach(c => { c.visible = true; });
-    }
+    } catch (err) { K3 = null; yameru('kokko3 ' + (err && err.message || err)); }   // 借りた描き手が使えなくなった
     renderer.resetState();
   }
 
@@ -295,7 +293,7 @@ export async function open({ ds, stats, imgs, needPoster, zone0, kokko3, mount, 
 
   // 部屋から先: 頼まれた場面を、1つずつ読む
   const state = { [zone0]: 'ready' };   // 場面 → 'loading' | 'ready' | 'failed'
-  const has = z => state[z] === 'ready';
+  const has = z => { borrow(); return !!K3 && state[z] === 'ready'; };
   let busy = false;
   function want(z, posterAt) {
     if (busy || state[z]) return;
