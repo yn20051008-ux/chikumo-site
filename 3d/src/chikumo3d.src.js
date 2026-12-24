@@ -73,7 +73,9 @@ export async function open({ ds, stats, imgs, needPoster, zone0, kokko3, mount, 
     if (K3 !== undefined) return;
     const make = kokko3();
     if (make === undefined) return;   // 島の枠が、まだ届いていない
-    K3 = make ? make(gl) : null;
+    const k = make ? make(gl) : null;
+    if (k === undefined) return;      // 式を組んでいる間(頁を止めずに待つ)
+    K3 = k;
     renderer.resetState();
     if (!K3) yameru('kokko3');
   }
@@ -274,6 +276,17 @@ export async function open({ ds, stats, imgs, needPoster, zone0, kokko3, mount, 
     shown = -1; if (keep >= 0) showZone(keep);
   }
 
+  /** 頼んだ式が全部組めるのを、頁を止めずに待つ。組めた物から1本ずつ、中身も聞いておく(描き始めてから聞くと、そこで頁が止まる)。 */
+  const kiita = new Set();
+  const sorou = () => new Promise(ok => {
+    (function mawaru() {
+      const nokori = renderer.info.programs.filter(p => !kiita.has(p)), p = nokori.find(q => q.isReady());
+      if (!nokori.length || gl.isContextLost()) { ok(); return; }
+      if (p) { kiita.add(p); p.getUniforms(); p.getAttributes(); }
+      setTimeout(mawaru, p ? 0 : 30);
+    })();
+  });
+
   function resize() {
     const [w, h] = size();
     renderer.setSize(w, h, false);
@@ -292,17 +305,19 @@ export async function open({ ds, stats, imgs, needPoster, zone0, kokko3, mount, 
   shown = -1;
 
   // 部屋から先: 頼まれた場面を、1つずつ読む
-  const state = { [zone0]: 'ready' };   // 場面 → 'loading' | 'ready' | 'failed'
+  const state = { [zone0]: 'loading' };   // 場面 → 'loading' | 'ready' | 'failed'
   const has = z => { borrow(); return !!K3 && state[z] === 'ready'; };
-  let busy = false;
+  let busy = true;
+  sorou().then(() => { state[zone0] = 'ready'; busy = false; });
   function want(z, posterAt) {
     if (busy || state[z]) return;
     const p = parts.find(q => q.index === z);
     if (!p) return;
     busy = true; state[z] = 'loading'; needPoster(posterAt);
-    load(new URL(p.file, baseUrl)).then(g => {
+    load(new URL(p.file, baseUrl)).then(async g => {
       unlit(g.scene); kokkos(g.scene); adoptZones(g.scene); scene.add(g.scene); adoptAnims(g);
       precompile(z);
+      await sorou();
       state[z] = 'ready'; stats.loaded.push({ place: z, ms: g.ms });
     }).catch(err => { state[z] = 'failed'; console.warn('chikumo3d: 読めない場所', p.file, err); })
       .finally(() => { busy = false; });
