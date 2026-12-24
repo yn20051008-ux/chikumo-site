@@ -240,7 +240,7 @@ function moving() {
   }
   function drawDoor() {
     const hole = shima && nowK <= ISLAND ? shima.mado : null;
-    if (shima) shima.kakure = false;
+    if (shima) shima.kakure = nowK > ISLAND && !resting && shima.coma > comaAt + 1;   // 部屋に居て、島は起きているだけ(幕の手前で止まった時・戻り始め): 島は見えないので描かない。戻って見える時は、同じコマで描く
     if (!hole) { hideDoor(); return; }
     needPoster(ISLAND + 1);
     const ready = space && space.has(GLB[ISLAND + 1]);
