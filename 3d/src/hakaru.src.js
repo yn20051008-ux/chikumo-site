@@ -14,7 +14,7 @@ export async function hakaru(api) {
   dasu('はかる用意をしています…');
   for (let i = 0; i < 300 && !(api.mode === '3d' && kai.first3d != null); i++) { if (api.mode !== '3d' || kai.shima) break; await matsu(100); }
   const el = frame(), w = el && el.contentWindow, S = w && w.__shima, cv = w && w.document.getElementById('glc'), gl = cv && cv.getContext('webgl');
-  const ua = navigator.userAgent, os = (/OS (\d+[_.]\d+)/.exec(ua) || /Android (\d+)/.exec(ua) || /(Mac OS X|Windows)/.exec(ua) || ['', '?'])[1].replace('_', '.');
+  const ua = navigator.userAgent, os = (/Version\/(\d+\.\d+)/.exec(ua) || /OS (\d+[_.]\d+)/.exec(ua) || /Android (\d+)/.exec(ua) || /(Mac OS X|Windows)/.exec(ua) || ['', '?'])[1].replace('_', '.');
   gyo.push(`画面 ${innerWidth}×${innerHeight}・倍率 ${devicePixelRatio}・版 ${os}`);
   if (!gl || !S || kai.first3d == null) { gyo.push(`3Dは出ていません(${kai.shima || api.mode})`, ...kai.errors.slice(0, 3)); dasu('この画面の写真をとってください'); return; }
   gyo.push(`最初の絵 ${(kai.firstPoster / 1000).toFixed(1)}秒・3Dが動くまで ${(kai.first3d / 1000).toFixed(1)}秒`);
@@ -35,15 +35,16 @@ export async function hakaru(api) {
     if (yomu && t - yomu > 200) { yomu = t; const r = new Uint8Array(cv.width * 4); for (const y of [44, innerHeight]) gl.readPixels(0, Math.max(0, cv.height - y * cv.height / innerHeight | 0), cv.width, 1, gl.RGBA, gl.UNSIGNED_BYTE, r); }
     if (machi) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); machi.push(performance.now() - t); }
   };
-  const bai = n => { if (n) Object.defineProperty(w, 'devicePixelRatio', { configurable: true, value: n }); else delete w.devicePixelRatio; w.dispatchEvent(new Event('resize')); };
+  const moto = Object.getOwnPropertyDescriptor(w, 'devicePixelRatio');
+  const bai = n => { Object.defineProperty(w, 'devicePixelRatio', n ? { configurable: true, value: n } : moto); w.dispatchEvent(new Event('resize')); };
   // 見る所: 入口からこっこのそばまでを、4秒で行って戻る(どれも同じ道・同じ時間)
   let michi = true, michiAt = 0; const owari = { v: false };
   (async () => { while (!owari.v) { if (michi) api.setProgress((12 + 98 * (0.5 - 0.5 * Math.cos((performance.now() - michiAt) / 4000 * 2 * Math.PI))) / 700); await koma(); } })();
   michiAt = performance.now();
-  for (let i = 0; i < 80 && !(i > 50 && kai.loaded.length); i++) { dasu(`はかる用意をしています… ${Math.ceil((80 - i) / 10)}`); await matsu(100); }   // 先の部屋の読み込みと、影の仕上げが終わるまで
+  for (let i = 0; i < 200 && !(i > 50 && S.coma > 260 && kai.loaded.length); i++) await matsu(100);   // 先の部屋の読み込みと、影の仕上げ(初めの約220コマ)が終わるまで
   const narabi = [['そのまま', ''], ['描く板を半分に', 'ita'], ['草とヤシなし', 'kusa'], ['海なし', 'umi'], ['とちゅうの別の絵なし', 'eda'], ['前の、色の読み取りあり', 'iro'], ['そのまま(もう一度)', ''], ['止まったまま', 'tomaru']];
   gyo.push('', '1コマのミリ秒(16.7 で1秒60コマ)', '　　　　　まんなか / 遅い1割 / 描き終わり');
-  const kazu = {};
+  const kazu = {}, ita = {};
   for (let i = 0; i < narabi.length; i++) {
     const [na, k] = narabi[i];
     dasu(`はかっています ${i + 1}/${narabi.length} さわらずに待ってください`);
@@ -54,13 +55,20 @@ export async function hakaru(api) {
     await matsu(400); michiAt = performance.now(); last = 0; dts = [];
     await matsu(4000); const d = dts;
     machi = []; while (machi.length < 12) await koma(); const b = machi; machi = null;
-    if (k === 'ita') bai(0); yomu = false; hazusu = '';
+    ita[k] = ita[k] || `${cv.width}×${cv.height}`; if (k === 'ita') bai(0); yomu = false; hazusu = '';
     kazu[na] = [naka(d, 0.5), naka(d, 0.9), naka(b, 0.5)].map(x => +x.toFixed(1));
-    const [m, o, e] = kazu[na]; gyo.push(`${m.toFixed(1)} / ${o.toFixed(1)} / ${e.toFixed(1)}　${na}`);
+    const [m, o, e] = kazu[na]; gyo.push(`${m.toFixed(1)} / ${o.toFixed(1)} / ${e.toFixed(1)}　${na}${k === 'ita' ? '(' + ita.ita + ')' : ''}`);
   }
   owari.v = true; await koma(); api.setProgress(null);
   const [lvl, dan, karui, cut, W, H] = S.omosa();
-  gyo.push('', `描く板 ${W}×${H}・光線 ${lvl.toFixed(2)}・島の段 ${dan}・板の倍 ${cut}${karui ? '・軽い空と海' : ''}`, ...(kai.errors.length ? ['誤り ' + kai.errors[0].slice(0, 80)] : []));
+  // 数を信じてよいかの見分け: 初めと終わりの「そのまま」が近い(差15%以内)・描く板が、比べる前の大きさへ戻っている・半分の時は本当に半分
+  const [a, b] = [kazu['そのまま'], kazu['そのまま(もう一度)']], hiraki = Math.max(...[0, 2].map(q => Math.abs(a[q] - b[q]) / Math.max(1, Math.min(a[q], b[q]))));
+  const hen = [];
+  if (hiraki > 0.15) hen.push(`初めと終わりの差 ${Math.round(hiraki * 100)}%`);
+  if (`${W}×${H}` !== ita['']) hen.push('描く板が戻っていない');
+  if (Math.abs(parseInt(ita.ita) / parseInt(ita['']) - 0.5) > 0.02) hen.push('板が半分になっていない');
+  gyo.push('', hen.length ? '数が安定していません(' + hen.join('・') + ')' : '数は安定しています');
+  gyo.push(`描く板 ${W}×${H}・光線 ${lvl.toFixed(2)}・島の段 ${dan}・板の倍 ${cut}${karui ? '・軽い空と海' : ''}`, ...(kai.errors.length ? ['誤り ' + kai.errors[0].slice(0, 80)] : []));
   dasu('おわりました。この画面の写真をとってください');
   kai.hakatta = kazu;
 }
