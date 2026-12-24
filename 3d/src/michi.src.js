@@ -240,6 +240,7 @@ function moving() {
   }
   function drawDoor() {
     const hole = shima && nowK <= ISLAND ? shima.mado : null;
+    if (shima) shima.kakure = false;
     if (!hole) { hideDoor(); return; }
     needPoster(ISLAND + 1);
     const ready = space && space.has(GLB[ISLAND + 1]);
@@ -254,6 +255,13 @@ function moving() {
       visibility: 'visible', transition: 'none', opacity: smooth(0.05, 0.5, tobira).toFixed(3), transform: `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${s.toFixed(4)})`, transformOrigin: '0 0',
       clipPath: `polygon(${hole.kata.map(([x, y]) => `${((x - tx) / s).toFixed(1)}px ${((y - ty) / s).toFixed(1)}px`).join(',')})`,
     });
+    if (ready && tobira >= 0.5 && !resting && shima.coma > comaAt + 1 && oou(hole.kata, W, H)) shima.kakure = true;   // 扉の先が画面を全部おおった: 後ろの島は描かなくてよい
+  }
+
+  /** 画面の四隅が、全部 P(角の丸い四角・へこみ無し)の中に在るか。 */
+  function oou(P, W, H) {
+    const s = [[0, 0], [W, 0], [W, H], [0, H]].flatMap(([x, y]) => P.map(([a, b], i) => { const [c, d] = P[(i + 1) % P.length]; return (c - a) * (y - b) - (d - b) * (x - a); }));
+    return s.every(v => v > 0) || s.every(v => v < 0);
   }
 
   let frame = readProgress() * frames, nowK = 0, tobira = 0, last = performance.now(), n = 0, acc = 0, cpu = 0;
@@ -269,11 +277,11 @@ function moving() {
     for (const c of cuts) if (f >= c - 4 && f < c + CUT_GAP) f = c + CUT_GAP;   // 枠が画面外に出たら、幕を通り越す前に次の入口へ
     const k = nowK = placeAt(f), far = Math.max(f, target);
     announce(k, f);
-    // 島: 部屋へ入って少し進んだら休ませる(戻る時は、描けてから出す)
+    // 島: 部屋へ入ったら休ませる。戻り始めたら、見える前に起こす(描けてから出す)
     if (shima && island !== 'failed') {
       if (shima.omoi) closeIsland(shima.omoi);
       else {
-        const rest = f >= places[ISLAND + 1].frame + 14 && target >= places[ISLAND + 1].frame;
+        const rest = k > ISLAND && !(target < f - 0.5 && target < places[ISLAND + 1].frame + 20);
         if (rest !== resting) { resting = rest; comaAt = shima.coma; }
         shima.yasumu(rest);
         tobira = clamp((f - TOBIRA[0]) / (TOBIRA[1] - TOBIRA[0]), 0, 1);
