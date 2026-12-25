@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src 'self'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>はかる</title>
 <style>
@@ -14,8 +14,8 @@
   #mae { position: absolute; left: 24px; right: 24px; bottom: 18%; text-align: center; font-size: 19px; line-height: 1.7; }
   #mae button { display: block; width: 100%; border: 0; color: #2b3a40; font: inherit; font-weight: 700; line-height: 1.25; }
   #mae small { display: block; font-size: 16px; font-weight: 400; }
-  #oshi2 { height: 128px; margin-top: 20px; border-radius: 64px; background: #ffd45c; font-size: 34px !important; font-weight: 700; }
-  #oshi { height: 76px; margin-top: 22px; border-radius: 38px; background: #cfe3ea; font-size: 22px !important; }
+  #oshi3 { height: 128px; margin-top: 20px; border-radius: 64px; background: #ffd45c; font-size: 34px !important; font-weight: 700; }
+  #oshi, #oshi2 { height: 76px; margin-top: 22px; border-radius: 38px; background: #cfe3ea; font-size: 22px !important; }
   .sukeru { background: none !important; }
   .sukeru #chuu { display: inline-block; padding: 4px 26px; border-radius: 40px; background: #eaf4f7e6; }
   #osoi { padding: 4px 0; color: #b3261e; font-size: 20px; font-weight: 700; text-align: center; }
@@ -25,13 +25,27 @@
   td, th { border-bottom: 1px solid #c3d6dc; padding: 0 3px; text-align: right; white-space: nowrap; }
   td:first-child { text-align: left; font-size: .92em; }
   th { font-size: .86em; }
-  table:not(.t) td:nth-child(4), table:not(.t) th:nth-child(3), .k th:nth-child(4) { border-left: 1px solid #c3d6dc; }
+  table:not(.t):not(.g) td:nth-child(4), table:not(.t):not(.g) th:nth-child(3), .k th:nth-child(4) { border-left: 1px solid #c3d6dc; }
   #ashi { font-size: 11px; line-height: 1.35; padding-top: 5px; }
   .h td { border-top: 2px solid #8fb0ba; }
   .t { table-layout: fixed; }
   .t td, .t th { width: 21%; }
   .t td:first-child, .t th:first-child { width: 37%; text-align: left; font-size: 1em; }
   .t .z td { background: #dcebf0; }
+  .g td, .g th { padding: 0 2px; }
+  .g th { font-size: .78em; }
+  .g .n td { background: #fff3c9; }
+  .g .z td { background: #dcebf0; font-weight: 700; }
+  .o td { border: 0; background: #ffd45c; text-align: center !important; font-weight: 700; padding: 4px 0; }
+  .o div { font-size: 1.7em; } .o span { margin: 0 .35em; } .o small { font-size: .5em; }
+  #kura { position: absolute; inset: 0; background: #eaf4f7; }
+  #kuraE { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  #kura > div { position: absolute; left: 12px; right: 12px; display: flex; gap: 8px; }
+  #kuraHan { bottom: calc(74px + env(safe-area-inset-bottom)); } #kuraBa { bottom: calc(152px + env(safe-area-inset-bottom)); }
+  #kura button { border: 0; color: #2b3a40; background: #eaf4f7d9; font: inherit; font-weight: 700; }
+  #kura > div button { flex: 1; } #kuraHan button { height: 68px; border-radius: 34px; font-size: 22px; } #kuraBa button { height: 44px; border-radius: 22px; font-size: 15px; }
+  #kura button.on { background: #ffd45c; }
+  #kMo { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); padding: 8px 26px; border-radius: 22px; font-size: 16px !important; }
   #shita { display: flex; justify-content: space-between; }
   #shita button { margin-top: 3px; padding: 5px 14px; border: 1px solid #8fb0ba; border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 12px; }
   [hidden] { display: none !important; }
@@ -41,13 +55,15 @@
 <div id="futa">
   <div id="mae">
     <div id="erabu">終わるまで、このままお待ちください。
+      <button id="oshi3">くらべる<small>約4分</small></button>
       <button id="oshi2">続けてはかる<small>約1分半</small></button>
       <button id="oshi">はかる<small>部品ごと・約3分</small></button>
     </div>
     <div id="chuu" hidden>あと <span id="ato">170</span> 秒</div>
   </div>
-  <div id="kekka" hidden><div id="osoi" hidden></div><table id="hyo"></table><div id="ashi"></div><div id="shita"><button id="modoru">はじめへ</button><button id="mata">もう一度はかる</button></div></div>
+  <div id="kekka" hidden><div id="osoi" hidden></div><table id="hyo"></table><div id="ashi"></div><div id="shita"><button id="modoru">はじめへ</button><button id="miru" hidden>絵を見くらべる</button><button id="mata">もう一度はかる</button></div></div>
+  <div id="kura" hidden><img id="kuraE" alt=""><div id="kuraBa"></div><div id="kuraHan"></div><button id="kMo">表へもどる</button></div>
 </div>
-<script src="hakari.js?2"></script>
+<script src="hakari.js?396751a7"></script>
 </body>
 </html>
