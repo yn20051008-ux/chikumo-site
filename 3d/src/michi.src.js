@@ -1,10 +1,12 @@
 // chikumo.jp の「画面全部の3D空間」の道(タトバースの入口と島、扉の向こうの5つの場所)。止め絵・送った量・場所・Safari の帯を受け持つ。
 // 3Dを描くのは別の2つ ── ここは、どちらかが描けない時も止め絵で成り立つようにつなぐ:
 //   ・入口と島 ＝ アプリの本物の島(data-shima の頁を枠に入れる)。shima.js は tatoru-ios の Scripts/site_shima/ が作る。手で直さない
-//   ・部屋から先 ＝ ブレンダーの場面(3d/chikumo3d.js・three)。島の途中まで進んでから読む
+//   ・部屋 ＝ ブレンダーの場面(3d/chikumo3d.js・three)。島の途中まで進んでから読む
+//   ・タトベガス・タトモール・タトカフェ・タト空港 ＝ アプリの本物の場所(data-basho の頁を枠に入れる)。3d/basho/ は tatoru-ios の
+//     Scripts/site_shima/tsukuru.py --basho が作る。手で直さない。本体(hon.js)は1つ、場所の本は近づいた時に1つずつ読む。カメラの道とこっこの置き場も、その中に在る
 //
 // ■ 載せ方(頁に置くのはこれだけ)
-//   <div data-chikumo3d data-shima="/3d/shima/" data-shiki="/3d/chikumo3d.js" data-glb="/3d/tatoverse.glb" data-draco="/3d/vendor/draco/"
+//   <div data-chikumo3d data-shima="/3d/shima/" data-shiki="/3d/chikumo3d.js" data-basho="/3d/basho/" data-glb="/3d/tatoverse.glb" data-draco="/3d/vendor/draco/"
 //        data-posters="(場所の順に、止め絵を7枚。同じ名の -yoko.webp と .jpg も置く)" data-places="入口,島,部屋,タトベガス,タトモール,タトカフェ,タト空港" data-track="#track">
 //     <img src="(1枚目の止め絵)" alt="" fetchpriority="high"></div>   ← 1枚目の絵を HTML に置くと、式より先に出る(<picture> で横長・jpg も選べる)
 //   <script type="module" src="/3d/michi.js"></script>
@@ -29,7 +31,8 @@ const posters = (ds.posters || '').split(',').filter(Boolean).map(src => src.rep
 const places = (ds.places || '').split(',').filter(Boolean).map((name, i) => ({ name, frame: i * FRAMES_PER_PLACE + (i ? 2 : 0) }));
 const frames = Math.max(1, places.length) * FRAMES_PER_PLACE;
 const ISLAND = 1;                                   // 入口(0)と島(1)は、島の枠が描く。2つの間に切れ目は無い
-const GLB = [null, null, 1, 3, 4, 5, 6];            // 場所 → ブレンダーの場面の番号(0 入口・2 島 は使わない)
+const HEYA = 2, GLB = 1;                            // 部屋の場所の番号と、その ブレンダーの場面の番号
+const BASHO = [, , , 'vegas', 'mall', 'cafe', 'airport'];   // 部屋から先: アプリの場所の名前
 const cuts = places.slice(ISLAND + 1).map((_, i) => (i + ISLAND + 1) * FRAMES_PER_PLACE), CUT_GAP = 2;   // 扉のコマ c から c+2 へ飛ぶ
 const track = ds.track ? document.querySelector(ds.track) : null;
 const stats = { firstPoster: null, first3d: null, glbBytes: 0, loaded: [], frameMs: 0, cpuMs: 0, pixelRatio: 0, size: '', errors: [] };
@@ -196,6 +199,7 @@ function cameraAt(v) {
 function moving() {
   let island = 'loading', deep = 'none';          // 島の枠・部屋から先の式の様子: none / loading / ready / failed
   let frameEl = null, shima = null, space = null; // space ＝ chikumo3d.js の open() が返す口
+  let sakiEl = null, saki = null, sakiNo = false; // 部屋から先の枠と、その口(3d/basho/)。sakiNo ＝ 描けない端末(止め絵に任せる)
   let comaAt = 0, resting = false, doorShown = null;
   const boxes = { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', border: '0' };
 
@@ -222,7 +226,7 @@ function moving() {
   function openDeep() {
     deep = 'loading';
     import(ds.shiki).then(m => m.open({
-      ds, stats, imgs, needPoster, zone0: GLB[ISLAND + 1], kokko3: () => island === 'failed' ? null : shima ? shima.kokko : undefined,
+      ds, stats, imgs, needPoster, zone0: GLB, kokko3: () => island === 'failed' ? null : shima ? shima.kokko : undefined,
       mount(cv) { Object.assign(cv.style, boxes, { zIndex: '1', visibility: 'hidden', transformOrigin: '0 0' }); root.insertBefore(cv, root.querySelector('picture') || imgs[0]); },
       lost() { if (space) space.canvas.remove(); space = null; deep = 'failed'; hideDoor(); edgeDirty = true; },
       size, fresh() { edgeDirty = true; },
@@ -232,22 +236,54 @@ function moving() {
     }).catch(err => { deep = 'failed'; stats.errors.push(String(err && err.message || err)); });
   }
 
+  function openSaki() {
+    sakiEl = document.createElement('iframe');
+    sakiEl.title = ''; sakiEl.tabIndex = -1; sakiEl.setAttribute('aria-hidden', 'true');
+    Object.assign(sakiEl.style, boxes, { zIndex: '0', visibility: 'hidden' });
+    sakiEl.src = ds.basho;
+    sakiEl.addEventListener('load', () => {
+      saki = sakiEl && sakiEl.contentWindow && sakiEl.contentWindow.__basho;
+      if (!saki) { closeSaki('none'); return; }
+      saki.egaita = drawSaki; stats.basho = saki;
+    });
+    root.insertBefore(sakiEl, root.firstChild);
+  }
+  function closeSaki(why) {
+    if (sakiNo) return;
+    sakiNo = true; stats.bashoWhy = why; saki = null; if (nowK > HEYA) hideDoor();
+    if (sakiEl) { sakiEl.remove(); sakiEl = null; }
+    edgeDirty = true;
+  }
+
   // 島の部屋の扉の中に、部屋の最初の画を映す。遠くでは扉に収め、近くでは画面と同じ大きさにする(着いた時に、ずれずに替わる)
   function hideDoor() {
     if (!doorShown) return;
     Object.assign(doorShown.style, { clipPath: '', transform: '', opacity: doorShown === (space && space.canvas) || doorShown === imgs[posterK] ? '1' : '0', transition: doorShown.dataset.src ? 'opacity .6s ease' : '' });
     doorShown = null;
   }
+  /** 部屋から先の扉の中には、次の場所の絵(その場所の最初の画を撮った物)を映す。 */
+  function drawSaki() {
+    if (!saki || nowK <= HEYA) return;
+    const im = imgs[nowK + 1], hole = saki.deta(BASHO[nowK]) && im ? saki.mado : null;
+    saki.kakure = false;
+    if (!hole || !im.naturalWidth) { hideDoor(); return; }
+    if (doorShown !== im) { hideDoor(); doorShown = im; }
+    if (hameru(im, hole, saki.tobira) && saki.tobira >= 0.5) saki.kakure = true;
+  }
   function drawDoor() {
     const hole = shima && nowK <= ISLAND ? shima.mado : null;
     if (shima) shima.kakure = nowK > ISLAND && !resting && shima.coma > comaAt + 1;   // 部屋に居て、島は起きているだけ(幕の手前で止まった時・戻り始め): 島は見えないので描かない。戻って見える時は、同じコマで描く
     if (!hole) { hideDoor(); return; }
     needPoster(ISLAND + 1);
-    const ready = space && space.has(GLB[ISLAND + 1]);
+    const ready = space && space.has(GLB);
     const el = ready ? space.canvas : imgs[ISLAND + 1];
     if (!ready && !el.naturalWidth) return;
     if (doorShown !== el) { hideDoor(); doorShown = el; }
-    if (ready) space.first(GLB[ISLAND + 1], performance.now());
+    if (ready) space.first(GLB, performance.now());
+    if (hameru(el, hole, tobira) && ready && tobira >= 0.5 && !resting && shima.coma > comaAt + 1) shima.kakure = true;   // 扉の先が画面を全部おおった: 後ろの島は描かなくてよい
+  }
+  /** el を扉の開口 hole の形に切って、そこへ置く。画面を全部おおったら true。 */
+  function hameru(el, hole, tobira) {
     const [W, H] = size(), [x0, y0, x1, y1] = hole.waku, r = smooth(0.55, 1, (y1 - y0) / H);
     const s0 = Math.max((x1 - x0) / W, (y1 - y0) / H), s = mix(s0, 1, r);
     const tx = mix((x0 + x1 - s0 * W) / 2, 0, r), ty = mix((y0 + y1 - s0 * H) / 2, 0, r);
@@ -255,7 +291,7 @@ function moving() {
       visibility: 'visible', transition: 'none', opacity: smooth(0.05, 0.5, tobira).toFixed(3), transform: `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${s.toFixed(4)})`, transformOrigin: '0 0',
       clipPath: `polygon(${hole.kata.map(([x, y]) => `${((x - tx) / s).toFixed(1)}px ${((y - ty) / s).toFixed(1)}px`).join(',')})`,
     });
-    if (ready && tobira >= 0.5 && !resting && shima.coma > comaAt + 1 && oou(hole.kata, W, H)) shima.kakure = true;   // 扉の先が画面を全部おおった: 後ろの島は描かなくてよい
+    return oou(hole.kata, W, H);
   }
 
   /** 画面の四隅が、全部 P(角の丸い四角・へこみ無し)の中に在るか。 */
@@ -292,39 +328,51 @@ function moving() {
     }
     // 部屋から先: 島のこっこのそばへ進み始めたら、式と場面を読む(島の枠が描けない端末では読まない ── こっこの描き手を借りられないので、止め絵で見せる)
     if (deep === 'none' && ds.shiki && far > 40 && island !== 'failed') openDeep();
-    if (space) for (let i = ISLAND + 1; i < places.length; i++) if (far >= places[i].frame - 1.6 * FRAMES_PER_PLACE) space.want(GLB[i], i, i === k);
-    const deepOk = !!space && space.has(GLB[k]);
-    const ok = k <= ISLAND ? island === 'ready' && !resting && shima.coma > comaAt + 1 : deepOk;
+    const deepOk = k === HEYA && !!space && space.has(GLB);
+    // その先: 近づいた場所の本を1つずつ読む。描くのは、そこに居る間だけ
+    if (!sakiNo && ds.basho && island === 'ready' && far >= places[HEYA + 1].frame - 1.6 * FRAMES_PER_PLACE && !sakiEl) openSaki();
+    if (saki) {
+      if (saki.omoi) closeSaki(saki.omoi);
+      else {
+        if (k > HEYA) saki.yomu(BASHO[k]);
+        for (let i = HEYA + 1; i < places.length; i++) if (far >= places[i].frame - 1.6 * FRAMES_PER_PLACE) saki.yomu(BASHO[i]);
+        saki.soko = visibleBottom(size()[1]);
+        if (k > HEYA && saki.aru(BASHO[k])) { saki.oku(BASHO[k], f - k * FRAMES_PER_PLACE); saki.yasumu(false); } else saki.yasumu(true);
+      }
+    }
+    const sakiOk = k > HEYA && !!saki && saki.deta(BASHO[k]);
+    if (sakiEl) sakiEl.style.visibility = sakiOk ? 'visible' : 'hidden';
+    const ok = k <= ISLAND ? island === 'ready' && !resting && shima.coma > comaAt + 1 : k === HEYA ? deepOk : sakiOk;
     // まだ描けない場所では、その場所の絵を上に出しておく
     if (!ok) { needPoster(k); if (far > 8) needPoster(k + 1); }
     const wait = ok ? -1 : posterFor(k);
-    if (k > ISLAND) hideDoor();     // 扉に映していた絵を先に放す(部屋の3Dがまだの時は、その絵をそのまま画面全部で見せる)
+    if (k === HEYA || k > HEYA && !(sakiOk && saki.mado)) hideDoor();     // 扉に映していた絵を先に放す(部屋の3Dがまだの時は、その絵をそのまま画面全部で見せる)
     if (wait !== posterK) {
       posterK = wait;
       imgs.forEach((im, i) => { if (im !== doorShown) im.style.opacity = i === wait ? '1' : '0'; });
       edgeDirty = true;
     }
     if (frameEl) { frameEl.style.visibility = k <= ISLAND ? 'visible' : 'hidden'; if (island === 'ready') frameEl.style.opacity = '1'; }
-    if (space && doorShown !== space.canvas) space.canvas.style.visibility = k > ISLAND && deepOk ? 'visible' : 'hidden';
+    if (space && doorShown !== space.canvas) space.canvas.style.visibility = deepOk ? 'visible' : 'hidden';
     // 扉をくぐる光: 切り替えの瞬間だけ淡く光らせる(途中で止まっても白いまま残らない)
     const side = cuts.map(c => f > c).join();
     if (side !== lastSide) { if (lastSide != null) flashAt = now; lastSide = side; }
     const fl = 0.12 * Math.max(0, 1 - (now - flashAt) / 180);
     flash.style.opacity = fl.toFixed(3);
-    if (k > ISLAND && deepOk && stats.first3d == null) stats.first3d = Math.round(now);
-    if (k > ISLAND && deepOk) space.draw({ zone: GLB[k], next: GLB[k + 1], nextPoster: k + 1, frame: f - (k * FRAMES_PER_PLACE - GLB[k] * FRAMES_PER_PLACE), dt, now });
-    // 帯の色: 絵を出している間は絵の端。島は、島の枠が読んだ色。部屋から先は、着いた時に絵の端の色へ替え、送りが止まって0.3秒後に、描いた画の端を1回だけ読む
+    if (k > ISLAND && ok && stats.first3d == null) stats.first3d = Math.round(now);
+    if (deepOk) space.draw({ zone: GLB, next: GLB + 2, nextPoster: k + 1, frame: f - (HEYA - GLB) * FRAMES_PER_PLACE, dt, now });   // 次の場所の扉には、その場所の止め絵が映る(ブレンダーの場面は読まない)
+    // 帯の色: 絵を出している間は絵の端。島は、島の枠が読んだ色。その先は、その枠が読んだ色(読むまでは絵の端)。部屋は、着いた時に絵の端の色へ替え、送りが止まって0.3秒後に、描いた画の端を1回だけ読む
     if (f !== stillF) { stillF = f; stillAt = now; edgeRead = false; }
-    const from = wait >= 0 ? imgs[wait] : k <= ISLAND ? shima.iro : k;
+    const from = wait >= 0 ? imgs[wait] : k <= ISLAND ? shima.iro : k > HEYA && saki.iro || k;
     let e = null;
-    if (edgeDirty || from !== edgeFrom) { e = wait >= 0 ? posterEdges(from) : k <= ISLAND ? from : posterEdges(imgs[k]); if (e) { edgeFrom = from; edgeDirty = edgeRead = false; } }
-    if (!e && k > ISLAND && wait < 0 && !edgeRead && now - stillAt > 300) { edgeRead = true; edgeFrom = from; edgeDirty = false; e = [space.row(0.5), space.row(visibleBottom(size()[1]) - 1.5)]; }
+    if (edgeDirty || from !== edgeFrom) { e = wait >= 0 ? posterEdges(from) : k <= ISLAND || from !== k ? from : posterEdges(imgs[k]); if (e) { edgeFrom = from; edgeDirty = edgeRead = false; } }
+    if (!e && k === HEYA && wait < 0 && !edgeRead && now - stillAt > 300) { edgeRead = true; edgeFrom = from; edgeDirty = false; e = [space.row(0.5), space.row(visibleBottom(size()[1]) - 1.5)]; }
     if (e) edge = e;
     if (edge && (e || fl !== edgeFl)) { setEdges(edge[0], edge[1], fl); edgeFl = fl; }
     n++; acc += now - last; cpu += performance.now() - now; last = now;
     if (n === 60) {
       stats.frameMs = +(acc / n).toFixed(1); stats.cpuMs = +(cpu / n).toFixed(2);
-      if (space && k > ISLAND) space.pace(stats.frameMs);
+      if (space && k === HEYA) space.pace(stats.frameMs);
       n = 0; acc = 0; cpu = 0;
     }
   }
